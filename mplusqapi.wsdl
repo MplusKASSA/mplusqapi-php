@@ -215,6 +215,9 @@
           <enumeration value="INTERBRANCH-ORDER" />
           <enumeration value="INTERBRANCH-SHIPMENT" />
           <enumeration value="INTERBRANCH-DELIVERY" />
+          <enumeration value="ARTICLE" />
+          <enumeration value="RELATION" />
+          <enumeration value="EMPLOYEE" />
         </restriction>
       </simpleType>
       <simpleType name="TimelineEventCategory">
@@ -249,15 +252,33 @@
           <enumeration value="SALES-UPDATED" />
           <enumeration value="SALES-TRANSFORMED" />
           <enumeration value="SALES-GENERATED" />
+          <enumeration value="SALES-CANCELLED" />
+          <enumeration value="SALES-UNCANCELLED" />
+          <enumeration value="SALES-CREDITED" />
+          <enumeration value="SALES-CONTRACT-PAUSED" />
+          <enumeration value="SALES-CONTRACT-RESUMED" />
+          <enumeration value="SALES-CONTRACT-STOPPED" />
           <enumeration value="PURCHASE-CREATED" />
           <enumeration value="PURCHASE-UPDATED" />
           <enumeration value="PURCHASE-TRANSFORMED" />
+          <enumeration value="PURCHASE-CANCELLED" />
+          <enumeration value="PURCHASE-UNCANCELLED" />
           <enumeration value="INTERBRANCH-CREATED" />
           <enumeration value="INTERBRANCH-UPDATED" />
           <enumeration value="INTERBRANCH-TRANSFORMED" />
           <enumeration value="PRINTED" />
           <enumeration value="INVOICE-REMINDER-CREATED" />
           <enumeration value="CONTACTED" />
+          <enumeration value="CHECKED" />
+        </restriction>
+      </simpleType>
+      <simpleType name="TimelineEventRole">
+        <restriction base="xsd:string">
+          <enumeration value="DEFAULT" />
+          <enumeration value="INFORMATIVE" />
+          <enumeration value="SUCCESS" />
+          <enumeration value="CAUTION" />
+          <enumeration value="DESTRUCTIVE" />
         </restriction>
       </simpleType>
       <simpleType name="ContractFrequency">
@@ -421,6 +442,26 @@
         <restriction base="xsd:string">
           <enumeration value="ORDER" />
           <enumeration value="INVOICE" />
+        </restriction>
+      </simpleType>
+      <simpleType name="JobState">
+        <restriction base="xsd:string">
+          <enumeration value="SUCCEEDED" />
+          <enumeration value="FAILED" />
+          <enumeration value="CANCELLED" />
+          <enumeration value="INTERACTION-REQUIRED" />
+        </restriction>
+      </simpleType>
+      <simpleType name="JobMessageRole">
+        <restriction base="xsd:string">
+          <enumeration value="INFORMATION" />
+          <enumeration value="CAUTION" />
+          <enumeration value="DESTRUCTIVE" />
+        </restriction>
+      </simpleType>
+      <simpleType name="JobQuestionType">
+        <restriction base="xsd:string">
+          <enumeration value="BOOLEAN" />
         </restriction>
       </simpleType>
       <simpleType name="LogMistakeResult">
@@ -1361,6 +1402,16 @@
           <enumeration value="DATABASE-UNAVAILABLE" />
         </restriction>
       </simpleType>
+      <simpleType name="MailConsolidationMode">
+        <restriction base="xsd:string">
+          <enumeration value="NONE" />
+          <enumeration value="PACKING-SLIP" />
+          <enumeration value="ARTICLE" />
+          <enumeration value="ARTICLE-IGNORE-RETURNS" />
+          <enumeration value="TURNOVER-GROUP" />
+          <enumeration value="VAT-GROUP" />
+        </restriction>
+      </simpleType>
       <complexType name="SoapMplusDateTime">
         <sequence>
           <element name="sec" type="xsd:int" />
@@ -2078,6 +2129,7 @@
           <element name="yearNumber" type="tns:YearNumber" minOccurs="0" />
           <element name="yearSubNumber" type="tns:YearNumberPart" minOccurs="0" />
           <element name="reference" type="xsd:string" minOccurs="0" />
+          <element name="number" type="xsd:long" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="TimelineEventEntityList">
@@ -2110,6 +2162,7 @@
           <element name="data" type="xsd:string" minOccurs="0" />
           <element name="eventTs" type="xsd:dateTime" />
           <element name="createdTs" type="xsd:dateTime" minOccurs="0" />
+          <element name="role" type="tns:TimelineEventRole" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="TimelineEventList">
@@ -2287,14 +2340,62 @@
       <complexType name="Address">
         <sequence>
           <element name="addressId" type="xsd:string" minOccurs="0" />
-          <element name="name" type="xsd:string" minOccurs="0" />
-          <element name="contact" type="xsd:string" minOccurs="0" />
-          <element name="address" type="xsd:string" minOccurs="0" />
-          <element name="zipcode" type="xsd:string" minOccurs="0" />
-          <element name="city" type="xsd:string" minOccurs="0" />
-          <element name="country" type="xsd:string" minOccurs="0" />
-          <element name="label" type="xsd:string" minOccurs="0" />
-          <element name="companyName" type="xsd:string" minOccurs="0" />
+          <element name="name" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
+          <element name="contact" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
+          <element name="address" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
+          <element name="zipcode" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
+          <element name="city" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
+          <element name="country" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
+          <element name="label" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
+          <element name="companyName" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
           <element name="supplierInformation" type="xsd:string" minOccurs="0" />
         </sequence>
       </complexType>
@@ -3014,6 +3115,69 @@
       <complexType name="TimelineEventConditionList">
         <sequence>
           <element name="condition" type="tns:TimelineEventCondition" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="JobBooleanAnswer">
+        <sequence>
+          <element name="value" type="xsd:boolean" />
+        </sequence>
+      </complexType>
+      <complexType name="JobAnswer">
+        <sequence>
+          <element name="questionId" type="xsd:string" />
+          <element name="type" type="tns:JobQuestionType" />
+          <element name="booleanAnswer" type="tns:JobBooleanAnswer" minOccurs="0" />
+        </sequence>
+      </complexType>
+      <complexType name="JobAnswerList">
+        <sequence>
+          <element name="answer" type="tns:JobAnswer" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="JobBooleanQuestion">
+        <sequence>
+          <element name="yesLabel" type="xsd:string" />
+          <element name="noLabel" type="xsd:string" />
+        </sequence>
+      </complexType>
+      <complexType name="JobQuestion">
+        <sequence>
+          <element name="id" type="xsd:string" />
+          <element name="type" type="tns:JobQuestionType" />
+          <element name="role" type="tns:JobMessageRole" />
+          <element name="title" type="xsd:string" />
+          <element name="message" type="xsd:string" />
+          <element name="booleanQuestion" type="tns:JobBooleanQuestion" minOccurs="0" />
+        </sequence>
+      </complexType>
+      <complexType name="JobQuestionList">
+        <sequence>
+          <element name="question" type="tns:JobQuestion" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="JobMessage">
+        <sequence>
+          <element name="role" type="tns:JobMessageRole" />
+          <element name="message" type="xsd:string" />
+        </sequence>
+      </complexType>
+      <complexType name="JobMessageList">
+        <sequence>
+          <element name="message" type="tns:JobMessage" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="JobLogList">
+        <sequence>
+          <element name="log" type="tns:JobMessage" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="JobFeedback">
+        <sequence>
+          <element name="state" type="tns:JobState" />
+          <element name="summary" type="xsd:string" />
+          <element name="messages" type="tns:JobMessageList" />
+          <element name="logs" type="tns:JobLogList" />
+          <element name="questions" type="tns:JobQuestionList" />
         </sequence>
       </complexType>
       <complexType name="YearNumberVersion">
@@ -4077,6 +4241,13 @@
           <element name="workplace" type="tns:WorkplaceIdentifier" />
           <element name="employee" type="tns:EmployeeIdentifier" />
           <element name="orderId" type="xsd:string" />
+          <element name="reason" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                Optional reason for cancelling or undoing the cancellation, registered in the timeline event.
+              </documentation>
+            </annotation>
+          </element>
         </sequence>
       </complexType>
       <complexType name="CancelTableOrderRequest">
@@ -4090,6 +4261,7 @@
         <sequence>
           <element name="invoiceId" type="xsd:string" />
           <element name="paymentList" type="tns:PaymentList" />
+          <element name="extInvoiceId" type="xsd:string" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="DeliverOrderRequest">
@@ -5074,7 +5246,13 @@
           <element name="stockSiUnit" type="xsd:string" minOccurs="0" />
           <element name="specialBehaviour" type="tns:SpecialBehaviour" minOccurs="0" />
           <element name="ageCheckMinimumAge" type="xsd:int" minOccurs="0" />
-          <element name="oldestBestBeforeDate" type="xsd:date" minOccurs="0" />
+          <element name="oldestBestBeforeDate" type="xsd:date" minOccurs="0">
+            <annotation>
+              <documentation>
+                Send an empty value or `0000-00-00` to clear the date.
+              </documentation>
+            </annotation>
+          </element>
           <element name="shelfLifeInDays" type="xsd:int" minOccurs="0" />
           <element name="shelfLifeInHours" type="xsd:int" minOccurs="0" />
           <element name="priceDeviationMin" type="xsd:decimal" minOccurs="0" />
@@ -5790,6 +5968,7 @@
           <element name="lineList" type="tns:PurchaseOrderV2LineList" minOccurs="0" />
           <element name="purchaseDeliveryNumbers" type="tns:YearNumberList" minOccurs="0" />
           <element name="deliveryAddress" type="tns:Address" minOccurs="0" />
+          <element name="timelineEvents" type="tns:TimelineEventList" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="PurchaseOrderV2List">
@@ -5834,6 +6013,17 @@
               </documentation>
             </annotation>
           </element>
+          <element name="includeLastMailTimelineEvents" type="xsd:boolean" minOccurs="0">
+            <annotation>
+              <documentation>
+                If true, the timeline events for the last mail will be included in the response.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="lastMailTimelineEventsFilter" type="tns:TimelineEventSubFilter" minOccurs="0" />
+          <element name="includeOtherTimelineEvents" type="xsd:boolean" minOccurs="0" />
+          <element name="otherTimelineEventsFilter" type="tns:TimelineEventSubFilter" minOccurs="0" />
+          <element name="timelineEventConditions" type="tns:TimelineEventConditionList" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="SavePurchaseOrderV2LineList">
@@ -5915,6 +6105,13 @@
           </element>
           <element name="versionNumber" type="xsd:int" minOccurs="0" />
           <element name="deliveryAddressId" type="xsd:string" minOccurs="0" />
+          <element name="cancelReason" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                Optional reason when the state changes to or from cancelled, registered in the timeline event.
+              </documentation>
+            </annotation>
+          </element>
           <element name="lineList" type="tns:SavePurchaseOrderV2LineList" minOccurs="0">
             <annotation>
               <documentation>
@@ -7491,7 +7688,13 @@
           <element name="salesPriceIncl" type="xsd:decimal" minOccurs="0" />
           <element name="salesPriceExcl" type="xsd:decimal" minOccurs="0" />
           <element name="specialPrice" type="tns:ArticleSpecialPrice" minOccurs="0" />
-          <element name="oldestBestBeforeDate" type="xsd:date" minOccurs="0" />
+          <element name="oldestBestBeforeDate" type="xsd:date" minOccurs="0">
+            <annotation>
+              <documentation>
+                Send an empty value or `0000-00-00` to clear the date.
+              </documentation>
+            </annotation>
+          </element>
           <element name="automaticDormantInterval" type="xsd:int" minOccurs="0" />
         </sequence>
       </complexType>
@@ -7728,6 +7931,32 @@
             <sequence>
               <element name="branchNumber" type="xsd:int" />
               <element name="employeeNumber" type="xsd:long" />
+            </sequence>
+          </extension>
+        </complexContent>
+      </complexType>
+      <complexType name="RecipientList">
+        <sequence>
+          <element name="recipient" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="SendMailRequest">
+        <complexContent>
+          <extension base="tns:IdempotentReq">
+            <sequence>
+              <element name="entity" type="tns:TimelineEventEntity" />
+              <element name="recipients" type="tns:RecipientList" />
+              <element name="emailTemplateId" type="xsd:string" />
+              <element name="countryCode" type="xsd:short">
+                <annotation>
+                  <documentation>
+                Selects existing template content without fallback.
+              </documentation>
+                </annotation>
+              </element>
+              <element name="customText" type="xsd:string" />
+              <element name="consolidationMode" type="tns:MailConsolidationMode" />
+              <element name="answers" type="tns:JobAnswerList" minOccurs="0" />
             </sequence>
           </extension>
         </complexContent>
@@ -8732,6 +8961,21 @@
           </extension>
         </complexContent>
       </complexType>
+      <complexType name="SendMailResponse">
+        <complexContent>
+          <extension base="tns:IdempotentResp">
+            <sequence>
+              <element name="jobFeedback" type="tns:JobFeedback">
+                <annotation>
+                  <documentation>
+                SUCCEEDED means SMTP accepted the email.
+              </documentation>
+                </annotation>
+              </element>
+            </sequence>
+          </extension>
+        </complexContent>
+      </complexType>
       <simpleType name="LayoutRenderType">
         <restriction base="xsd:string">
           <enumeration value="PDF" />
@@ -8743,6 +8987,34 @@
         <restriction base="xsd:string">
           <enumeration value="TEXT" />
           <enumeration value="HTML" />
+        </restriction>
+      </simpleType>
+      <simpleType name="PrintLayoutKind">
+        <restriction base="xsd:string">
+          <enumeration value="ALL" />
+          <enumeration value="ARTICLE" />
+          <enumeration value="RELATION" />
+          <enumeration value="EMPLOYEE" />
+          <enumeration value="REGISTER-RECEIPT" />
+          <enumeration value="INVOICE" />
+          <enumeration value="TABLE-ORDER-RECEIPT" />
+          <enumeration value="INTERMEDIATE-ORDER-RECEIPT" />
+          <enumeration value="SALE-ORDER" />
+          <enumeration value="SALE-PACKING-RECEIPT" />
+          <enumeration value="TICKET" />
+          <enumeration value="ORDER-TICKET" />
+          <enumeration value="TICKETCOUNTER-TICKET" />
+          <enumeration value="DEPOSIT-SLIP" />
+          <enumeration value="PURCHASE-DELIVERY" />
+          <enumeration value="PURCHASE-ORDER" />
+          <enumeration value="PARTIAL-PAYMENT" />
+          <enumeration value="QUOTATION" />
+          <enumeration value="MENU-PLANNING" />
+          <enumeration value="ORDER-SLIP" />
+          <enumeration value="WEBHOOK-RECEIPT-FOOTER" />
+          <enumeration value="VOUCHER-ISSUANCE" />
+          <enumeration value="RETURN-SLIP" />
+          <enumeration value="ARTICLE-PRICE-BARCODE" />
         </restriction>
       </simpleType>
       <simpleType name="ConfigurationPer">
@@ -9270,6 +9542,7 @@
           <element name="pathFilter" type="xsd:string" minOccurs="0" />
           <element name="pathFilterIndex" type="xsd:int" minOccurs="0" />
           <element name="per" type="tns:ConfigurationPer" />
+          <element name="printLayoutKind" type="tns:PrintLayoutKind" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="ConfigurationGroup">
@@ -11515,6 +11788,7 @@
           <enumeration value="RESULT-GIFTCARD-INVALID-RELOAD-AMOUNT" />
           <enumeration value="RESULT-GIFTCARD-UNABLE-TO-RELOAD" />
           <enumeration value="RESULT-GIFTCARD-OFFLINE-NOT-ALLOWED" />
+          <enumeration value="RESULT-GIFTCARD-PAYMENT-NOT-ALLOWED" />
         </restriction>
       </simpleType>
       <simpleType name="GiftcardBookingType">
@@ -12362,6 +12636,8 @@
           <enumeration value="REPORT-PRINTABLE-FINANCIAL-TOTALS-OPTION-EMPLOYEES" />
           <enumeration value="REPORT-PRINTABLE-FINANCIAL-TOTALS-OPTION-AVERAGE-SPENDING" />
           <enumeration value="REPORT-PRINTABLE-FINANCIAL-TOTALS-OPTION-HIDE-TURNOVER-GROUPS" />
+          <enumeration value="REPORT-PRINTABLE-FINANCIAL-TOTALS-OPTION-CONDENSE-KIOSK" />
+          <enumeration value="REPORT-PRINTABLE-FINANCIAL-TOTALS-OPTION-CONDENSE-MOBILE" />
         </restriction>
       </simpleType>
       <simpleType name="RegisterTimelineEventsSaveMode">
@@ -12958,6 +13234,39 @@
           <element name="filter" type="tns:TimelineEventFilter" />
         </sequence>
       </complexType>
+      <complexType name="TimelineEventMetaGroupList">
+        <sequence>
+          <element name="group" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="TimelineEventMetaValues">
+        <sequence>
+          <element name="type" type="tns:TimelineEventType" />
+          <element name="groups" type="tns:TimelineEventMetaGroupList">
+            <annotation>
+              <documentation>
+                The unique, non-empty values of `__Meta.Group` currently in use for this type.
+              </documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </complexType>
+      <complexType name="TimelineEventMetaValuesList">
+        <sequence>
+          <element name="metaValues" type="tns:TimelineEventMetaValues" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="GetTimelineEventMetaRequest">
+        <sequence>
+          <element name="filter" type="tns:TimelineEventFilter">
+            <annotation>
+              <documentation>
+                Limits which timeline events are taken into account.
+              </documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </complexType>
       <complexType name="reportError">
         <sequence>
           <element name="code" type="tns:reportErrorCode" />
@@ -13009,7 +13318,7 @@
       <complexType name="ExecuteReportPresetRequest">
         <sequence>
           <element name="presetId" type="xsd:string" />
-          <element name="queryFiltersJson" type="xsd:string" minOccurs="0" />
+          <element name="inputsJson" type="xsd:string" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="ReportTurnoverByBranchResponse">
@@ -13111,6 +13420,11 @@
       <complexType name="GetTimelineEventsResponse">
         <sequence>
           <element name="events" type="tns:TimelineEventList" minOccurs="0" />
+        </sequence>
+      </complexType>
+      <complexType name="GetTimelineEventMetaResponse">
+        <sequence>
+          <element name="metaValuesList" type="tns:TimelineEventMetaValuesList" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="GetReportQuerySourcesResponse">
@@ -13525,6 +13839,24 @@
           <enumeration value="FAILED-WORKPLACE-SLAVES-NOT-ALLOWED" />
         </restriction>
       </simpleType>
+      <simpleType name="InvoiceLaterResultCode">
+        <restriction base="xsd:string">
+          <enumeration value="OK" />
+          <enumeration value="FAILED-ORDER-NOT-FOUND" />
+          <enumeration value="FAILED-ORDER-CHANGED" />
+          <enumeration value="FAILED-ORDER-BEING-PAID" />
+          <enumeration value="FAILED-NOTHING-TO-INVOICE" />
+          <enumeration value="FAILED-PREPAID-POS-ORDER" />
+          <enumeration value="FAILED-NOT-DELIVERABLE" />
+          <enumeration value="FAILED-NO-RELATION" />
+          <enumeration value="FAILED-UNAUTHORIZED-ORDER-AMOUNT-EXCEEDED" />
+          <enumeration value="FAILED-CREDIT-LIMIT-EXCEEDED" />
+          <enumeration value="FAILED-COST-PLACE-REQUIRED" />
+          <enumeration value="FAILED-SALES-QUEUE-NOT-SUPPORTED" />
+          <enumeration value="FAILED-QUEUE-NOT-ALLOWED" />
+          <enumeration value="FAILED-PROCESSOR" />
+        </restriction>
+      </simpleType>
       <complexType name="ArticleNumberFilter">
         <sequence>
           <element name="articleNumber" type="xsd:long" minOccurs="0" maxOccurs="unbounded" />
@@ -13818,6 +14150,17 @@
               </documentation>
             </annotation>
           </element>
+          <element name="includeLastMailTimelineEvents" type="xsd:boolean" minOccurs="0">
+            <annotation>
+              <documentation>
+                If true, the timeline events for the last mail will be included in the response.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="lastMailTimelineEventsFilter" type="tns:TimelineEventSubFilter" minOccurs="0" />
+          <element name="includeOtherTimelineEvents" type="xsd:boolean" minOccurs="0" />
+          <element name="otherTimelineEventsFilter" type="tns:TimelineEventSubFilter" minOccurs="0" />
+          <element name="timelineEventConditions" type="tns:TimelineEventConditionList" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="SalesRepeatTemplateLine">
@@ -13912,6 +14255,7 @@
           <element name="staticPrices" type="xsd:boolean" minOccurs="0" />
           <element name="restartAfterDate" type="xsd:date" minOccurs="0" />
           <element name="orderCategoryNumber" type="xsd:int" minOccurs="0" />
+          <element name="timelineEvents" type="tns:TimelineEventList" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="SalesRepeatTemplateList">
@@ -13982,6 +14326,13 @@
             <sequence>
               <element name="templateIds" type="tns:IdList" minOccurs="0" />
               <element name="restartAfterDate" type="xsd:date" minOccurs="0" />
+              <element name="reason" type="xsd:string" minOccurs="0">
+                <annotation>
+                  <documentation>
+                Optional reason for pausing, registered in the timeline event.
+              </documentation>
+                </annotation>
+              </element>
             </sequence>
           </extension>
         </complexContent>
@@ -13991,6 +14342,13 @@
           <extension base="tns:IdempotentReq">
             <sequence>
               <element name="templateIds" type="tns:IdList" minOccurs="0" />
+              <element name="reason" type="xsd:string" minOccurs="0">
+                <annotation>
+                  <documentation>
+                Optional reason for restarting, registered in the timeline event.
+              </documentation>
+                </annotation>
+              </element>
             </sequence>
           </extension>
         </complexContent>
@@ -14000,6 +14358,13 @@
           <extension base="tns:IdempotentReq">
             <sequence>
               <element name="templateIds" type="tns:IdList" minOccurs="0" />
+              <element name="reason" type="xsd:string" minOccurs="0">
+                <annotation>
+                  <documentation>
+                Optional reason for stopping, registered in the timeline event.
+              </documentation>
+                </annotation>
+              </element>
             </sequence>
           </extension>
         </complexContent>
@@ -14470,6 +14835,13 @@
           <element name="ownerId" type="xsd:string" minOccurs="0" />
           <element name="branchInvoiceNumbers" type="tns:TransactionNumberList" minOccurs="0" />
           <element name="timelineEvents" type="tns:TimelineEventList" minOccurs="0" />
+          <element name="versionNumber" type="xsd:int" minOccurs="0">
+            <annotation>
+              <documentation>
+                Counter that increases every time the proposal is saved.
+              </documentation>
+            </annotation>
+          </element>
         </sequence>
       </complexType>
       <complexType name="ProposalList">
@@ -15144,6 +15516,7 @@
               </documentation>
             </annotation>
           </element>
+          <element name="timelineEvents" type="tns:TimelineEventList" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="PackingSlipInput">
@@ -15210,6 +15583,17 @@
               </documentation>
             </annotation>
           </element>
+          <element name="includeLastMailTimelineEvents" type="xsd:boolean" minOccurs="0">
+            <annotation>
+              <documentation>
+                If true, the timeline events for the last mail will be included in the response.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="lastMailTimelineEventsFilter" type="tns:TimelineEventSubFilter" minOccurs="0" />
+          <element name="includeOtherTimelineEvents" type="xsd:boolean" minOccurs="0" />
+          <element name="otherTimelineEventsFilter" type="tns:TimelineEventSubFilter" minOccurs="0" />
+          <element name="timelineEventConditions" type="tns:TimelineEventConditionList" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="GetPackingSlipsByOrderRequest">
@@ -15233,6 +15617,13 @@
             <sequence>
               <element name="packingSlipId" type="xsd:string" />
               <element name="workplaceKey" type="tns:WorkplaceIdentifier" />
+              <element name="reason" type="xsd:string" minOccurs="0">
+                <annotation>
+                  <documentation>
+                Optional reason for cancelling or undoing the cancellation, registered in the timeline event.
+              </documentation>
+                </annotation>
+              </element>
             </sequence>
           </extension>
         </complexContent>
@@ -15310,6 +15701,63 @@
             </annotation>
           </element>
         </sequence>
+      </complexType>
+      <complexType name="InvoiceLaterRequest">
+        <complexContent>
+          <extension base="tns:IdempotentReq">
+            <sequence>
+              <element name="orderId" type="xsd:string" minOccurs="0">
+                <annotation>
+                  <documentation>
+                The sales order or table order to invoice later. Its lines that are not delivered yet go on the packing slip. Set either `orderId` or `packingSlip`. For an order of a branch slave, the packing slip is queued for that branch slave.
+              </documentation>
+                </annotation>
+              </element>
+              <element name="versionNumber" type="xsd:int" minOccurs="0">
+                <annotation>
+                  <documentation>
+                Required with `orderId`. Must match the version of the order.
+              </documentation>
+                </annotation>
+              </element>
+              <element name="changeCounter" type="xsd:int" minOccurs="0">
+                <annotation>
+                  <documentation>
+                Required with `orderId`. Must match the change counter of the order.
+              </documentation>
+                </annotation>
+              </element>
+              <element name="employeeNumber" type="xsd:long" minOccurs="0">
+                <annotation>
+                  <documentation>
+                Required with `orderId`. With `packingSlip`, the employee of the packing slip is used.
+              </documentation>
+                </annotation>
+              </element>
+              <element name="workplaceKey" type="tns:WorkplaceIdentifier" minOccurs="0">
+                <annotation>
+                  <documentation>
+                Only used with `orderId`. Defaults to the workplace of the order.
+              </documentation>
+                </annotation>
+              </element>
+              <element name="packingSlip" type="tns:PackingSlipInput" minOccurs="0">
+                <annotation>
+                  <documentation>
+                New sales lines to invoice later without an order. The lines are processed like `processPackingSlip` does. `packingSlipId` and `financialDate` must be empty and `financialBranchNumber` must be the same as `entryBranchNumber`; the packing slip is always booked on the current financial date of the branch of the workplace. Not supported for branch slaves.
+              </documentation>
+                </annotation>
+              </element>
+              <element name="costPlace" type="xsd:string" minOccurs="0">
+                <annotation>
+                  <documentation>
+                The cost place of the packing slip. Required when the setting to ask for a cost place when invoicing later (`pos.algemeen.kostenplaatsfact`) is enabled, but it may be empty, just like in the POS. When not empty, the packing slip also gets a line with the cost place.
+              </documentation>
+                </annotation>
+              </element>
+            </sequence>
+          </extension>
+        </complexContent>
       </complexType>
       <complexType name="GetSalesRepeatTemplatesResponse">
         <sequence>
@@ -15679,6 +16127,30 @@
             </annotation>
           </element>
         </sequence>
+      </complexType>
+      <complexType name="InvoiceLaterResponse">
+        <complexContent>
+          <extension base="tns:IdempotentResp">
+            <sequence>
+              <element name="resultCode" type="tns:InvoiceLaterResultCode" />
+              <element name="errorMessage" type="xsd:string" minOccurs="0" />
+              <element name="packingSlip" type="tns:PackingSlip" minOccurs="0">
+                <annotation>
+                  <documentation>
+                The created packing slip. For an order of a branch slave, this is the queued packing slip; the branch slave gives it its number. A queued packing slip is not printed.
+              </documentation>
+                </annotation>
+              </element>
+              <element name="processorResult" type="tns:SalesProcessorResult" minOccurs="0">
+                <annotation>
+                  <documentation>
+                Only set with `packingSlip` in the request.
+              </documentation>
+                </annotation>
+              </element>
+            </sequence>
+          </extension>
+        </complexContent>
       </complexType>
       <simpleType name="WebhookAuthenticationType">
         <restriction base="xsd:string">
@@ -16303,34 +16775,6 @@
           <enumeration value="ALL" />
           <enumeration value="RECEIPT" />
           <enumeration value="GRAPHICS" />
-        </restriction>
-      </simpleType>
-      <simpleType name="PrintLayoutKind">
-        <restriction base="xsd:string">
-          <enumeration value="ALL" />
-          <enumeration value="ARTICLE" />
-          <enumeration value="RELATION" />
-          <enumeration value="EMPLOYEE" />
-          <enumeration value="REGISTER-RECEIPT" />
-          <enumeration value="INVOICE" />
-          <enumeration value="TABLE-ORDER-RECEIPT" />
-          <enumeration value="INTERMEDIATE-ORDER-RECEIPT" />
-          <enumeration value="SALE-ORDER" />
-          <enumeration value="SALE-PACKING-RECEIPT" />
-          <enumeration value="TICKET" />
-          <enumeration value="ORDER-TICKET" />
-          <enumeration value="TICKETCOUNTER-TICKET" />
-          <enumeration value="DEPOSIT-SLIP" />
-          <enumeration value="PURCHASE-DELIVERY" />
-          <enumeration value="PURCHASE-ORDER" />
-          <enumeration value="PARTIAL-PAYMENT" />
-          <enumeration value="QUOTATION" />
-          <enumeration value="MENU-PLANNING" />
-          <enumeration value="ORDER-SLIP" />
-          <enumeration value="WEBHOOK-RECEIPT-FOOTER" />
-          <enumeration value="VOUCHER-ISSUANCE" />
-          <enumeration value="RETURN-SLIP" />
-          <enumeration value="ARTICLE-PRICE-BARCODE" />
         </restriction>
       </simpleType>
       <simpleType name="PrintLayoutFieldType">
@@ -18495,6 +18939,14 @@
         </complexType>
       </element>
       <element name="StartAutomaticDormantArticleCountResponse" type="tns:StartAutomaticDormantArticleCountResponse" />
+      <element name="sendMail">
+        <complexType>
+          <sequence>
+            <element name="request" type="tns:SendMailRequest" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="SendMailResponse" type="tns:SendMailResponse" />
       <element name="getConfiguration">
         <complexType>
           <sequence>
@@ -19497,6 +19949,14 @@
         </complexType>
       </element>
       <element name="GetTimelineEventsResponse" type="tns:GetTimelineEventsResponse" />
+      <element name="getTimelineEventMeta">
+        <complexType>
+          <sequence>
+            <element name="request" type="tns:GetTimelineEventMetaRequest" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GetTimelineEventMetaResponse" type="tns:GetTimelineEventMetaResponse" />
       <element name="getReportQuerySources">
         <complexType>
           <sequence>
@@ -20001,6 +20461,14 @@
         </complexType>
       </element>
       <element name="GetOrderQueueResponse" type="tns:GetOrderQueueResponse" />
+      <element name="invoiceLater">
+        <complexType>
+          <sequence>
+            <element name="request" type="tns:InvoiceLaterRequest" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="InvoiceLaterResponse" type="tns:InvoiceLaterResponse" />
       <element name="getWebhookConsumers">
         <complexType>
           <sequence>
@@ -21204,6 +21672,12 @@
   <message name="StartAutomaticDormantArticleCountResponse">
     <part name="Body" element="tns:StartAutomaticDormantArticleCountResponse" />
   </message>
+  <message name="sendMail">
+    <part name="Body" element="tns:sendMail" />
+  </message>
+  <message name="SendMailResponse">
+    <part name="Body" element="tns:SendMailResponse" />
+  </message>
   <message name="getConfiguration">
     <part name="Body" element="tns:getConfiguration" />
   </message>
@@ -21963,6 +22437,12 @@
   <message name="GetTimelineEventsResponse">
     <part name="Body" element="tns:GetTimelineEventsResponse" />
   </message>
+  <message name="getTimelineEventMeta">
+    <part name="Body" element="tns:getTimelineEventMeta" />
+  </message>
+  <message name="GetTimelineEventMetaResponse">
+    <part name="Body" element="tns:GetTimelineEventMetaResponse" />
+  </message>
   <message name="getReportQuerySources">
     <part name="Body" element="tns:getReportQuerySources" />
   </message>
@@ -22325,6 +22805,12 @@
   </message>
   <message name="GetOrderQueueResponse">
     <part name="Body" element="tns:GetOrderQueueResponse" />
+  </message>
+  <message name="invoiceLater">
+    <part name="Body" element="tns:invoiceLater" />
+  </message>
+  <message name="InvoiceLaterResponse">
+    <part name="Body" element="tns:InvoiceLaterResponse" />
   </message>
   <message name="getWebhookConsumers">
     <part name="Body" element="tns:getWebhookConsumers" />
@@ -23308,6 +23794,10 @@
       <input message="tns:startAutomaticDormantArticleCount" />
       <output message="tns:StartAutomaticDormantArticleCountResponse" />
     </operation>
+    <operation name="sendMail">
+      <input message="tns:sendMail" />
+      <output message="tns:SendMailResponse" />
+    </operation>
     <operation name="getConfiguration">
       <documentation>
       (deprecated) configuration heirarchy not clear, use getConfigurationTree and getConfigurationValues, updateConfigurationValues instead.
@@ -23897,11 +24387,21 @@
       <input message="tns:getTimelineEvents" />
       <output message="tns:GetTimelineEventsResponse" />
     </operation>
+    <operation name="getTimelineEventMeta">
+      <documentation>
+      Returns per timeline event type the unique meta values currently in use.
+    </documentation>
+      <input message="tns:getTimelineEventMeta" />
+      <output message="tns:GetTimelineEventMetaResponse" />
+    </operation>
     <operation name="getReportQuerySources">
       <input message="tns:getReportQuerySources" />
       <output message="tns:GetReportQuerySourcesResponse" />
     </operation>
     <operation name="getReportPresets">
+      <documentation>
+      returns the presets the employee may run. `InputsSchema` of a preset is the JSON schema of the `inputsJson` of executeReportPreset.
+    </documentation>
       <input message="tns:getReportPresets" />
       <output message="tns:GetReportPresetsResponse" />
     </operation>
@@ -23935,7 +24435,7 @@
     </operation>
     <operation name="executeReportPreset">
       <documentation>
-      executes an authorized preset. Query conditions use AND.
+      executes an authorized preset with the given inputs.
     </documentation>
       <input message="tns:executeReportPreset" />
       <output message="tns:ExecuteReportPresetResponse" />
@@ -23997,10 +24497,16 @@
       <output message="tns:GetAvailablePaymentMethodsResponse" />
     </operation>
     <operation name="createOrder">
+      <documentation>
+      The paymentList inside order is ignored by this method and is retained for backwards compatibility. To create an order and register payments, use createOrderV3 and supply paymentList at request level.
+    </documentation>
       <input message="tns:createOrder" />
       <output message="tns:CreateOrderResponse" />
     </operation>
     <operation name="createOrderV2">
+      <documentation>
+      The paymentList inside order is ignored by this method and is retained for backwards compatibility. To create an order and register payments, use createOrderV3 and supply paymentList at request level.
+    </documentation>
       <input message="tns:createOrderV2" />
       <output message="tns:CreateOrderV2Response" />
     </operation>
@@ -24077,6 +24583,9 @@
       <output message="tns:DetermineContractLinesResponse" />
     </operation>
     <operation name="createInvoiceFromPackingSlips">
+      <documentation>
+      use to create an invoice from one or more packing slips.
+    </documentation>
       <input message="tns:createInvoiceFromPackingSlips" />
       <output message="tns:CreateInvoiceFromPackingSlipsResponse" />
     </operation>
@@ -24151,6 +24660,10 @@
     <operation name="getOrderQueue">
       <input message="tns:getOrderQueue" />
       <output message="tns:GetOrderQueueResponse" />
+    </operation>
+    <operation name="invoiceLater">
+      <input message="tns:invoiceLater" />
+      <output message="tns:InvoiceLaterResponse" />
     </operation>
     <operation name="getWebhookConsumers">
       <input message="tns:getWebhookConsumers" />
@@ -25787,6 +26300,15 @@
         <SOAP:body use="literal" parts="Body" />
       </output>
     </operation>
+    <operation name="sendMail">
+      <SOAP:operation soapAction="" />
+      <input>
+        <SOAP:body use="literal" parts="Body" />
+      </input>
+      <output>
+        <SOAP:body use="literal" parts="Body" />
+      </output>
+    </operation>
     <operation name="getConfiguration">
       <SOAP:operation soapAction="" />
       <input>
@@ -26930,6 +27452,15 @@
         <SOAP:body use="literal" parts="Body" />
       </output>
     </operation>
+    <operation name="getTimelineEventMeta">
+      <SOAP:operation soapAction="" />
+      <input>
+        <SOAP:body use="literal" parts="Body" />
+      </input>
+      <output>
+        <SOAP:body use="literal" parts="Body" />
+      </output>
+    </operation>
     <operation name="getReportQuerySources">
       <SOAP:operation soapAction="" />
       <input>
@@ -27489,6 +28020,15 @@
       </output>
     </operation>
     <operation name="getOrderQueue">
+      <SOAP:operation soapAction="" />
+      <input>
+        <SOAP:body use="literal" parts="Body" />
+      </input>
+      <output>
+        <SOAP:body use="literal" parts="Body" />
+      </output>
+    </operation>
+    <operation name="invoiceLater">
       <SOAP:operation soapAction="" />
       <input>
         <SOAP:body use="literal" parts="Body" />

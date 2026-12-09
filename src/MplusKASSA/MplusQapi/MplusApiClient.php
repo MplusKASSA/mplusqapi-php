@@ -123,6 +123,13 @@ class MplusApiClient extends BaseSoapClient {
  TimelineEventFilter::class . ':entities' => 'MplusKASSA\MplusQapi\TimelineEventEntity',
  TimelineEventFilter::class . ':categories' => 'string',
  TimelineEventConditionList::class . ':condition' => 'MplusKASSA\MplusQapi\TimelineEventCondition',
+ JobAnswerList::class . ':answer' => 'MplusKASSA\MplusQapi\JobAnswer',
+ JobQuestionList::class . ':question' => 'MplusKASSA\MplusQapi\JobQuestion',
+ JobMessageList::class . ':message' => 'MplusKASSA\MplusQapi\JobMessage',
+ JobLogList::class . ':log' => 'MplusKASSA\MplusQapi\JobMessage',
+ JobFeedback::class . ':messages' => 'MplusKASSA\MplusQapi\JobMessage',
+ JobFeedback::class . ':logs' => 'MplusKASSA\MplusQapi\JobMessage',
+ JobFeedback::class . ':questions' => 'MplusKASSA\MplusQapi\JobQuestion',
  NumberSet::class . ':number' => 'int',
  SalesPriceList::class . ':salesPrice' => 'MplusKASSA\MplusQapi\SalesPrice',
  PriceGroupList::class . ':priceGroup' => 'MplusKASSA\MplusQapi\PriceGroup',
@@ -303,6 +310,7 @@ class MplusApiClient extends BaseSoapClient {
  PurchaseOrderV2::class . ':vatGroupList' => 'MplusKASSA\MplusQapi\VatGroup',
  PurchaseOrderV2::class . ':lineList' => 'MplusKASSA\MplusQapi\PurchaseOrderV2Line',
  PurchaseOrderV2::class . ':purchaseDeliveryNumbers' => 'MplusKASSA\MplusQapi\YearNumber',
+ PurchaseOrderV2::class . ':timelineEvents' => 'MplusKASSA\MplusQapi\TimelineEvent',
  PurchaseOrderV2List::class . ':purchaseOrder' => 'MplusKASSA\MplusQapi\PurchaseOrderV2',
  GetPurchaseOrdersV2Request::class . ':branchNumbers' => 'int',
  GetPurchaseOrdersV2Request::class . ':employeeNumbers' => 'int',
@@ -312,6 +320,7 @@ class MplusApiClient extends BaseSoapClient {
  GetPurchaseOrdersV2Request::class . ':articlePluNumbers' => 'MplusKASSA\MplusQapi\Text',
  GetPurchaseOrdersV2Request::class . ':articleBarcodes' => 'MplusKASSA\MplusQapi\Text',
  GetPurchaseOrdersV2Request::class . ':purchaseOrderStates' => 'string',
+ GetPurchaseOrdersV2Request::class . ':timelineEventConditions' => 'MplusKASSA\MplusQapi\TimelineEventCondition',
  SavePurchaseOrderV2LineList::class . ':line' => 'MplusKASSA\MplusQapi\SavePurchaseOrderV2Line',
  SavePurchaseOrderV2::class . ':lineList' => 'MplusKASSA\MplusQapi\SavePurchaseOrderV2Line',
  PurchaseDeliveryLineList::class . ':line' => 'MplusKASSA\MplusQapi\PurchaseDeliveryLine',
@@ -421,6 +430,9 @@ class MplusApiClient extends BaseSoapClient {
  ActiveCycleCount::class . ':lines' => 'MplusKASSA\MplusQapi\ActiveCycleCountLine',
  ArticleComponentList::class . ':articleComponent' => 'MplusKASSA\MplusQapi\ArticleComponent',
  SaveArticleComponentsRequest::class . ':articleComponents' => 'MplusKASSA\MplusQapi\ArticleComponent',
+ RecipientList::class . ':recipient' => 'string',
+ SendMailRequest::class . ':recipients' => 'string',
+ SendMailRequest::class . ':answers' => 'MplusKASSA\MplusQapi\JobAnswer',
  getSalesPriceListResponse::class . ':salesPrice' => 'MplusKASSA\MplusQapi\SalesPrice',
  getPriceGroupListResponse::class . ':priceGroup' => 'MplusKASSA\MplusQapi\PriceGroup',
  GetRelationsResponse::class . ':relationList' => 'MplusKASSA\MplusQapi\Relation',
@@ -813,6 +825,9 @@ class MplusApiClient extends BaseSoapClient {
  ReportArticlePerformance::class . ':branchList' => 'MplusKASSA\MplusQapi\ReportArticlePerformanceBranch',
  ReportArticlePerformanceList::class . ':articlePerformance' => 'MplusKASSA\MplusQapi\ReportArticlePerformance',
  RegisterTimelineEventsRequest::class . ':events' => 'MplusKASSA\MplusQapi\TimelineEvent',
+ TimelineEventMetaGroupList::class . ':group' => 'string',
+ TimelineEventMetaValues::class . ':groups' => 'string',
+ TimelineEventMetaValuesList::class . ':metaValues' => 'MplusKASSA\MplusQapi\TimelineEventMetaValues',
  ReportTurnoverByBranchResponse::class . ':turnoverList' => 'MplusKASSA\MplusQapi\ReportTurnoverByBranch',
  ReportTurnoverByEmployeeResponse::class . ':turnoverList' => 'MplusKASSA\MplusQapi\ReportTurnoverByEmployee',
  ReportTurnoverByActivityResponse::class . ':turnoverList' => 'MplusKASSA\MplusQapi\ReportTurnoverByActivity',
@@ -831,6 +846,7 @@ class MplusApiClient extends BaseSoapClient {
  ReportArticlePerformanceResponse::class . ':articlePerformanceList' => 'MplusKASSA\MplusQapi\ReportArticlePerformance',
  RegisterTimelineEventsResponse::class . ':events' => 'MplusKASSA\MplusQapi\TimelineEvent',
  GetTimelineEventsResponse::class . ':events' => 'MplusKASSA\MplusQapi\TimelineEvent',
+ GetTimelineEventMetaResponse::class . ':metaValuesList' => 'MplusKASSA\MplusQapi\TimelineEventMetaValues',
  ArticleNumberFilter::class . ':articleNumber' => 'int',
  Invoice::class . ':orderIds' => 'string',
  Invoice::class . ':extOrderIds' => 'string',
@@ -855,12 +871,14 @@ class MplusApiClient extends BaseSoapClient {
  GetSalesRepeatTemplatesRequest::class . ':branchNumbers' => 'int',
  GetSalesRepeatTemplatesRequest::class . ':ownerFilter' => 'string',
  GetSalesRepeatTemplatesRequest::class . ':branchGroupFilter' => 'int',
+ GetSalesRepeatTemplatesRequest::class . ':timelineEventConditions' => 'MplusKASSA\MplusQapi\TimelineEventCondition',
  SalesRepeatTemplateLine::class . ':componentList' => 'MplusKASSA\MplusQapi\SalesRepeatTemplateLine',
  SalesRepeatTemplateLine::class . ':preparationList' => 'MplusKASSA\MplusQapi\SalesRepeatTemplateLine',
  SalesRepeatTemplateLineList::class . ':line' => 'MplusKASSA\MplusQapi\SalesRepeatTemplateLine',
  SalesRepeatTemplateSchedule::class . ':specificDates' => '\DateTime',
  SalesRepeatTemplate::class . ':relationCategoryIds' => 'int',
  SalesRepeatTemplate::class . ':lineList' => 'MplusKASSA\MplusQapi\SalesRepeatTemplateLine',
+ SalesRepeatTemplate::class . ':timelineEvents' => 'MplusKASSA\MplusQapi\TimelineEvent',
  SalesRepeatTemplateList::class . ':salesRepeatTemplate' => 'MplusKASSA\MplusQapi\SalesRepeatTemplate',
  SaveSalesRepeatTemplateLine::class . ':componentList' => 'MplusKASSA\MplusQapi\SaveSalesRepeatTemplateLine',
  SaveSalesRepeatTemplateLine::class . ':preparationList' => 'MplusKASSA\MplusQapi\SaveSalesRepeatTemplateLine',
@@ -991,6 +1009,7 @@ class MplusApiClient extends BaseSoapClient {
  GetInvoicesRequest::class . ':contractFrequencyFilter' => 'string',
  GetInvoicesRequest::class . ':timelineEventConditions' => 'MplusKASSA\MplusQapi\TimelineEventCondition',
  PackingSlip::class . ':lineList' => 'MplusKASSA\MplusQapi\Line',
+ PackingSlip::class . ':timelineEvents' => 'MplusKASSA\MplusQapi\TimelineEvent',
  PackingSlipInput::class . ':lineList' => 'MplusKASSA\MplusQapi\LineInput',
  PackingSlipList::class . ':packingSlip' => 'MplusKASSA\MplusQapi\PackingSlip',
  GetPackingSlipsRequest::class . ':branchNumbers' => 'int',
@@ -1006,6 +1025,7 @@ class MplusApiClient extends BaseSoapClient {
  GetPackingSlipsRequest::class . ':ownerFilter' => 'string',
  GetPackingSlipsRequest::class . ':branchGroupFilter' => 'int',
  GetPackingSlipsRequest::class . ':typeFilter' => 'string',
+ GetPackingSlipsRequest::class . ':timelineEventConditions' => 'MplusKASSA\MplusQapi\TimelineEventCondition',
  SalesQueueFilter::class . ':ids' => 'string',
  SalesQueueFilter::class . ':salesObjectIds' => 'string',
  SalesQueueFilter::class . ':types' => 'string',
@@ -3161,6 +3181,18 @@ class MplusApiClient extends BaseSoapClient {
         $this->endRequest();
         return $res;
     }
+    public function sendMail(SendMailRequest $request, ?string $requestId = null) : SendMailResponse {
+        $opname = 'sendMail';
+        $this->startRequest($opname);
+        $reqobj = new sendMail();
+        $reqobj->request = $request;
+        $gen = new SoapGenerator();
+        $rq = $gen->write($reqobj, $opname);
+        $resp = $this->communicate($opname, $rq, $requestId);
+        $res = $this->parser->parse($resp);
+        $this->endRequest();
+        return $res;
+    }
     public function getConfiguration(GetConfigurationRequest $request, ?string $requestId = null) : GetConfigurationResponse {
         $opname = 'getConfiguration';
         $this->startRequest($opname);
@@ -4679,6 +4711,18 @@ class MplusApiClient extends BaseSoapClient {
         $this->endRequest();
         return $res;
     }
+    public function getTimelineEventMeta(GetTimelineEventMetaRequest $request, ?string $requestId = null) : GetTimelineEventMetaResponse {
+        $opname = 'getTimelineEventMeta';
+        $this->startRequest($opname);
+        $reqobj = new getTimelineEventMeta();
+        $reqobj->request = $request;
+        $gen = new SoapGenerator();
+        $rq = $gen->write($reqobj, $opname);
+        $resp = $this->communicate($opname, $rq, $requestId);
+        $res = $this->parser->parse($resp);
+        $this->endRequest();
+        return $res;
+    }
     public function getReportQuerySources(GetReportQuerySourcesRequest $request, ?string $requestId = null) : GetReportQuerySourcesResponse {
         $opname = 'getReportQuerySources';
         $this->startRequest($opname);
@@ -5433,6 +5477,18 @@ class MplusApiClient extends BaseSoapClient {
         $opname = 'getOrderQueue';
         $this->startRequest($opname);
         $reqobj = new getOrderQueue();
+        $reqobj->request = $request;
+        $gen = new SoapGenerator();
+        $rq = $gen->write($reqobj, $opname);
+        $resp = $this->communicate($opname, $rq, $requestId);
+        $res = $this->parser->parse($resp);
+        $this->endRequest();
+        return $res;
+    }
+    public function invoiceLater(InvoiceLaterRequest $request, ?string $requestId = null) : InvoiceLaterResponse {
+        $opname = 'invoiceLater';
+        $this->startRequest($opname);
+        $reqobj = new invoiceLater();
         $reqobj->request = $request;
         $gen = new SoapGenerator();
         $rq = $gen->write($reqobj, $opname);

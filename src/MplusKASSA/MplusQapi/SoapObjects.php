@@ -1251,6 +1251,7 @@ class TimelineEventEntity extends SoapObject {
 	public ?YearNumber $yearNumber = null;
 	public ?YearNumberPart $yearSubNumber = null;
 	public ?string $reference = null;
+	public ?int $number = null;
 	public function writeProps(SoapGenerator $gen): void {
 		$gen->out->writeElementNs(self::TNS, 'type', null, $this->type);
 		if ($this->uuid !== null) $gen->out->writeElementNs(self::TNS, 'uuid', null, $this->uuid);
@@ -1258,6 +1259,7 @@ class TimelineEventEntity extends SoapObject {
 		if ($this->yearNumber !== null) $this->yearNumber->write($gen, 'yearNumber');
 		if ($this->yearSubNumber !== null) $this->yearSubNumber->write($gen, 'yearSubNumber');
 		if ($this->reference !== null) $gen->out->writeElementNs(self::TNS, 'reference', null, $this->reference);
+		if ($this->number !== null) $gen->writeInt('number', $this->number);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -1322,6 +1324,7 @@ class TimelineEvent extends SoapObject {
 	public ?string $data = null;
 	public \DateTime $eventTs;
 	public ?\DateTime $createdTs = null;
+	public ?string $role = null;
 	public function __construct() {
 		$this->entity = new TimelineEventEntity();
 	}
@@ -1339,6 +1342,7 @@ class TimelineEvent extends SoapObject {
 		if ($this->data !== null) $gen->out->writeElementNs(self::TNS, 'data', null, $this->data);
 		$gen->writeDateTime('eventTs', $this->eventTs);
 		if ($this->createdTs !== null) $gen->writeDateTime('createdTs', $this->createdTs);
+		if ($this->role !== null) $gen->out->writeElementNs(self::TNS, 'role', null, $this->role);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -2855,6 +2859,169 @@ class TimelineEventConditionList extends SoapObject {
 	public function __construct($list = array()) { $this->condition = $list; }
 	public function writeProps(SoapGenerator $gen): void {
 		foreach ($this->condition as $elem) $elem->write($gen, 'condition');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class JobBooleanAnswer extends SoapObject {
+	public bool $value;
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->writeBool('value', $this->value);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class JobAnswer extends SoapObject {
+	public string $questionId;
+	public string $type;
+	public ?JobBooleanAnswer $booleanAnswer = null;
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'questionId', null, $this->questionId);
+		$gen->out->writeElementNs(self::TNS, 'type', null, $this->type);
+		if ($this->booleanAnswer !== null) $this->booleanAnswer->write($gen, 'booleanAnswer');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class JobAnswerList extends SoapObject {
+	/** @var JobAnswer[] */
+	public $answer = array();
+	public function __construct($list = array()) { $this->answer = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->answer as $elem) $elem->write($gen, 'answer');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class JobBooleanQuestion extends SoapObject {
+	public string $yesLabel;
+	public string $noLabel;
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'yesLabel', null, $this->yesLabel);
+		$gen->out->writeElementNs(self::TNS, 'noLabel', null, $this->noLabel);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class JobQuestion extends SoapObject {
+	public string $id;
+	public string $type;
+	public string $role;
+	public string $title;
+	public string $message;
+	public ?JobBooleanQuestion $booleanQuestion = null;
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'id', null, $this->id);
+		$gen->out->writeElementNs(self::TNS, 'type', null, $this->type);
+		$gen->out->writeElementNs(self::TNS, 'role', null, $this->role);
+		$gen->out->writeElementNs(self::TNS, 'title', null, $this->title);
+		$gen->out->writeElementNs(self::TNS, 'message', null, $this->message);
+		if ($this->booleanQuestion !== null) $this->booleanQuestion->write($gen, 'booleanQuestion');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class JobQuestionList extends SoapObject {
+	/** @var JobQuestion[] */
+	public $question = array();
+	public function __construct($list = array()) { $this->question = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->question as $elem) $elem->write($gen, 'question');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class JobMessage extends SoapObject {
+	public string $role;
+	public string $message;
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'role', null, $this->role);
+		$gen->out->writeElementNs(self::TNS, 'message', null, $this->message);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class JobMessageList extends SoapObject {
+	/** @var JobMessage[] */
+	public $message = array();
+	public function __construct($list = array()) { $this->message = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->message as $elem) $elem->write($gen, 'message');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class JobLogList extends SoapObject {
+	/** @var JobMessage[] */
+	public $log = array();
+	public function __construct($list = array()) { $this->log = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->log as $elem) $elem->write($gen, 'log');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class JobFeedback extends SoapObject {
+	public string $state;
+	public string $summary;
+	/** @var JobMessage[] */
+	public $messages = array();
+	/** @var JobMessage[] */
+	public $logs = array();
+	/** @var JobQuestion[] */
+	public $questions = array();
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'state', null, $this->state);
+		$gen->out->writeElementNs(self::TNS, 'summary', null, $this->summary);
+		$tmp_messages = new JobMessageList($this->messages);
+$tmp_messages->write($gen, 'messages');
+
+		$tmp_logs = new JobLogList($this->logs);
+$tmp_logs->write($gen, 'logs');
+
+		$tmp_questions = new JobQuestionList($this->questions);
+$tmp_questions->write($gen, 'questions');
+
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -5031,6 +5198,7 @@ class CancelOrderV2Request extends SoapObject {
 	public WorkplaceIdentifier $workplace;
 	public EmployeeIdentifier $employee;
 	public string $orderId;
+	public ?string $reason = null;
 	public function __construct() {
 		$this->workplace = new WorkplaceIdentifier();
 		$this->employee = new EmployeeIdentifier();
@@ -5039,6 +5207,7 @@ class CancelOrderV2Request extends SoapObject {
 		$this->workplace->write($gen, 'workplace');
 		$this->employee->write($gen, 'employee');
 		$gen->out->writeElementNs(self::TNS, 'orderId', null, $this->orderId);
+		if ($this->reason !== null) $gen->out->writeElementNs(self::TNS, 'reason', null, $this->reason);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -5067,11 +5236,13 @@ class PayInvoiceRequest extends SoapObject {
 	public string $invoiceId;
 	/** @var Payment[] */
 	public $paymentList = array();
+	public ?string $extInvoiceId = null;
 	public function writeProps(SoapGenerator $gen): void {
 		$gen->out->writeElementNs(self::TNS, 'invoiceId', null, $this->invoiceId);
 		$tmp_paymentList = new PaymentList($this->paymentList);
 $tmp_paymentList->write($gen, 'paymentList');
 
+		if ($this->extInvoiceId !== null) $gen->out->writeElementNs(self::TNS, 'extInvoiceId', null, $this->extInvoiceId);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -8028,6 +8199,8 @@ class PurchaseOrderV2 extends SoapObject {
 	/** @var YearNumber[] */
 	public $purchaseDeliveryNumbers = null;
 	public ?Address $deliveryAddress = null;
+	/** @var TimelineEvent[] */
+	public $timelineEvents = null;
 	public function writeProps(SoapGenerator $gen): void {
 		if ($this->purchaseOrderNumber !== null) $this->purchaseOrderNumber->write($gen, 'purchaseOrderNumber');
 		if ($this->extPurchaseOrderId !== null) $gen->out->writeElementNs(self::TNS, 'extPurchaseOrderId', null, $this->extPurchaseOrderId);
@@ -8064,6 +8237,10 @@ $tmp_purchaseDeliveryNumbers = new YearNumberList($this->purchaseDeliveryNumbers
 $tmp_purchaseDeliveryNumbers->write($gen, 'purchaseDeliveryNumbers');
 }
 		if ($this->deliveryAddress !== null) $this->deliveryAddress->write($gen, 'deliveryAddress');
+		if ($this->timelineEvents !== null) {
+$tmp_timelineEvents = new TimelineEventList($this->timelineEvents);
+$tmp_timelineEvents->write($gen, 'timelineEvents');
+}
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -8112,6 +8289,12 @@ class GetPurchaseOrdersV2Request extends SoapObject {
 	/** @var string[] */
 	public $purchaseOrderStates = array();
 	public ?bool $includeLineList = null;
+	public ?bool $includeLastMailTimelineEvents = null;
+	public ?TimelineEventSubFilter $lastMailTimelineEventsFilter = null;
+	public ?bool $includeOtherTimelineEvents = null;
+	public ?TimelineEventSubFilter $otherTimelineEventsFilter = null;
+	/** @var TimelineEventCondition[] */
+	public $timelineEventConditions = null;
 	public function writeProps(SoapGenerator $gen): void {
 		if ($this->purchaseOrderNumber !== null) $this->purchaseOrderNumber->write($gen, 'purchaseOrderNumber');
 		if ($this->extPurchaseOrderId !== null) $gen->out->writeElementNs(self::TNS, 'extPurchaseOrderId', null, $this->extPurchaseOrderId);
@@ -8136,6 +8319,14 @@ $tmp_articleBarcodes->write($gen, 'articleBarcodes');
 }
 		foreach ($this->purchaseOrderStates as $elem) $gen->out->writeElementNs(self::TNS, 'purchaseOrderStates', null, $elem);
 		if ($this->includeLineList !== null) $gen->writeBool('includeLineList', $this->includeLineList);
+		if ($this->includeLastMailTimelineEvents !== null) $gen->writeBool('includeLastMailTimelineEvents', $this->includeLastMailTimelineEvents);
+		if ($this->lastMailTimelineEventsFilter !== null) $this->lastMailTimelineEventsFilter->write($gen, 'lastMailTimelineEventsFilter');
+		if ($this->includeOtherTimelineEvents !== null) $gen->writeBool('includeOtherTimelineEvents', $this->includeOtherTimelineEvents);
+		if ($this->otherTimelineEventsFilter !== null) $this->otherTimelineEventsFilter->write($gen, 'otherTimelineEventsFilter');
+		if ($this->timelineEventConditions !== null) {
+$tmp_timelineEventConditions = new TimelineEventConditionList($this->timelineEventConditions);
+$tmp_timelineEventConditions->write($gen, 'timelineEventConditions');
+}
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -8233,6 +8424,7 @@ class SavePurchaseOrderV2 extends SoapObject {
 	public ?string $vatMethod = null;
 	public ?int $versionNumber = null;
 	public ?string $deliveryAddressId = null;
+	public ?string $cancelReason = null;
 	/** @var SavePurchaseOrderV2Line[] */
 	public $lineList = null;
 	public function writeProps(SoapGenerator $gen): void {
@@ -8248,6 +8440,7 @@ class SavePurchaseOrderV2 extends SoapObject {
 		if ($this->vatMethod !== null) $gen->out->writeElementNs(self::TNS, 'vatMethod', null, $this->vatMethod);
 		if ($this->versionNumber !== null) $gen->writeInt('versionNumber', $this->versionNumber);
 		if ($this->deliveryAddressId !== null) $gen->out->writeElementNs(self::TNS, 'deliveryAddressId', null, $this->deliveryAddressId);
+		if ($this->cancelReason !== null) $gen->out->writeElementNs(self::TNS, 'cancelReason', null, $this->cancelReason);
 		if ($this->lineList !== null) {
 $tmp_lineList = new SavePurchaseOrderV2LineList($this->lineList);
 $tmp_lineList->write($gen, 'lineList');
@@ -11506,6 +11699,55 @@ class StartAutomaticDormantArticleCountRequest extends IdempotentReq {
 	}
 }
 
+class RecipientList extends SoapObject {
+	/** @var string[] */
+	public $recipient = array();
+	public function __construct($list = array()) { $this->recipient = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->recipient as $elem) $gen->out->writeElementNs(self::TNS, 'recipient', null, $elem);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class SendMailRequest extends IdempotentReq {
+	public TimelineEventEntity $entity;
+	/** @var string[] */
+	public $recipients = array();
+	public string $emailTemplateId;
+	public int $countryCode;
+	public string $customText;
+	public string $consolidationMode;
+	/** @var JobAnswer[] */
+	public $answers = null;
+	public function __construct() {
+		$this->entity = new TimelineEventEntity();
+	}
+	public function writeProps(SoapGenerator $gen): void {
+	    parent::writeProps($gen);
+		$this->entity->write($gen, 'entity');
+		$tmp_recipients = new RecipientList($this->recipients);
+$tmp_recipients->write($gen, 'recipients');
+
+		$gen->out->writeElementNs(self::TNS, 'emailTemplateId', null, $this->emailTemplateId);
+		$gen->writeInt('countryCode', $this->countryCode);
+		$gen->out->writeElementNs(self::TNS, 'customText', null, $this->customText);
+		$gen->out->writeElementNs(self::TNS, 'consolidationMode', null, $this->consolidationMode);
+		if ($this->answers !== null) {
+$tmp_answers = new JobAnswerList($this->answers);
+$tmp_answers->write($gen, 'answers');
+}
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
 class getSalesPriceListResponse extends SoapObject {
 	/** @var SalesPrice[] */
 	public $salesPrice = array();
@@ -13932,6 +14174,22 @@ $tmp_articleNumbers->write($gen, 'articleNumbers');
 	}
 }
 
+class SendMailResponse extends IdempotentResp {
+	public JobFeedback $jobFeedback;
+	public function __construct() {
+		$this->jobFeedback = new JobFeedback();
+	}
+	public function writeProps(SoapGenerator $gen): void {
+	    parent::writeProps($gen);
+		$this->jobFeedback->write($gen, 'jobFeedback');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
 class RequestDateFilter extends SoapObject {
 	public \DateTime $fromFinancialDate;
 	public \DateTime $throughFinancialDate;
@@ -14399,6 +14657,7 @@ class ConfigurationItem extends SoapObject {
 	public ?string $pathFilter = null;
 	public ?int $pathFilterIndex = null;
 	public string $per;
+	public ?string $printLayoutKind = null;
 	public function writeProps(SoapGenerator $gen): void {
 		$gen->out->writeElementNs(self::TNS, 'configurationKey', null, $this->configurationKey);
 		$gen->out->writeElementNs(self::TNS, 'description', null, $this->description);
@@ -14420,6 +14679,7 @@ class ConfigurationItem extends SoapObject {
 		if ($this->pathFilter !== null) $gen->out->writeElementNs(self::TNS, 'pathFilter', null, $this->pathFilter);
 		if ($this->pathFilterIndex !== null) $gen->writeInt('pathFilterIndex', $this->pathFilterIndex);
 		$gen->out->writeElementNs(self::TNS, 'per', null, $this->per);
+		if ($this->printLayoutKind !== null) $gen->out->writeElementNs(self::TNS, 'printLayoutKind', null, $this->printLayoutKind);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -22217,6 +22477,66 @@ class GetTimelineEventsRequest extends SoapObject {
 	}
 }
 
+class TimelineEventMetaGroupList extends SoapObject {
+	/** @var string[] */
+	public $group = array();
+	public function __construct($list = array()) { $this->group = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->group as $elem) $gen->out->writeElementNs(self::TNS, 'group', null, $elem);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class TimelineEventMetaValues extends SoapObject {
+	public string $type;
+	/** @var string[] */
+	public $groups = array();
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'type', null, $this->type);
+		$tmp_groups = new TimelineEventMetaGroupList($this->groups);
+$tmp_groups->write($gen, 'groups');
+
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class TimelineEventMetaValuesList extends SoapObject {
+	/** @var TimelineEventMetaValues[] */
+	public $metaValues = array();
+	public function __construct($list = array()) { $this->metaValues = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->metaValues as $elem) $elem->write($gen, 'metaValues');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class GetTimelineEventMetaRequest extends SoapObject {
+	public TimelineEventFilter $filter;
+	public function __construct() {
+		$this->filter = new TimelineEventFilter();
+	}
+	public function writeProps(SoapGenerator $gen): void {
+		$this->filter->write($gen, 'filter');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
 class reportError extends SoapObject {
 	public string $code;
 	public string $details;
@@ -22341,10 +22661,10 @@ class AssembleReportRequest extends SoapObject {
 
 class ExecuteReportPresetRequest extends SoapObject {
 	public string $presetId;
-	public ?string $queryFiltersJson = null;
+	public ?string $inputsJson = null;
 	public function writeProps(SoapGenerator $gen): void {
 		$gen->out->writeElementNs(self::TNS, 'presetId', null, $this->presetId);
-		if ($this->queryFiltersJson !== null) $gen->out->writeElementNs(self::TNS, 'queryFiltersJson', null, $this->queryFiltersJson);
+		if ($this->inputsJson !== null) $gen->out->writeElementNs(self::TNS, 'inputsJson', null, $this->inputsJson);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -22634,6 +22954,23 @@ class GetTimelineEventsResponse extends SoapObject {
 		if ($this->events !== null) {
 $tmp_events = new TimelineEventList($this->events);
 $tmp_events->write($gen, 'events');
+}
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class GetTimelineEventMetaResponse extends SoapObject {
+	/** @var TimelineEventMetaValues[] */
+	public $metaValuesList = null;
+	public function __construct($list = array()) { $this->metaValuesList = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		if ($this->metaValuesList !== null) {
+$tmp_metaValuesList = new TimelineEventMetaValuesList($this->metaValuesList);
+$tmp_metaValuesList->write($gen, 'metaValuesList');
 }
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
@@ -23107,6 +23444,12 @@ class GetSalesRepeatTemplatesRequest extends SoapObject {
 	/** @var int[] */
 	public $branchGroupFilter = null;
 	public ?bool $includeLineList = null;
+	public ?bool $includeLastMailTimelineEvents = null;
+	public ?TimelineEventSubFilter $lastMailTimelineEventsFilter = null;
+	public ?bool $includeOtherTimelineEvents = null;
+	public ?TimelineEventSubFilter $otherTimelineEventsFilter = null;
+	/** @var TimelineEventCondition[] */
+	public $timelineEventConditions = null;
 	public function writeProps(SoapGenerator $gen): void {
 		if ($this->dateFilter !== null) $this->dateFilter->write($gen, 'dateFilter');
 		if ($this->relationFilter !== null) {
@@ -23132,6 +23475,14 @@ $tmp_branchGroupFilter = new BranchGroupFilter($this->branchGroupFilter);
 $tmp_branchGroupFilter->write($gen, 'branchGroupFilter');
 }
 		if ($this->includeLineList !== null) $gen->writeBool('includeLineList', $this->includeLineList);
+		if ($this->includeLastMailTimelineEvents !== null) $gen->writeBool('includeLastMailTimelineEvents', $this->includeLastMailTimelineEvents);
+		if ($this->lastMailTimelineEventsFilter !== null) $this->lastMailTimelineEventsFilter->write($gen, 'lastMailTimelineEventsFilter');
+		if ($this->includeOtherTimelineEvents !== null) $gen->writeBool('includeOtherTimelineEvents', $this->includeOtherTimelineEvents);
+		if ($this->otherTimelineEventsFilter !== null) $this->otherTimelineEventsFilter->write($gen, 'otherTimelineEventsFilter');
+		if ($this->timelineEventConditions !== null) {
+$tmp_timelineEventConditions = new TimelineEventConditionList($this->timelineEventConditions);
+$tmp_timelineEventConditions->write($gen, 'timelineEventConditions');
+}
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -23309,6 +23660,8 @@ class SalesRepeatTemplate extends SoapObject {
 	public ?bool $staticPrices = null;
 	public ?\DateTime $restartAfterDate = null;
 	public ?int $orderCategoryNumber = null;
+	/** @var TimelineEvent[] */
+	public $timelineEvents = null;
 	public function __construct() {
 		$this->schedule = new SalesRepeatTemplateSchedule();
 	}
@@ -23348,6 +23701,10 @@ $tmp_lineList->write($gen, 'lineList');
 		if ($this->staticPrices !== null) $gen->writeBool('staticPrices', $this->staticPrices);
 		if ($this->restartAfterDate !== null) $gen->writeDate('restartAfterDate', $this->restartAfterDate);
 		if ($this->orderCategoryNumber !== null) $gen->writeInt('orderCategoryNumber', $this->orderCategoryNumber);
+		if ($this->timelineEvents !== null) {
+$tmp_timelineEvents = new TimelineEventList($this->timelineEvents);
+$tmp_timelineEvents->write($gen, 'timelineEvents');
+}
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -23509,6 +23866,7 @@ class PauseSalesRepeatTemplatesRequest extends IdempotentReq {
 	/** @var string[] */
 	public $templateIds = null;
 	public ?\DateTime $restartAfterDate = null;
+	public ?string $reason = null;
 	public function writeProps(SoapGenerator $gen): void {
 	    parent::writeProps($gen);
 		if ($this->templateIds !== null) {
@@ -23516,6 +23874,7 @@ $tmp_templateIds = new IdList($this->templateIds);
 $tmp_templateIds->write($gen, 'templateIds');
 }
 		if ($this->restartAfterDate !== null) $gen->writeDate('restartAfterDate', $this->restartAfterDate);
+		if ($this->reason !== null) $gen->out->writeElementNs(self::TNS, 'reason', null, $this->reason);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -23527,13 +23886,14 @@ $tmp_templateIds->write($gen, 'templateIds');
 class RestartSalesRepeatTemplatesRequest extends IdempotentReq {
 	/** @var string[] */
 	public $templateIds = null;
-	public function __construct($list = array()) { $this->templateIds = $list; }
+	public ?string $reason = null;
 	public function writeProps(SoapGenerator $gen): void {
 	    parent::writeProps($gen);
 		if ($this->templateIds !== null) {
 $tmp_templateIds = new IdList($this->templateIds);
 $tmp_templateIds->write($gen, 'templateIds');
 }
+		if ($this->reason !== null) $gen->out->writeElementNs(self::TNS, 'reason', null, $this->reason);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -23545,13 +23905,14 @@ $tmp_templateIds->write($gen, 'templateIds');
 class StopSalesRepeatTemplatesRequest extends IdempotentReq {
 	/** @var string[] */
 	public $templateIds = null;
-	public function __construct($list = array()) { $this->templateIds = $list; }
+	public ?string $reason = null;
 	public function writeProps(SoapGenerator $gen): void {
 	    parent::writeProps($gen);
 		if ($this->templateIds !== null) {
 $tmp_templateIds = new IdList($this->templateIds);
 $tmp_templateIds->write($gen, 'templateIds');
 }
+		if ($this->reason !== null) $gen->out->writeElementNs(self::TNS, 'reason', null, $this->reason);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -24591,6 +24952,7 @@ class Proposal extends SoapObject {
 	public $branchInvoiceNumbers = null;
 	/** @var TimelineEvent[] */
 	public $timelineEvents = null;
+	public ?int $versionNumber = null;
 	public function writeProps(SoapGenerator $gen): void {
 		if ($this->proposalId !== null) $gen->out->writeElementNs(self::TNS, 'proposalId', null, $this->proposalId);
 		if ($this->extProposalId !== null) $gen->out->writeElementNs(self::TNS, 'extProposalId', null, $this->extProposalId);
@@ -24665,6 +25027,7 @@ $tmp_branchInvoiceNumbers->write($gen, 'branchInvoiceNumbers');
 $tmp_timelineEvents = new TimelineEventList($this->timelineEvents);
 $tmp_timelineEvents->write($gen, 'timelineEvents');
 }
+		if ($this->versionNumber !== null) $gen->writeInt('versionNumber', $this->versionNumber);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -25669,6 +26032,8 @@ class PackingSlip extends SoapObject {
 	public ?TransactionNumber $branchInvoiceNumber = null;
 	public ?SalesQueueEntry $queueEntry = null;
 	public bool $isBasedOnSalesOrder;
+	/** @var TimelineEvent[] */
+	public $timelineEvents = null;
 	public function writeProps(SoapGenerator $gen): void {
 		$gen->out->writeElementNs(self::TNS, 'packingSlipId', null, $this->packingSlipId);
 		if ($this->packingSlipNumber !== null) $this->packingSlipNumber->write($gen, 'packingSlipNumber');
@@ -25723,6 +26088,10 @@ $tmp_lineList->write($gen, 'lineList');
 		if ($this->branchInvoiceNumber !== null) $this->branchInvoiceNumber->write($gen, 'branchInvoiceNumber');
 		if ($this->queueEntry !== null) $this->queueEntry->write($gen, 'queueEntry');
 		$gen->writeBool('isBasedOnSalesOrder', $this->isBasedOnSalesOrder);
+		if ($this->timelineEvents !== null) {
+$tmp_timelineEvents = new TimelineEventList($this->timelineEvents);
+$tmp_timelineEvents->write($gen, 'timelineEvents');
+}
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -25823,6 +26192,12 @@ class GetPackingSlipsRequest extends SoapObject {
 	/** @var string[] */
 	public $typeFilter = array();
 	public ?bool $includeQueuedSnapshots = null;
+	public ?bool $includeLastMailTimelineEvents = null;
+	public ?TimelineEventSubFilter $lastMailTimelineEventsFilter = null;
+	public ?bool $includeOtherTimelineEvents = null;
+	public ?TimelineEventSubFilter $otherTimelineEventsFilter = null;
+	/** @var TimelineEventCondition[] */
+	public $timelineEventConditions = null;
 	public function writeProps(SoapGenerator $gen): void {
 		if ($this->syncMarker !== null) $gen->writeInt('syncMarker', $this->syncMarker);
 		if ($this->syncMarkerLimit !== null) $gen->writeInt('syncMarkerLimit', $this->syncMarkerLimit);
@@ -25856,6 +26231,14 @@ $tmp_branchGroupFilter->write($gen, 'branchGroupFilter');
 		if ($this->includeLineList !== null) $gen->writeBool('includeLineList', $this->includeLineList);
 		foreach ($this->typeFilter as $elem) $gen->out->writeElementNs(self::TNS, 'typeFilter', null, $elem);
 		if ($this->includeQueuedSnapshots !== null) $gen->writeBool('includeQueuedSnapshots', $this->includeQueuedSnapshots);
+		if ($this->includeLastMailTimelineEvents !== null) $gen->writeBool('includeLastMailTimelineEvents', $this->includeLastMailTimelineEvents);
+		if ($this->lastMailTimelineEventsFilter !== null) $this->lastMailTimelineEventsFilter->write($gen, 'lastMailTimelineEventsFilter');
+		if ($this->includeOtherTimelineEvents !== null) $gen->writeBool('includeOtherTimelineEvents', $this->includeOtherTimelineEvents);
+		if ($this->otherTimelineEventsFilter !== null) $this->otherTimelineEventsFilter->write($gen, 'otherTimelineEventsFilter');
+		if ($this->timelineEventConditions !== null) {
+$tmp_timelineEventConditions = new TimelineEventConditionList($this->timelineEventConditions);
+$tmp_timelineEventConditions->write($gen, 'timelineEventConditions');
+}
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -25898,6 +26281,7 @@ class ProcessPackingSlipRequest extends IdempotentReq {
 class CancelPackingSlipRequest extends IdempotentReq {
 	public string $packingSlipId;
 	public WorkplaceIdentifier $workplaceKey;
+	public ?string $reason = null;
 	public function __construct() {
 		$this->workplaceKey = new WorkplaceIdentifier();
 	}
@@ -25905,6 +26289,7 @@ class CancelPackingSlipRequest extends IdempotentReq {
 	    parent::writeProps($gen);
 		$gen->out->writeElementNs(self::TNS, 'packingSlipId', null, $this->packingSlipId);
 		$this->workplaceKey->write($gen, 'workplaceKey');
+		if ($this->reason !== null) $gen->out->writeElementNs(self::TNS, 'reason', null, $this->reason);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -25982,6 +26367,31 @@ class GetOrderQueueRequest extends SoapObject {
 		$this->filter->write($gen, 'filter');
 		if ($this->loadOrder !== null) $gen->writeBool('loadOrder', $this->loadOrder);
 		if ($this->latestOnly !== null) $gen->writeBool('latestOnly', $this->latestOnly);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class InvoiceLaterRequest extends IdempotentReq {
+	public ?string $orderId = null;
+	public ?int $versionNumber = null;
+	public ?int $changeCounter = null;
+	public ?int $employeeNumber = null;
+	public ?WorkplaceIdentifier $workplaceKey = null;
+	public ?PackingSlipInput $packingSlip = null;
+	public ?string $costPlace = null;
+	public function writeProps(SoapGenerator $gen): void {
+	    parent::writeProps($gen);
+		if ($this->orderId !== null) $gen->out->writeElementNs(self::TNS, 'orderId', null, $this->orderId);
+		if ($this->versionNumber !== null) $gen->writeInt('versionNumber', $this->versionNumber);
+		if ($this->changeCounter !== null) $gen->writeInt('changeCounter', $this->changeCounter);
+		if ($this->employeeNumber !== null) $gen->writeInt('employeeNumber', $this->employeeNumber);
+		if ($this->workplaceKey !== null) $this->workplaceKey->write($gen, 'workplaceKey');
+		if ($this->packingSlip !== null) $this->packingSlip->write($gen, 'packingSlip');
+		if ($this->costPlace !== null) $gen->out->writeElementNs(self::TNS, 'costPlace', null, $this->costPlace);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -26869,6 +27279,25 @@ $tmp_orderQueueEntryList = new SalesQueueEntryList($this->orderQueueEntryList);
 $tmp_orderQueueEntryList->write($gen, 'orderQueueEntryList');
 }
 		if ($this->lastOrder !== null) $this->lastOrder->write($gen, 'lastOrder');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class InvoiceLaterResponse extends IdempotentResp {
+	public string $resultCode;
+	public ?string $errorMessage = null;
+	public ?PackingSlip $packingSlip = null;
+	public ?SalesProcessorResult $processorResult = null;
+	public function writeProps(SoapGenerator $gen): void {
+	    parent::writeProps($gen);
+		$gen->out->writeElementNs(self::TNS, 'resultCode', null, $this->resultCode);
+		if ($this->errorMessage !== null) $gen->out->writeElementNs(self::TNS, 'errorMessage', null, $this->errorMessage);
+		if ($this->packingSlip !== null) $this->packingSlip->write($gen, 'packingSlip');
+		if ($this->processorResult !== null) $this->processorResult->write($gen, 'processorResult');
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -31906,6 +32335,21 @@ class startAutomaticDormantArticleCount extends SoapObject {
 	}
 }
 
+class sendMail extends SoapObject {
+	public SendMailRequest $request;
+	public function __construct() {
+		$this->request = new SendMailRequest();
+	}
+	public function writeProps(SoapGenerator $gen): void {
+		$this->request->write($gen, 'request');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
 class getConfiguration extends SoapObject {
 	public GetConfigurationRequest $request;
 	public function __construct() {
@@ -33772,6 +34216,21 @@ class getTimelineEvents extends SoapObject {
 	}
 }
 
+class getTimelineEventMeta extends SoapObject {
+	public GetTimelineEventMetaRequest $request;
+	public function __construct() {
+		$this->request = new GetTimelineEventMetaRequest();
+	}
+	public function writeProps(SoapGenerator $gen): void {
+		$this->request->write($gen, 'request');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
 class getReportQuerySources extends SoapObject {
 	public GetReportQuerySourcesRequest $request;
 	public function __construct() {
@@ -34696,6 +35155,21 @@ class getOrderQueue extends SoapObject {
 	public GetOrderQueueRequest $request;
 	public function __construct() {
 		$this->request = new GetOrderQueueRequest();
+	}
+	public function writeProps(SoapGenerator $gen): void {
+		$this->request->write($gen, 'request');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class invoiceLater extends SoapObject {
+	public InvoiceLaterRequest $request;
+	public function __construct() {
+		$this->request = new InvoiceLaterRequest();
 	}
 	public function writeProps(SoapGenerator $gen): void {
 		$this->request->write($gen, 'request');

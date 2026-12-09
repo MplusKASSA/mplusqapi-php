@@ -119,6 +119,16 @@ class SoapParser extends BaseSoapParser {
 			case 'TimelineEventFilter': return $this->load_TimelineEventFilter($in);
 			case 'TimelineEventCondition': return $this->load_TimelineEventCondition($in);
 			case 'TimelineEventConditionList': return $this->load_TimelineEventConditionList($in);
+			case 'JobBooleanAnswer': return $this->load_JobBooleanAnswer($in);
+			case 'JobAnswer': return $this->load_JobAnswer($in);
+			case 'JobAnswerList': return $this->load_JobAnswerList($in);
+			case 'JobBooleanQuestion': return $this->load_JobBooleanQuestion($in);
+			case 'JobQuestion': return $this->load_JobQuestion($in);
+			case 'JobQuestionList': return $this->load_JobQuestionList($in);
+			case 'JobMessage': return $this->load_JobMessage($in);
+			case 'JobMessageList': return $this->load_JobMessageList($in);
+			case 'JobLogList': return $this->load_JobLogList($in);
+			case 'JobFeedback': return $this->load_JobFeedback($in);
 			case 'YearNumberVersion': return $this->load_YearNumberVersion($in);
 			case 'WorkplaceYearNumber': return $this->load_WorkplaceYearNumber($in);
 			case 'NumberSet': return $this->load_NumberSet($in);
@@ -481,6 +491,8 @@ class SoapParser extends BaseSoapParser {
 			case 'ArticleComponentList': return $this->load_ArticleComponentList($in);
 			case 'SaveArticleComponentsRequest': return $this->load_SaveArticleComponentsRequest($in);
 			case 'StartAutomaticDormantArticleCountRequest': return $this->load_StartAutomaticDormantArticleCountRequest($in);
+			case 'RecipientList': return $this->load_RecipientList($in);
+			case 'SendMailRequest': return $this->load_SendMailRequest($in);
 			case 'getSalesPriceListResponse': return $this->load_getSalesPriceListResponse($in);
 			case 'getPriceGroupListResponse': return $this->load_getPriceGroupListResponse($in);
 			case 'LogMistakeResponse': return $this->load_LogMistakeResponse($in);
@@ -627,6 +639,7 @@ class SoapParser extends BaseSoapParser {
 			case 'GetArticleComponentsResponse': return $this->load_GetArticleComponentsResponse($in);
 			case 'SaveArticleComponentsResponse': return $this->load_SaveArticleComponentsResponse($in);
 			case 'StartAutomaticDormantArticleCountResponse': return $this->load_StartAutomaticDormantArticleCountResponse($in);
+			case 'SendMailResponse': return $this->load_SendMailResponse($in);
 			case 'RequestDateFilter': return $this->load_RequestDateFilter($in);
 			case 'RequestBranchFilter': return $this->load_RequestBranchFilter($in);
 			case 'RequestEmployeeFilter': return $this->load_RequestEmployeeFilter($in);
@@ -1057,6 +1070,10 @@ class SoapParser extends BaseSoapParser {
 			case 'ReportArticlePerformanceList': return $this->load_ReportArticlePerformanceList($in);
 			case 'RegisterTimelineEventsRequest': return $this->load_RegisterTimelineEventsRequest($in);
 			case 'GetTimelineEventsRequest': return $this->load_GetTimelineEventsRequest($in);
+			case 'TimelineEventMetaGroupList': return $this->load_TimelineEventMetaGroupList($in);
+			case 'TimelineEventMetaValues': return $this->load_TimelineEventMetaValues($in);
+			case 'TimelineEventMetaValuesList': return $this->load_TimelineEventMetaValuesList($in);
+			case 'GetTimelineEventMetaRequest': return $this->load_GetTimelineEventMetaRequest($in);
 			case 'reportError': return $this->load_reportError($in);
 			case 'GetReportQuerySourcesRequest': return $this->load_GetReportQuerySourcesRequest($in);
 			case 'GetReportPresetsRequest': return $this->load_GetReportPresetsRequest($in);
@@ -1086,6 +1103,7 @@ class SoapParser extends BaseSoapParser {
 			case 'ReportArticlePerformanceResponse': return $this->load_ReportArticlePerformanceResponse($in);
 			case 'RegisterTimelineEventsResponse': return $this->load_RegisterTimelineEventsResponse($in);
 			case 'GetTimelineEventsResponse': return $this->load_GetTimelineEventsResponse($in);
+			case 'GetTimelineEventMetaResponse': return $this->load_GetTimelineEventMetaResponse($in);
 			case 'GetReportQuerySourcesResponse': return $this->load_GetReportQuerySourcesResponse($in);
 			case 'GetReportPresetsResponse': return $this->load_GetReportPresetsResponse($in);
 			case 'GetDashboardsResponse': return $this->load_GetDashboardsResponse($in);
@@ -1213,6 +1231,7 @@ class SoapParser extends BaseSoapParser {
 			case 'SalesQueueFilter': return $this->load_SalesQueueFilter($in);
 			case 'GetPackingSlipQueueRequest': return $this->load_GetPackingSlipQueueRequest($in);
 			case 'GetOrderQueueRequest': return $this->load_GetOrderQueueRequest($in);
+			case 'InvoiceLaterRequest': return $this->load_InvoiceLaterRequest($in);
 			case 'GetSalesRepeatTemplatesResponse': return $this->load_GetSalesRepeatTemplatesResponse($in);
 			case 'SaveSalesRepeatTemplateResponse': return $this->load_SaveSalesRepeatTemplateResponse($in);
 			case 'PauseSalesRepeatTemplatesResponse': return $this->load_PauseSalesRepeatTemplatesResponse($in);
@@ -1261,6 +1280,7 @@ class SoapParser extends BaseSoapParser {
 			case 'CancelPackingSlipResponse': return $this->load_CancelPackingSlipResponse($in);
 			case 'GetPackingSlipQueueResponse': return $this->load_GetPackingSlipQueueResponse($in);
 			case 'GetOrderQueueResponse': return $this->load_GetOrderQueueResponse($in);
+			case 'InvoiceLaterResponse': return $this->load_InvoiceLaterResponse($in);
 			case 'WebhookConsumerEvent': return $this->load_WebhookConsumerEvent($in);
 			case 'WebhookConsumerEventList': return $this->load_WebhookConsumerEventList($in);
 			case 'WebhookConsumerTriggerPattern': return $this->load_WebhookConsumerTriggerPattern($in);
@@ -1561,6 +1581,7 @@ class SoapParser extends BaseSoapParser {
 			case 'getArticleComponents': return $this->load_getArticleComponents($in);
 			case 'saveArticleComponents': return $this->load_saveArticleComponents($in);
 			case 'startAutomaticDormantArticleCount': return $this->load_startAutomaticDormantArticleCount($in);
+			case 'sendMail': return $this->load_sendMail($in);
 			case 'getConfiguration': return $this->load_getConfiguration($in);
 			case 'updateConfiguration': return $this->load_updateConfiguration($in);
 			case 'getConfigurationTree': return $this->load_getConfigurationTree($in);
@@ -1688,6 +1709,7 @@ class SoapParser extends BaseSoapParser {
 			case 'reportArticlePerformance': return $this->load_reportArticlePerformance_($in);
 			case 'registerTimelineEvents': return $this->load_registerTimelineEvents($in);
 			case 'getTimelineEvents': return $this->load_getTimelineEvents($in);
+			case 'getTimelineEventMeta': return $this->load_getTimelineEventMeta($in);
 			case 'getReportQuerySources': return $this->load_getReportQuerySources($in);
 			case 'getReportPresets': return $this->load_getReportPresets($in);
 			case 'getDashboards': return $this->load_getDashboards($in);
@@ -1751,6 +1773,7 @@ class SoapParser extends BaseSoapParser {
 			case 'cancelPackingSlip': return $this->load_cancelPackingSlip($in);
 			case 'getPackingSlipQueue': return $this->load_getPackingSlipQueue($in);
 			case 'getOrderQueue': return $this->load_getOrderQueue($in);
+			case 'invoiceLater': return $this->load_invoiceLater($in);
 			case 'getWebhookConsumers': return $this->load_getWebhookConsumers($in);
 			case 'startExternalPayment': return $this->load_startExternalPayment($in);
 			case 'pollExternalPayment': return $this->load_pollExternalPayment($in);
@@ -3014,6 +3037,7 @@ class SoapParser extends BaseSoapParser {
 						case 'yearNumber': $o->yearNumber = $this->load_YearNumber($in); break;
 						case 'yearSubNumber': $o->yearSubNumber = $this->load_YearNumberPart($in); break;
 						case 'reference': $o->reference = $this->load_string_property($in); break;
+						case 'number': $o->number = $this->load_int_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -3102,6 +3126,7 @@ class SoapParser extends BaseSoapParser {
 						case 'data': $o->data = $this->load_string_property($in); break;
 						case 'eventTs': $o->eventTs = $this->load_DateTime_property($in); break;
 						case 'createdTs': $o->createdTs = $this->load_DateTime_property($in); break;
+						case 'role': $o->role = $this->load_string_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -4567,6 +4592,209 @@ class SoapParser extends BaseSoapParser {
 				case \XMLReader::ELEMENT:
 					switch ($in->localName) {
 						case 'condition': $o->condition[] = $this->load_TimelineEventCondition($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_JobBooleanAnswer(\XMLReader $in) : JobBooleanAnswer {
+		$n = $in->name;
+		$o = new JobBooleanAnswer();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'value': $o->value = $this->load_bool_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_JobAnswer(\XMLReader $in) : JobAnswer {
+		$n = $in->name;
+		$o = new JobAnswer();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'questionId': $o->questionId = $this->load_string_property($in); break;
+						case 'type': $o->type = $this->load_string_property($in); break;
+						case 'booleanAnswer': $o->booleanAnswer = $this->load_JobBooleanAnswer($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_JobAnswerList(\XMLReader $in) : JobAnswerList {
+		$n = $in->name;
+		$o = new JobAnswerList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'answer': $o->answer[] = $this->load_JobAnswer($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_JobBooleanQuestion(\XMLReader $in) : JobBooleanQuestion {
+		$n = $in->name;
+		$o = new JobBooleanQuestion();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'yesLabel': $o->yesLabel = $this->load_string_property($in); break;
+						case 'noLabel': $o->noLabel = $this->load_string_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_JobQuestion(\XMLReader $in) : JobQuestion {
+		$n = $in->name;
+		$o = new JobQuestion();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'id': $o->id = $this->load_string_property($in); break;
+						case 'type': $o->type = $this->load_string_property($in); break;
+						case 'role': $o->role = $this->load_string_property($in); break;
+						case 'title': $o->title = $this->load_string_property($in); break;
+						case 'message': $o->message = $this->load_string_property($in); break;
+						case 'booleanQuestion': $o->booleanQuestion = $this->load_JobBooleanQuestion($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_JobQuestionList(\XMLReader $in) : JobQuestionList {
+		$n = $in->name;
+		$o = new JobQuestionList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'question': $o->question[] = $this->load_JobQuestion($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_JobMessage(\XMLReader $in) : JobMessage {
+		$n = $in->name;
+		$o = new JobMessage();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'role': $o->role = $this->load_string_property($in); break;
+						case 'message': $o->message = $this->load_string_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_JobMessageList(\XMLReader $in) : JobMessageList {
+		$n = $in->name;
+		$o = new JobMessageList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'message': $o->message[] = $this->load_JobMessage($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_JobLogList(\XMLReader $in) : JobLogList {
+		$n = $in->name;
+		$o = new JobLogList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'log': $o->log[] = $this->load_JobMessage($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_JobFeedback(\XMLReader $in) : JobFeedback {
+		$n = $in->name;
+		$o = new JobFeedback();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'state': $o->state = $this->load_string_property($in); break;
+						case 'summary': $o->summary = $this->load_string_property($in); break;
+						case 'messages': $o->messages = ($this->load_JobMessageList($in))->message; break;
+						case 'logs': $o->logs = ($this->load_JobLogList($in))->log; break;
+						case 'questions': $o->questions = ($this->load_JobQuestionList($in))->question; break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -6834,6 +7062,7 @@ class SoapParser extends BaseSoapParser {
 						case 'workplace': $o->workplace = $this->load_WorkplaceIdentifier($in); break;
 						case 'employee': $o->employee = $this->load_EmployeeIdentifier($in); break;
 						case 'orderId': $o->orderId = $this->load_string_property($in); break;
+						case 'reason': $o->reason = $this->load_string_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -6875,6 +7104,7 @@ class SoapParser extends BaseSoapParser {
 					switch ($in->localName) {
 						case 'invoiceId': $o->invoiceId = $this->load_string_property($in); break;
 						case 'paymentList': $o->paymentList = ($this->load_PaymentList($in))->payment; break;
+						case 'extInvoiceId': $o->extInvoiceId = $this->load_string_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -9685,6 +9915,7 @@ class SoapParser extends BaseSoapParser {
 						case 'lineList': $o->lineList = ($this->load_PurchaseOrderV2LineList($in))->line; break;
 						case 'purchaseDeliveryNumbers': $o->purchaseDeliveryNumbers = ($this->load_YearNumberList($in))->yearNumber; break;
 						case 'deliveryAddress': $o->deliveryAddress = $this->load_Address($in); break;
+						case 'timelineEvents': $o->timelineEvents = ($this->load_TimelineEventList($in))->event; break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -9741,6 +9972,11 @@ class SoapParser extends BaseSoapParser {
 						case 'articleBarcodes': $o->articleBarcodes = ($this->load_TextList($in))->text; break;
 						case 'purchaseOrderStates': $o->purchaseOrderStates[] = $this->load_string_property($in); break;
 						case 'includeLineList': $o->includeLineList = $this->load_bool_property($in); break;
+						case 'includeLastMailTimelineEvents': $o->includeLastMailTimelineEvents = $this->load_bool_property($in); break;
+						case 'lastMailTimelineEventsFilter': $o->lastMailTimelineEventsFilter = $this->load_TimelineEventSubFilter($in); break;
+						case 'includeOtherTimelineEvents': $o->includeOtherTimelineEvents = $this->load_bool_property($in); break;
+						case 'otherTimelineEventsFilter': $o->otherTimelineEventsFilter = $this->load_TimelineEventSubFilter($in); break;
+						case 'timelineEventConditions': $o->timelineEventConditions = ($this->load_TimelineEventConditionList($in))->condition; break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -9849,6 +10085,7 @@ class SoapParser extends BaseSoapParser {
 						case 'vatMethod': $o->vatMethod = $this->load_string_property($in); break;
 						case 'versionNumber': $o->versionNumber = $this->load_int_property($in); break;
 						case 'deliveryAddressId': $o->deliveryAddressId = $this->load_string_property($in); break;
+						case 'cancelReason': $o->cancelReason = $this->load_string_property($in); break;
 						case 'lineList': $o->lineList = ($this->load_SavePurchaseOrderV2LineList($in))->line; break;
 					}
 					break;
@@ -13364,6 +13601,51 @@ class SoapParser extends BaseSoapParser {
 		}
 		return $o;
 	}
+	private function load_RecipientList(\XMLReader $in) : RecipientList {
+		$n = $in->name;
+		$o = new RecipientList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'recipient': $o->recipient[] = $this->load_string_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_SendMailRequest(\XMLReader $in) : SendMailRequest {
+		$n = $in->name;
+		$o = new SendMailRequest();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'idempotencyKey': $o->idempotencyKey = $this->load_string_property($in); break;
+						case 'entity': $o->entity = $this->load_TimelineEventEntity($in); break;
+						case 'recipients': $o->recipients = ($this->load_RecipientList($in))->recipient; break;
+						case 'emailTemplateId': $o->emailTemplateId = $this->load_string_property($in); break;
+						case 'countryCode': $o->countryCode = $this->load_int_property($in); break;
+						case 'customText': $o->customText = $this->load_string_property($in); break;
+						case 'consolidationMode': $o->consolidationMode = $this->load_string_property($in); break;
+						case 'answers': $o->answers = ($this->load_JobAnswerList($in))->answer; break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
 	private function load_getSalesPriceListResponse(\XMLReader $in) : getSalesPriceListResponse {
 		$n = $in->name;
 		$o = new getSalesPriceListResponse();
@@ -16327,6 +16609,26 @@ class SoapParser extends BaseSoapParser {
 		}
 		return $o;
 	}
+	private function load_SendMailResponse(\XMLReader $in) : SendMailResponse {
+		$n = $in->name;
+		$o = new SendMailResponse();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'idempotencyResult': $o->idempotencyResult = $this->load_string_property($in); break;
+						case 'jobFeedback': $o->jobFeedback = $this->load_JobFeedback($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
 	private function load_RequestDateFilter(\XMLReader $in) : RequestDateFilter {
 		$n = $in->name;
 		$o = new RequestDateFilter();
@@ -16876,6 +17178,7 @@ class SoapParser extends BaseSoapParser {
 						case 'pathFilter': $o->pathFilter = $this->load_string_property($in); break;
 						case 'pathFilterIndex': $o->pathFilterIndex = $this->load_int_property($in); break;
 						case 'per': $o->per = $this->load_string_property($in); break;
+						case 'printLayoutKind': $o->printLayoutKind = $this->load_string_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -25582,6 +25885,83 @@ class SoapParser extends BaseSoapParser {
 		}
 		return $o;
 	}
+	private function load_TimelineEventMetaGroupList(\XMLReader $in) : TimelineEventMetaGroupList {
+		$n = $in->name;
+		$o = new TimelineEventMetaGroupList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'group': $o->group[] = $this->load_string_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_TimelineEventMetaValues(\XMLReader $in) : TimelineEventMetaValues {
+		$n = $in->name;
+		$o = new TimelineEventMetaValues();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'type': $o->type = $this->load_string_property($in); break;
+						case 'groups': $o->groups = ($this->load_TimelineEventMetaGroupList($in))->group; break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_TimelineEventMetaValuesList(\XMLReader $in) : TimelineEventMetaValuesList {
+		$n = $in->name;
+		$o = new TimelineEventMetaValuesList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'metaValues': $o->metaValues[] = $this->load_TimelineEventMetaValues($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_GetTimelineEventMetaRequest(\XMLReader $in) : GetTimelineEventMetaRequest {
+		$n = $in->name;
+		$o = new GetTimelineEventMetaRequest();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'filter': $o->filter = $this->load_TimelineEventFilter($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
 	private function load_reportError(\XMLReader $in) : reportError {
 		$n = $in->name;
 		$o = new reportError();
@@ -25783,7 +26163,7 @@ class SoapParser extends BaseSoapParser {
 				case \XMLReader::ELEMENT:
 					switch ($in->localName) {
 						case 'presetId': $o->presetId = $this->load_string_property($in); break;
-						case 'queryFiltersJson': $o->queryFiltersJson = $this->load_string_property($in); break;
+						case 'inputsJson': $o->inputsJson = $this->load_string_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -26128,6 +26508,25 @@ class SoapParser extends BaseSoapParser {
 				case \XMLReader::ELEMENT:
 					switch ($in->localName) {
 						case 'events': $o->events = ($this->load_TimelineEventList($in))->event; break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_GetTimelineEventMetaResponse(\XMLReader $in) : GetTimelineEventMetaResponse {
+		$n = $in->name;
+		$o = new GetTimelineEventMetaResponse();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'metaValuesList': $o->metaValuesList = ($this->load_TimelineEventMetaValuesList($in))->metaValues; break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -26557,6 +26956,11 @@ class SoapParser extends BaseSoapParser {
 						case 'ownerFilter': $o->ownerFilter = ($this->load_OwnerLabelFilter($in))->ownerLabels; break;
 						case 'branchGroupFilter': $o->branchGroupFilter = ($this->load_BranchGroupFilter($in))->branchGroups; break;
 						case 'includeLineList': $o->includeLineList = $this->load_bool_property($in); break;
+						case 'includeLastMailTimelineEvents': $o->includeLastMailTimelineEvents = $this->load_bool_property($in); break;
+						case 'lastMailTimelineEventsFilter': $o->lastMailTimelineEventsFilter = $this->load_TimelineEventSubFilter($in); break;
+						case 'includeOtherTimelineEvents': $o->includeOtherTimelineEvents = $this->load_bool_property($in); break;
+						case 'otherTimelineEventsFilter': $o->otherTimelineEventsFilter = $this->load_TimelineEventSubFilter($in); break;
+						case 'timelineEventConditions': $o->timelineEventConditions = ($this->load_TimelineEventConditionList($in))->condition; break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -26721,6 +27125,7 @@ class SoapParser extends BaseSoapParser {
 						case 'staticPrices': $o->staticPrices = $this->load_bool_property($in); break;
 						case 'restartAfterDate': $o->restartAfterDate = $this->load_Date_property($in); break;
 						case 'orderCategoryNumber': $o->orderCategoryNumber = $this->load_int_property($in); break;
+						case 'timelineEvents': $o->timelineEvents = ($this->load_TimelineEventList($in))->event; break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -26871,6 +27276,7 @@ class SoapParser extends BaseSoapParser {
 						case 'idempotencyKey': $o->idempotencyKey = $this->load_string_property($in); break;
 						case 'templateIds': $o->templateIds = ($this->load_IdList($in))->id; break;
 						case 'restartAfterDate': $o->restartAfterDate = $this->load_Date_property($in); break;
+						case 'reason': $o->reason = $this->load_string_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -26891,6 +27297,7 @@ class SoapParser extends BaseSoapParser {
 					switch ($in->localName) {
 						case 'idempotencyKey': $o->idempotencyKey = $this->load_string_property($in); break;
 						case 'templateIds': $o->templateIds = ($this->load_IdList($in))->id; break;
+						case 'reason': $o->reason = $this->load_string_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -26911,6 +27318,7 @@ class SoapParser extends BaseSoapParser {
 					switch ($in->localName) {
 						case 'idempotencyKey': $o->idempotencyKey = $this->load_string_property($in); break;
 						case 'templateIds': $o->templateIds = ($this->load_IdList($in))->id; break;
+						case 'reason': $o->reason = $this->load_string_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -28064,6 +28472,7 @@ class SoapParser extends BaseSoapParser {
 						case 'ownerId': $o->ownerId = $this->load_string_property($in); break;
 						case 'branchInvoiceNumbers': $o->branchInvoiceNumbers = ($this->load_TransactionNumberList($in))->transactionNumber; break;
 						case 'timelineEvents': $o->timelineEvents = ($this->load_TimelineEventList($in))->event; break;
+						case 'versionNumber': $o->versionNumber = $this->load_int_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -28987,6 +29396,7 @@ class SoapParser extends BaseSoapParser {
 						case 'branchInvoiceNumber': $o->branchInvoiceNumber = $this->load_TransactionNumber($in); break;
 						case 'queueEntry': $o->queueEntry = $this->load_SalesQueueEntry($in); break;
 						case 'isBasedOnSalesOrder': $o->isBasedOnSalesOrder = $this->load_bool_property($in); break;
+						case 'timelineEvents': $o->timelineEvents = ($this->load_TimelineEventList($in))->event; break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -29079,6 +29489,11 @@ class SoapParser extends BaseSoapParser {
 						case 'includeLineList': $o->includeLineList = $this->load_bool_property($in); break;
 						case 'typeFilter': $o->typeFilter[] = $this->load_string_property($in); break;
 						case 'includeQueuedSnapshots': $o->includeQueuedSnapshots = $this->load_bool_property($in); break;
+						case 'includeLastMailTimelineEvents': $o->includeLastMailTimelineEvents = $this->load_bool_property($in); break;
+						case 'lastMailTimelineEventsFilter': $o->lastMailTimelineEventsFilter = $this->load_TimelineEventSubFilter($in); break;
+						case 'includeOtherTimelineEvents': $o->includeOtherTimelineEvents = $this->load_bool_property($in); break;
+						case 'otherTimelineEventsFilter': $o->otherTimelineEventsFilter = $this->load_TimelineEventSubFilter($in); break;
+						case 'timelineEventConditions': $o->timelineEventConditions = ($this->load_TimelineEventConditionList($in))->condition; break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -29140,6 +29555,7 @@ class SoapParser extends BaseSoapParser {
 						case 'idempotencyKey': $o->idempotencyKey = $this->load_string_property($in); break;
 						case 'packingSlipId': $o->packingSlipId = $this->load_string_property($in); break;
 						case 'workplaceKey': $o->workplaceKey = $this->load_WorkplaceIdentifier($in); break;
+						case 'reason': $o->reason = $this->load_string_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -29208,6 +29624,32 @@ class SoapParser extends BaseSoapParser {
 						case 'filter': $o->filter = $this->load_SalesQueueFilter($in); break;
 						case 'loadOrder': $o->loadOrder = $this->load_bool_property($in); break;
 						case 'latestOnly': $o->latestOnly = $this->load_bool_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_InvoiceLaterRequest(\XMLReader $in) : InvoiceLaterRequest {
+		$n = $in->name;
+		$o = new InvoiceLaterRequest();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'idempotencyKey': $o->idempotencyKey = $this->load_string_property($in); break;
+						case 'orderId': $o->orderId = $this->load_string_property($in); break;
+						case 'versionNumber': $o->versionNumber = $this->load_int_property($in); break;
+						case 'changeCounter': $o->changeCounter = $this->load_int_property($in); break;
+						case 'employeeNumber': $o->employeeNumber = $this->load_int_property($in); break;
+						case 'workplaceKey': $o->workplaceKey = $this->load_WorkplaceIdentifier($in); break;
+						case 'packingSlip': $o->packingSlip = $this->load_PackingSlipInput($in); break;
+						case 'costPlace': $o->costPlace = $this->load_string_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -30198,6 +30640,29 @@ class SoapParser extends BaseSoapParser {
 					switch ($in->localName) {
 						case 'orderQueueEntryList': $o->orderQueueEntryList = ($this->load_SalesQueueEntryList($in))->entry; break;
 						case 'lastOrder': $o->lastOrder = $this->load_Order($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_InvoiceLaterResponse(\XMLReader $in) : InvoiceLaterResponse {
+		$n = $in->name;
+		$o = new InvoiceLaterResponse();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'idempotencyResult': $o->idempotencyResult = $this->load_string_property($in); break;
+						case 'resultCode': $o->resultCode = $this->load_string_property($in); break;
+						case 'errorMessage': $o->errorMessage = $this->load_string_property($in); break;
+						case 'packingSlip': $o->packingSlip = $this->load_PackingSlip($in); break;
+						case 'processorResult': $o->processorResult = $this->load_SalesProcessorResult($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -36366,6 +36831,25 @@ class SoapParser extends BaseSoapParser {
 		}
 		return $o;
 	}
+	private function load_sendMail(\XMLReader $in) : sendMail {
+		$n = $in->name;
+		$o = new sendMail();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'request': $o->request = $this->load_SendMailRequest($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
 	private function load_getConfiguration(\XMLReader $in) : getConfiguration {
 		$n = $in->name;
 		$o = new getConfiguration();
@@ -38773,6 +39257,25 @@ class SoapParser extends BaseSoapParser {
 		}
 		return $o;
 	}
+	private function load_getTimelineEventMeta(\XMLReader $in) : getTimelineEventMeta {
+		$n = $in->name;
+		$o = new getTimelineEventMeta();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'request': $o->request = $this->load_GetTimelineEventMetaRequest($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
 	private function load_getReportQuerySources(\XMLReader $in) : getReportQuerySources {
 		$n = $in->name;
 		$o = new getReportQuerySources();
@@ -39968,6 +40471,25 @@ class SoapParser extends BaseSoapParser {
 				case \XMLReader::ELEMENT:
 					switch ($in->localName) {
 						case 'request': $o->request = $this->load_GetOrderQueueRequest($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_invoiceLater(\XMLReader $in) : invoiceLater {
+		$n = $in->name;
+		$o = new invoiceLater();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'request': $o->request = $this->load_InvoiceLaterRequest($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
