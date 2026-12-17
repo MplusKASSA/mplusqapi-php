@@ -1743,50 +1743,6 @@ $tmp_lineList->write($gen, 'lineList');
 	}
 }
 
-class OrderTypeList extends SoapObject {
-	/** @var string[] */
-	public $orderType = array();
-	public function __construct($list = array()) { $this->orderType = $list; }
-	public function writeProps(SoapGenerator $gen): void {
-		foreach ($this->orderType as $elem) $gen->out->writeElementNs(self::TNS, 'orderType', null, $elem);
-	}
-	public function write(SoapGenerator $gen, string $elemName): void {
-		$gen->out->startElementNs(self::TNS, $elemName, null);
-		$this->writeProps($gen);
-		$gen->out->endElement();
-	}
-}
-
-class Address extends SoapObject {
-	public ?string $addressId = null;
-	public ?string $name = null;
-	public ?string $contact = null;
-	public ?string $address = null;
-	public ?string $zipcode = null;
-	public ?string $city = null;
-	public ?string $country = null;
-	public ?string $label = null;
-	public ?string $companyName = null;
-	public ?string $supplierInformation = null;
-	public function writeProps(SoapGenerator $gen): void {
-		if ($this->addressId !== null) $gen->out->writeElementNs(self::TNS, 'addressId', null, $this->addressId);
-		if ($this->name !== null) $gen->out->writeElementNs(self::TNS, 'name', null, $this->name);
-		if ($this->contact !== null) $gen->out->writeElementNs(self::TNS, 'contact', null, $this->contact);
-		if ($this->address !== null) $gen->out->writeElementNs(self::TNS, 'address', null, $this->address);
-		if ($this->zipcode !== null) $gen->out->writeElementNs(self::TNS, 'zipcode', null, $this->zipcode);
-		if ($this->city !== null) $gen->out->writeElementNs(self::TNS, 'city', null, $this->city);
-		if ($this->country !== null) $gen->out->writeElementNs(self::TNS, 'country', null, $this->country);
-		if ($this->label !== null) $gen->out->writeElementNs(self::TNS, 'label', null, $this->label);
-		if ($this->companyName !== null) $gen->out->writeElementNs(self::TNS, 'companyName', null, $this->companyName);
-		if ($this->supplierInformation !== null) $gen->out->writeElementNs(self::TNS, 'supplierInformation', null, $this->supplierInformation);
-	}
-	public function write(SoapGenerator $gen, string $elemName): void {
-		$gen->out->startElementNs(self::TNS, $elemName, null);
-		$this->writeProps($gen);
-		$gen->out->endElement();
-	}
-}
-
 class YearNumber extends SoapObject {
 	public int $year;
 	public int $number;
@@ -1823,6 +1779,24 @@ class YearNumberPart extends SoapObject {
 		$gen->writeInt('year', $this->year);
 		$gen->writeInt('number', $this->number);
 		$gen->writeInt('part', $this->part);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class WorkplaceYearNumber extends SoapObject {
+	public int $branchNumber;
+	public int $workplaceNumber;
+	public int $year;
+	public int $number;
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->writeInt('branchNumber', $this->branchNumber);
+		$gen->writeInt('workplaceNumber', $this->workplaceNumber);
+		$gen->writeInt('year', $this->year);
+		$gen->writeInt('number', $this->number);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -2003,6 +1977,7 @@ class Line extends SoapObject {
 	public ?int $articleAlterationId = null;
 	public ?string $lineKind = null;
 	public ?string $salesOrderLineId = null;
+	public ?string $returnedLineId = null;
 	public function writeProps(SoapGenerator $gen): void {
 		if ($this->lineId !== null) $gen->out->writeElementNs(self::TNS, 'lineId', null, $this->lineId);
 		if ($this->employeeNumber !== null) $gen->writeInt('employeeNumber', $this->employeeNumber);
@@ -2041,6 +2016,7 @@ $tmp_uncondensedLines->write($gen, 'uncondensedLines');
 		if ($this->articleAlterationId !== null) $gen->writeInt('articleAlterationId', $this->articleAlterationId);
 		if ($this->lineKind !== null) $gen->out->writeElementNs(self::TNS, 'lineKind', null, $this->lineKind);
 		if ($this->salesOrderLineId !== null) $gen->out->writeElementNs(self::TNS, 'salesOrderLineId', null, $this->salesOrderLineId);
+		if ($this->returnedLineId !== null) $gen->out->writeElementNs(self::TNS, 'returnedLineId', null, $this->returnedLineId);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -2141,6 +2117,214 @@ $tmp_contractLines->write($gen, 'contractLines');
 		if ($this->salePromotionData !== null) $this->salePromotionData->write($gen, 'salePromotionData');
 		if ($this->articleAlterationId !== null) $gen->writeInt('articleAlterationId', $this->articleAlterationId);
 		if ($this->lineKind !== null) $gen->out->writeElementNs(self::TNS, 'lineKind', null, $this->lineKind);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class Answer extends SoapObject {
+	public ?int $questionId = null;
+	public ?string $questionText = null;
+	public ?string $answerText = null;
+	public function writeProps(SoapGenerator $gen): void {
+		if ($this->questionId !== null) $gen->writeInt('questionId', $this->questionId);
+		if ($this->questionText !== null) $gen->out->writeElementNs(self::TNS, 'questionText', null, $this->questionText);
+		if ($this->answerText !== null) $gen->out->writeElementNs(self::TNS, 'answerText', null, $this->answerText);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class AnswerList extends SoapObject {
+	/** @var Answer[] */
+	public $answer = array();
+	public function __construct($list = array()) { $this->answer = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->answer as $elem) $elem->write($gen, 'answer');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class Receipt extends SoapObject {
+	public string $receiptId;
+	public ?string $extReceiptId = null;
+	/** @var string[] */
+	public $orderIds = null;
+	/** @var string[] */
+	public $extOrderIds = null;
+	public ?string $transactionString = null;
+	public ?int $syncMarker = null;
+	public ?WorkplaceYearNumber $receiptNumber = null;
+	public ?string $receiptBarcode = null;
+	public string $receiptType;
+	public int $employeeNumber;
+	public string $employeeName;
+	public \DateTime $entryTimestamp;
+	public ?int $relationNumber = null;
+	public ?string $relationName = null;
+	public ?int $relationCategoryId = null;
+	public ?string $relationBankAccountNumber = null;
+	public \DateTime $financialDate;
+	public int $financialBranchNumber;
+	public ?string $financialExtBranchId = null;
+	public int $workplaceNumber;
+	public ?int $entryBranchNumber = null;
+	public ?string $entryExtBranchId = null;
+	public ?string $reference = null;
+	public ?string $activityId = null;
+	public BigDecimal $totalInclAmount;
+	public BigDecimal $totalExclAmount;
+	public string $vatMethod;
+	/** @var VatGroup[] */
+	public $vatGroupList = null;
+	public ?int $changeCounter = null;
+	public ?int $versionNumber = null;
+	public BigDecimal $paidAmount;
+	public string $state;
+	/** @var Line[] */
+	public $lineList = null;
+	/** @var Payment[] */
+	public $paymentList = null;
+	/** @var Answer[] */
+	public $answerList = null;
+	public ?string $vatChange = null;
+	public ?int $numberOfGuests = null;
+	public ?string $creditedReceiptId = null;
+	public ?int $tableNumber = null;
+	public ?int $tableSubNumber = null;
+	public ?int $salesCategoryNumber = null;
+	public ?string $salesCategoryDescription = null;
+	public ?int $branchGroupNumber = null;
+	public ?string $ownerId = null;
+	/** @var TimelineEvent[] */
+	public $timelineEvents = null;
+	public ?string $returnedReceiptId = null;
+	public function __construct() {
+		$this->entryTimestamp = new \DateTime();
+		$this->financialDate = new \DateTime();
+	}
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'receiptId', null, $this->receiptId);
+		if ($this->extReceiptId !== null) $gen->out->writeElementNs(self::TNS, 'extReceiptId', null, $this->extReceiptId);
+		if ($this->orderIds !== null) {
+$tmp_orderIds = new IdList($this->orderIds);
+$tmp_orderIds->write($gen, 'orderIds');
+}
+		if ($this->extOrderIds !== null) {
+$tmp_extOrderIds = new IdList($this->extOrderIds);
+$tmp_extOrderIds->write($gen, 'extOrderIds');
+}
+		if ($this->transactionString !== null) $gen->out->writeElementNs(self::TNS, 'transactionString', null, $this->transactionString);
+		if ($this->syncMarker !== null) $gen->writeInt('syncMarker', $this->syncMarker);
+		if ($this->receiptNumber !== null) $this->receiptNumber->write($gen, 'receiptNumber');
+		if ($this->receiptBarcode !== null) $gen->out->writeElementNs(self::TNS, 'receiptBarcode', null, $this->receiptBarcode);
+		$gen->out->writeElementNs(self::TNS, 'receiptType', null, $this->receiptType);
+		$gen->writeInt('employeeNumber', $this->employeeNumber);
+		$gen->out->writeElementNs(self::TNS, 'employeeName', null, $this->employeeName);
+		(SoapMplusDateTime::fromDateTime($this->entryTimestamp))->write($gen, 'entryTimestamp');
+		if ($this->relationNumber !== null) $gen->writeInt('relationNumber', $this->relationNumber);
+		if ($this->relationName !== null) $gen->out->writeElementNs(self::TNS, 'relationName', null, $this->relationName);
+		if ($this->relationCategoryId !== null) $gen->writeInt('relationCategoryId', $this->relationCategoryId);
+		if ($this->relationBankAccountNumber !== null) $gen->out->writeElementNs(self::TNS, 'relationBankAccountNumber', null, $this->relationBankAccountNumber);
+		(SoapMplusDate::fromDateTime($this->financialDate))->write($gen, 'financialDate');
+		$gen->writeInt('financialBranchNumber', $this->financialBranchNumber);
+		if ($this->financialExtBranchId !== null) $gen->out->writeElementNs(self::TNS, 'financialExtBranchId', null, $this->financialExtBranchId);
+		$gen->writeInt('workplaceNumber', $this->workplaceNumber);
+		if ($this->entryBranchNumber !== null) $gen->writeInt('entryBranchNumber', $this->entryBranchNumber);
+		if ($this->entryExtBranchId !== null) $gen->out->writeElementNs(self::TNS, 'entryExtBranchId', null, $this->entryExtBranchId);
+		if ($this->reference !== null) $gen->out->writeElementNs(self::TNS, 'reference', null, $this->reference);
+		if ($this->activityId !== null) $gen->out->writeElementNs(self::TNS, 'activityId', null, $this->activityId);
+		$gen->writeValueAndScale('totalInclAmount', '', $this->totalInclAmount, 2);
+		$gen->writeValueAndScale('totalExclAmount', '', $this->totalExclAmount, 2);
+		$gen->out->writeElementNs(self::TNS, 'vatMethod', null, $this->vatMethod);
+		if ($this->vatGroupList !== null) {
+$tmp_vatGroupList = new VatGroupList($this->vatGroupList);
+$tmp_vatGroupList->write($gen, 'vatGroupList');
+}
+		if ($this->changeCounter !== null) $gen->writeInt('changeCounter', $this->changeCounter);
+		if ($this->versionNumber !== null) $gen->writeInt('versionNumber', $this->versionNumber);
+		$gen->writeValueAndScale('paidAmount', '', $this->paidAmount, 2);
+		$gen->out->writeElementNs(self::TNS, 'state', null, $this->state);
+		if ($this->lineList !== null) {
+$tmp_lineList = new LineList($this->lineList);
+$tmp_lineList->write($gen, 'lineList');
+}
+		if ($this->paymentList !== null) {
+$tmp_paymentList = new PaymentList($this->paymentList);
+$tmp_paymentList->write($gen, 'paymentList');
+}
+		if ($this->answerList !== null) {
+$tmp_answerList = new AnswerList($this->answerList);
+$tmp_answerList->write($gen, 'answerList');
+}
+		if ($this->vatChange !== null) $gen->out->writeElementNs(self::TNS, 'vatChange', null, $this->vatChange);
+		if ($this->numberOfGuests !== null) $gen->writeInt('numberOfGuests', $this->numberOfGuests);
+		if ($this->creditedReceiptId !== null) $gen->out->writeElementNs(self::TNS, 'creditedReceiptId', null, $this->creditedReceiptId);
+		if ($this->tableNumber !== null) $gen->writeInt('tableNumber', $this->tableNumber);
+		if ($this->tableSubNumber !== null) $gen->writeInt('tableSubNumber', $this->tableSubNumber);
+		if ($this->salesCategoryNumber !== null) $gen->writeInt('salesCategoryNumber', $this->salesCategoryNumber);
+		if ($this->salesCategoryDescription !== null) $gen->out->writeElementNs(self::TNS, 'salesCategoryDescription', null, $this->salesCategoryDescription);
+		if ($this->branchGroupNumber !== null) $gen->writeInt('branchGroupNumber', $this->branchGroupNumber);
+		if ($this->ownerId !== null) $gen->out->writeElementNs(self::TNS, 'ownerId', null, $this->ownerId);
+		if ($this->timelineEvents !== null) {
+$tmp_timelineEvents = new TimelineEventList($this->timelineEvents);
+$tmp_timelineEvents->write($gen, 'timelineEvents');
+}
+		if ($this->returnedReceiptId !== null) $gen->out->writeElementNs(self::TNS, 'returnedReceiptId', null, $this->returnedReceiptId);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class OrderTypeList extends SoapObject {
+	/** @var string[] */
+	public $orderType = array();
+	public function __construct($list = array()) { $this->orderType = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->orderType as $elem) $gen->out->writeElementNs(self::TNS, 'orderType', null, $elem);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class Address extends SoapObject {
+	public ?string $addressId = null;
+	public ?string $name = null;
+	public ?string $contact = null;
+	public ?string $address = null;
+	public ?string $zipcode = null;
+	public ?string $city = null;
+	public ?string $country = null;
+	public ?string $label = null;
+	public ?string $companyName = null;
+	public ?string $supplierInformation = null;
+	public function writeProps(SoapGenerator $gen): void {
+		if ($this->addressId !== null) $gen->out->writeElementNs(self::TNS, 'addressId', null, $this->addressId);
+		if ($this->name !== null) $gen->out->writeElementNs(self::TNS, 'name', null, $this->name);
+		if ($this->contact !== null) $gen->out->writeElementNs(self::TNS, 'contact', null, $this->contact);
+		if ($this->address !== null) $gen->out->writeElementNs(self::TNS, 'address', null, $this->address);
+		if ($this->zipcode !== null) $gen->out->writeElementNs(self::TNS, 'zipcode', null, $this->zipcode);
+		if ($this->city !== null) $gen->out->writeElementNs(self::TNS, 'city', null, $this->city);
+		if ($this->country !== null) $gen->out->writeElementNs(self::TNS, 'country', null, $this->country);
+		if ($this->label !== null) $gen->out->writeElementNs(self::TNS, 'label', null, $this->label);
+		if ($this->companyName !== null) $gen->out->writeElementNs(self::TNS, 'companyName', null, $this->companyName);
+		if ($this->supplierInformation !== null) $gen->out->writeElementNs(self::TNS, 'supplierInformation', null, $this->supplierInformation);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -2595,36 +2779,6 @@ class VoucherIssuanceRedeemableList extends SoapObject {
 	}
 }
 
-class Answer extends SoapObject {
-	public ?int $questionId = null;
-	public ?string $questionText = null;
-	public ?string $answerText = null;
-	public function writeProps(SoapGenerator $gen): void {
-		if ($this->questionId !== null) $gen->writeInt('questionId', $this->questionId);
-		if ($this->questionText !== null) $gen->out->writeElementNs(self::TNS, 'questionText', null, $this->questionText);
-		if ($this->answerText !== null) $gen->out->writeElementNs(self::TNS, 'answerText', null, $this->answerText);
-	}
-	public function write(SoapGenerator $gen, string $elemName): void {
-		$gen->out->startElementNs(self::TNS, $elemName, null);
-		$this->writeProps($gen);
-		$gen->out->endElement();
-	}
-}
-
-class AnswerList extends SoapObject {
-	/** @var Answer[] */
-	public $answer = array();
-	public function __construct($list = array()) { $this->answer = $list; }
-	public function writeProps(SoapGenerator $gen): void {
-		foreach ($this->answer as $elem) $elem->write($gen, 'answer');
-	}
-	public function write(SoapGenerator $gen, string $elemName): void {
-		$gen->out->startElementNs(self::TNS, $elemName, null);
-		$this->writeProps($gen);
-		$gen->out->endElement();
-	}
-}
-
 class TransactionNumber extends SoapObject {
 	public ?string $displayString = null;
 	public int $branch;
@@ -3038,24 +3192,6 @@ class YearNumberVersion extends SoapObject {
 		$gen->writeInt('year', $this->year);
 		$gen->writeInt('number', $this->number);
 		$gen->writeInt('version', $this->version);
-	}
-	public function write(SoapGenerator $gen, string $elemName): void {
-		$gen->out->startElementNs(self::TNS, $elemName, null);
-		$this->writeProps($gen);
-		$gen->out->endElement();
-	}
-}
-
-class WorkplaceYearNumber extends SoapObject {
-	public int $branchNumber;
-	public int $workplaceNumber;
-	public int $year;
-	public int $number;
-	public function writeProps(SoapGenerator $gen): void {
-		$gen->writeInt('branchNumber', $this->branchNumber);
-		$gen->writeInt('workplaceNumber', $this->workplaceNumber);
-		$gen->writeInt('year', $this->year);
-		$gen->writeInt('number', $this->number);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -5340,138 +5476,6 @@ class OrderCategory extends SoapObject {
 		foreach ($this->orderCategoryDependencyNumbers as $elem) $gen->writeInt('orderCategoryDependencyNumbers', $elem);
 		$gen->writeBool('allowCancel', $this->allowCancel);
 		$gen->writeBool('allowProcess', $this->allowProcess);
-	}
-	public function write(SoapGenerator $gen, string $elemName): void {
-		$gen->out->startElementNs(self::TNS, $elemName, null);
-		$this->writeProps($gen);
-		$gen->out->endElement();
-	}
-}
-
-class Receipt extends SoapObject {
-	public string $receiptId;
-	public ?string $extReceiptId = null;
-	/** @var string[] */
-	public $orderIds = null;
-	/** @var string[] */
-	public $extOrderIds = null;
-	public ?string $transactionString = null;
-	public ?int $syncMarker = null;
-	public ?WorkplaceYearNumber $receiptNumber = null;
-	public ?string $receiptBarcode = null;
-	public string $receiptType;
-	public int $employeeNumber;
-	public string $employeeName;
-	public \DateTime $entryTimestamp;
-	public ?int $relationNumber = null;
-	public ?string $relationName = null;
-	public ?int $relationCategoryId = null;
-	public ?string $relationBankAccountNumber = null;
-	public \DateTime $financialDate;
-	public int $financialBranchNumber;
-	public ?string $financialExtBranchId = null;
-	public int $workplaceNumber;
-	public ?int $entryBranchNumber = null;
-	public ?string $entryExtBranchId = null;
-	public ?string $reference = null;
-	public ?string $activityId = null;
-	public BigDecimal $totalInclAmount;
-	public BigDecimal $totalExclAmount;
-	public string $vatMethod;
-	/** @var VatGroup[] */
-	public $vatGroupList = null;
-	public ?int $changeCounter = null;
-	public ?int $versionNumber = null;
-	public BigDecimal $paidAmount;
-	public string $state;
-	/** @var Line[] */
-	public $lineList = null;
-	/** @var Payment[] */
-	public $paymentList = null;
-	/** @var Answer[] */
-	public $answerList = null;
-	public ?string $vatChange = null;
-	public ?int $numberOfGuests = null;
-	public ?string $creditedReceiptId = null;
-	public ?int $tableNumber = null;
-	public ?int $tableSubNumber = null;
-	public ?int $salesCategoryNumber = null;
-	public ?string $salesCategoryDescription = null;
-	public ?int $branchGroupNumber = null;
-	public ?string $ownerId = null;
-	/** @var TimelineEvent[] */
-	public $timelineEvents = null;
-	public function __construct() {
-		$this->entryTimestamp = new \DateTime();
-		$this->financialDate = new \DateTime();
-	}
-	public function writeProps(SoapGenerator $gen): void {
-		$gen->out->writeElementNs(self::TNS, 'receiptId', null, $this->receiptId);
-		if ($this->extReceiptId !== null) $gen->out->writeElementNs(self::TNS, 'extReceiptId', null, $this->extReceiptId);
-		if ($this->orderIds !== null) {
-$tmp_orderIds = new IdList($this->orderIds);
-$tmp_orderIds->write($gen, 'orderIds');
-}
-		if ($this->extOrderIds !== null) {
-$tmp_extOrderIds = new IdList($this->extOrderIds);
-$tmp_extOrderIds->write($gen, 'extOrderIds');
-}
-		if ($this->transactionString !== null) $gen->out->writeElementNs(self::TNS, 'transactionString', null, $this->transactionString);
-		if ($this->syncMarker !== null) $gen->writeInt('syncMarker', $this->syncMarker);
-		if ($this->receiptNumber !== null) $this->receiptNumber->write($gen, 'receiptNumber');
-		if ($this->receiptBarcode !== null) $gen->out->writeElementNs(self::TNS, 'receiptBarcode', null, $this->receiptBarcode);
-		$gen->out->writeElementNs(self::TNS, 'receiptType', null, $this->receiptType);
-		$gen->writeInt('employeeNumber', $this->employeeNumber);
-		$gen->out->writeElementNs(self::TNS, 'employeeName', null, $this->employeeName);
-		(SoapMplusDateTime::fromDateTime($this->entryTimestamp))->write($gen, 'entryTimestamp');
-		if ($this->relationNumber !== null) $gen->writeInt('relationNumber', $this->relationNumber);
-		if ($this->relationName !== null) $gen->out->writeElementNs(self::TNS, 'relationName', null, $this->relationName);
-		if ($this->relationCategoryId !== null) $gen->writeInt('relationCategoryId', $this->relationCategoryId);
-		if ($this->relationBankAccountNumber !== null) $gen->out->writeElementNs(self::TNS, 'relationBankAccountNumber', null, $this->relationBankAccountNumber);
-		(SoapMplusDate::fromDateTime($this->financialDate))->write($gen, 'financialDate');
-		$gen->writeInt('financialBranchNumber', $this->financialBranchNumber);
-		if ($this->financialExtBranchId !== null) $gen->out->writeElementNs(self::TNS, 'financialExtBranchId', null, $this->financialExtBranchId);
-		$gen->writeInt('workplaceNumber', $this->workplaceNumber);
-		if ($this->entryBranchNumber !== null) $gen->writeInt('entryBranchNumber', $this->entryBranchNumber);
-		if ($this->entryExtBranchId !== null) $gen->out->writeElementNs(self::TNS, 'entryExtBranchId', null, $this->entryExtBranchId);
-		if ($this->reference !== null) $gen->out->writeElementNs(self::TNS, 'reference', null, $this->reference);
-		if ($this->activityId !== null) $gen->out->writeElementNs(self::TNS, 'activityId', null, $this->activityId);
-		$gen->writeValueAndScale('totalInclAmount', '', $this->totalInclAmount, 2);
-		$gen->writeValueAndScale('totalExclAmount', '', $this->totalExclAmount, 2);
-		$gen->out->writeElementNs(self::TNS, 'vatMethod', null, $this->vatMethod);
-		if ($this->vatGroupList !== null) {
-$tmp_vatGroupList = new VatGroupList($this->vatGroupList);
-$tmp_vatGroupList->write($gen, 'vatGroupList');
-}
-		if ($this->changeCounter !== null) $gen->writeInt('changeCounter', $this->changeCounter);
-		if ($this->versionNumber !== null) $gen->writeInt('versionNumber', $this->versionNumber);
-		$gen->writeValueAndScale('paidAmount', '', $this->paidAmount, 2);
-		$gen->out->writeElementNs(self::TNS, 'state', null, $this->state);
-		if ($this->lineList !== null) {
-$tmp_lineList = new LineList($this->lineList);
-$tmp_lineList->write($gen, 'lineList');
-}
-		if ($this->paymentList !== null) {
-$tmp_paymentList = new PaymentList($this->paymentList);
-$tmp_paymentList->write($gen, 'paymentList');
-}
-		if ($this->answerList !== null) {
-$tmp_answerList = new AnswerList($this->answerList);
-$tmp_answerList->write($gen, 'answerList');
-}
-		if ($this->vatChange !== null) $gen->out->writeElementNs(self::TNS, 'vatChange', null, $this->vatChange);
-		if ($this->numberOfGuests !== null) $gen->writeInt('numberOfGuests', $this->numberOfGuests);
-		if ($this->creditedReceiptId !== null) $gen->out->writeElementNs(self::TNS, 'creditedReceiptId', null, $this->creditedReceiptId);
-		if ($this->tableNumber !== null) $gen->writeInt('tableNumber', $this->tableNumber);
-		if ($this->tableSubNumber !== null) $gen->writeInt('tableSubNumber', $this->tableSubNumber);
-		if ($this->salesCategoryNumber !== null) $gen->writeInt('salesCategoryNumber', $this->salesCategoryNumber);
-		if ($this->salesCategoryDescription !== null) $gen->out->writeElementNs(self::TNS, 'salesCategoryDescription', null, $this->salesCategoryDescription);
-		if ($this->branchGroupNumber !== null) $gen->writeInt('branchGroupNumber', $this->branchGroupNumber);
-		if ($this->ownerId !== null) $gen->out->writeElementNs(self::TNS, 'ownerId', null, $this->ownerId);
-		if ($this->timelineEvents !== null) {
-$tmp_timelineEvents = new TimelineEventList($this->timelineEvents);
-$tmp_timelineEvents->write($gen, 'timelineEvents');
-}
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -11748,6 +11752,121 @@ $tmp_answers->write($gen, 'answers');
 	}
 }
 
+class RecordTypeList extends SoapObject {
+	/** @var string[] */
+	public $recordType = array();
+	public function __construct($list = array()) { $this->recordType = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->recordType as $elem) $gen->out->writeElementNs(self::TNS, 'recordType', null, $elem);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class GetSearchRecordsRequest extends SoapObject {
+	public string $text;
+	public ?int $limit = null;
+	/** @var string[] */
+	public $recordTypes = null;
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'text', null, $this->text);
+		if ($this->limit !== null) $gen->writeInt('limit', $this->limit);
+		if ($this->recordTypes !== null) {
+$tmp_recordTypes = new RecordTypeList($this->recordTypes);
+$tmp_recordTypes->write($gen, 'recordTypes');
+}
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class DescriptionList extends SoapObject {
+	/** @var string[] */
+	public $description = array();
+	public function __construct($list = array()) { $this->description = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->description as $elem) $gen->out->writeElementNs(self::TNS, 'description', null, $elem);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class Record extends SoapObject {
+	public string $id;
+	public string $title;
+	/** @var string[] */
+	public $descriptions = null;
+	public ?SimpleImage $image = null;
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'id', null, $this->id);
+		$gen->out->writeElementNs(self::TNS, 'title', null, $this->title);
+		if ($this->descriptions !== null) {
+$tmp_descriptions = new DescriptionList($this->descriptions);
+$tmp_descriptions->write($gen, 'descriptions');
+}
+		if ($this->image !== null) $this->image->write($gen, 'image');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class RecordList extends SoapObject {
+	/** @var Record[] */
+	public $record = array();
+	public function __construct($list = array()) { $this->record = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->record as $elem) $elem->write($gen, 'record');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class RecordGroup extends SoapObject {
+	public string $type;
+	/** @var Record[] */
+	public $records = array();
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'type', null, $this->type);
+		$tmp_records = new RecordList($this->records);
+$tmp_records->write($gen, 'records');
+
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class RecordGroupList extends SoapObject {
+	/** @var RecordGroup[] */
+	public $recordGroup = array();
+	public function __construct($list = array()) { $this->recordGroup = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->recordGroup as $elem) $elem->write($gen, 'recordGroup');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
 class getSalesPriceListResponse extends SoapObject {
 	/** @var SalesPrice[] */
 	public $salesPrice = array();
@@ -14190,6 +14309,22 @@ class SendMailResponse extends IdempotentResp {
 	}
 }
 
+class GetSearchRecordsResponse extends SoapObject {
+	/** @var RecordGroup[] */
+	public $recordGroups = array();
+	public function __construct($list = array()) { $this->recordGroups = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		$tmp_recordGroups = new RecordGroupList($this->recordGroups);
+$tmp_recordGroups->write($gen, 'recordGroups');
+
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
 class RequestDateFilter extends SoapObject {
 	public \DateTime $fromFinancialDate;
 	public \DateTime $throughFinancialDate;
@@ -16134,25 +16269,6 @@ $tmp_articlesSettings->write($gen, 'articlesSettings');
 	}
 }
 
-class UpdateOnlineAuthorizationTreeRequest extends SoapObject {
-	/** @var Authorization[] */
-	public $authorizationList = array();
-	public string $onlineAuthorizationsVersion;
-	public ?string $id = null;
-	public function writeProps(SoapGenerator $gen): void {
-		$tmp_authorizationList = new AuthorizationsList($this->authorizationList);
-$tmp_authorizationList->write($gen, 'authorizationList');
-
-		$gen->out->writeElementNs(self::TNS, 'onlineAuthorizationsVersion', null, $this->onlineAuthorizationsVersion);
-		if ($this->id !== null) $gen->out->writeElementNs(self::TNS, 'id', null, $this->id);
-	}
-	public function write(SoapGenerator $gen, string $elemName): void {
-		$gen->out->startElementNs(self::TNS, $elemName, null);
-		$this->writeProps($gen);
-		$gen->out->endElement();
-	}
-}
-
 class GetOwnerLabelsRequest extends SoapObject {
 	public bool $activeOnly;
 	public function writeProps(SoapGenerator $gen): void {
@@ -17292,6 +17408,62 @@ class AuthorizationGroupList extends SoapObject {
 	}
 }
 
+class SystemAuthorizationGroupDefaults extends SoapObject {
+	public string $systemGroupKey;
+	/** @var GroupAuthorizationV2[] */
+	public $authorizationsList = array();
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'systemGroupKey', null, $this->systemGroupKey);
+		$tmp_authorizationsList = new GroupAuthorizationsV2List($this->authorizationsList);
+$tmp_authorizationsList->write($gen, 'authorizationsList');
+
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class SystemAuthorizationGroupDefaultsList extends SoapObject {
+	/** @var SystemAuthorizationGroupDefaults[] */
+	public $groups = array();
+	public function __construct($list = array()) { $this->groups = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->groups as $elem) $elem->write($gen, 'groups');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class UpdateOnlineAuthorizationTreeRequest extends SoapObject {
+	/** @var Authorization[] */
+	public $authorizationList = array();
+	public string $onlineAuthorizationsVersion;
+	public ?string $id = null;
+	/** @var SystemAuthorizationGroupDefaults[] */
+	public $defaults = null;
+	public function writeProps(SoapGenerator $gen): void {
+		$tmp_authorizationList = new AuthorizationsList($this->authorizationList);
+$tmp_authorizationList->write($gen, 'authorizationList');
+
+		$gen->out->writeElementNs(self::TNS, 'onlineAuthorizationsVersion', null, $this->onlineAuthorizationsVersion);
+		if ($this->id !== null) $gen->out->writeElementNs(self::TNS, 'id', null, $this->id);
+		if ($this->defaults !== null) {
+$tmp_defaults = new SystemAuthorizationGroupDefaultsList($this->defaults);
+$tmp_defaults->write($gen, 'defaults');
+}
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
 class GetAuthorizationTreeRequest extends SoapObject {
 	public ?int $branchNumber = null;
 	public function writeProps(SoapGenerator $gen): void {
@@ -18268,20 +18440,6 @@ class UpdateArticleMenuResponse extends SoapObject {
 	}
 }
 
-class UpdateOnlineAuthorizationTreeResponse extends SoapObject {
-	public string $result;
-	public ?string $errorMessage = null;
-	public function writeProps(SoapGenerator $gen): void {
-		$gen->out->writeElementNs(self::TNS, 'result', null, $this->result);
-		if ($this->errorMessage !== null) $gen->out->writeElementNs(self::TNS, 'errorMessage', null, $this->errorMessage);
-	}
-	public function write(SoapGenerator $gen, string $elemName): void {
-		$gen->out->startElementNs(self::TNS, $elemName, null);
-		$this->writeProps($gen);
-		$gen->out->endElement();
-	}
-}
-
 class GetOwnerLabelsResponse extends SoapObject {
 	/** @var OwnerLabel[] */
 	public $ownerLabels = array();
@@ -18917,6 +19075,20 @@ class GetAuthorizationGroupsResponse extends SoapObject {
 		$tmp_groupList = new AuthorizationGroupList($this->groupList);
 $tmp_groupList->write($gen, 'groupList');
 
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class UpdateOnlineAuthorizationTreeResponse extends SoapObject {
+	public string $result;
+	public ?string $errorMessage = null;
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'result', null, $this->result);
+		if ($this->errorMessage !== null) $gen->out->writeElementNs(self::TNS, 'errorMessage', null, $this->errorMessage);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -26400,6 +26572,159 @@ class InvoiceLaterRequest extends IdempotentReq {
 	}
 }
 
+class ReceiptReturnInfoLine extends SoapObject {
+	public string $lineId;
+	public BigDecimal $returnableQuantity;
+	public ?string $limitReason = null;
+	public ?string $group = null;
+	public bool $partialReturnAllowed;
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'lineId', null, $this->lineId);
+		$gen->writeBigDecimal('returnableQuantity', $this->returnableQuantity);
+		if ($this->limitReason !== null) $gen->out->writeElementNs(self::TNS, 'limitReason', null, $this->limitReason);
+		if ($this->group !== null) $gen->out->writeElementNs(self::TNS, 'group', null, $this->group);
+		$gen->writeBool('partialReturnAllowed', $this->partialReturnAllowed);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class ReceiptReturnInfoLineList extends SoapObject {
+	/** @var ReceiptReturnInfoLine[] */
+	public $line = array();
+	public function __construct($list = array()) { $this->line = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->line as $elem) $elem->write($gen, 'line');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class GetReceiptReturnInfoRequest extends SoapObject {
+	public string $receiptId;
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'receiptId', null, $this->receiptId);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class ReceiptInput extends SoapObject {
+	public int $employeeNumber;
+	public ?int $relationNumber = null;
+	public int $financialBranchNumber;
+	public int $entryBranchNumber;
+	public ?int $workplaceNumber = null;
+	public ?string $reference = null;
+	public ?string $vatMethod = null;
+	public ?string $vatChange = null;
+	/** @var LineInput[] */
+	public $lineList = null;
+	public ?int $orderCategoryNumber = null;
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->writeInt('employeeNumber', $this->employeeNumber);
+		if ($this->relationNumber !== null) $gen->writeInt('relationNumber', $this->relationNumber);
+		$gen->writeInt('financialBranchNumber', $this->financialBranchNumber);
+		$gen->writeInt('entryBranchNumber', $this->entryBranchNumber);
+		if ($this->workplaceNumber !== null) $gen->writeInt('workplaceNumber', $this->workplaceNumber);
+		if ($this->reference !== null) $gen->out->writeElementNs(self::TNS, 'reference', null, $this->reference);
+		if ($this->vatMethod !== null) $gen->out->writeElementNs(self::TNS, 'vatMethod', null, $this->vatMethod);
+		if ($this->vatChange !== null) $gen->out->writeElementNs(self::TNS, 'vatChange', null, $this->vatChange);
+		if ($this->lineList !== null) {
+$tmp_lineList = new LineInputList($this->lineList);
+$tmp_lineList->write($gen, 'lineList');
+}
+		if ($this->orderCategoryNumber !== null) $gen->writeInt('orderCategoryNumber', $this->orderCategoryNumber);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class ReceiptReturnLineInput extends SoapObject {
+	public string $lineId;
+	public BigDecimal $quantity;
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'lineId', null, $this->lineId);
+		$gen->writeBigDecimal('quantity', $this->quantity);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class ReceiptReturnLineInputList extends SoapObject {
+	/** @var ReceiptReturnLineInput[] */
+	public $line = array();
+	public function __construct($list = array()) { $this->line = $list; }
+	public function writeProps(SoapGenerator $gen): void {
+		foreach ($this->line as $elem) $elem->write($gen, 'line');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class ReceiptReturnInput extends SoapObject {
+	public string $receiptId;
+	/** @var ReceiptReturnLineInput[] */
+	public $lineList = array();
+	public ?string $reason = null;
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'receiptId', null, $this->receiptId);
+		$tmp_lineList = new ReceiptReturnLineInputList($this->lineList);
+$tmp_lineList->write($gen, 'lineList');
+
+		if ($this->reason !== null) $gen->out->writeElementNs(self::TNS, 'reason', null, $this->reason);
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class ProcessReceiptRequest extends IdempotentReq {
+	public ReceiptInput $receipt;
+	public ?ReceiptReturnInput $returnOf = null;
+	/** @var Payment[] */
+	public $paymentList = array();
+	public SalesProcessorContext $processorContext;
+	public function __construct() {
+		$this->receipt = new ReceiptInput();
+		$this->processorContext = new SalesProcessorContext();
+	}
+	public function writeProps(SoapGenerator $gen): void {
+	    parent::writeProps($gen);
+		$this->receipt->write($gen, 'receipt');
+		if ($this->returnOf !== null) $this->returnOf->write($gen, 'returnOf');
+		$tmp_paymentList = new PaymentList($this->paymentList);
+$tmp_paymentList->write($gen, 'paymentList');
+
+		$this->processorContext->write($gen, 'processorContext');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
 class GetSalesRepeatTemplatesResponse extends SoapObject {
 	/** @var SalesRepeatTemplate[] */
 	public $salesRepeatTemplateList = array();
@@ -27120,8 +27445,10 @@ $tmp_invoiceList->write($gen, 'invoiceList');
 
 class CreditInvoiceV2Response extends SoapObject {
 	public ?string $result = null;
+	public ?string $message = null;
 	public function writeProps(SoapGenerator $gen): void {
 		if ($this->result !== null) $gen->out->writeElementNs(self::TNS, 'result', null, $this->result);
+		if ($this->message !== null) $gen->out->writeElementNs(self::TNS, 'message', null, $this->message);
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
 		$gen->out->startElementNs(self::TNS, $elemName, null);
@@ -27297,6 +27624,45 @@ class InvoiceLaterResponse extends IdempotentResp {
 		$gen->out->writeElementNs(self::TNS, 'resultCode', null, $this->resultCode);
 		if ($this->errorMessage !== null) $gen->out->writeElementNs(self::TNS, 'errorMessage', null, $this->errorMessage);
 		if ($this->packingSlip !== null) $this->packingSlip->write($gen, 'packingSlip');
+		if ($this->processorResult !== null) $this->processorResult->write($gen, 'processorResult');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class GetReceiptReturnInfoResponse extends SoapObject {
+	public string $resultCode;
+	public ?string $errorMessage = null;
+	/** @var ReceiptReturnInfoLine[] */
+	public $lineList = null;
+	public function writeProps(SoapGenerator $gen): void {
+		$gen->out->writeElementNs(self::TNS, 'resultCode', null, $this->resultCode);
+		if ($this->errorMessage !== null) $gen->out->writeElementNs(self::TNS, 'errorMessage', null, $this->errorMessage);
+		if ($this->lineList !== null) {
+$tmp_lineList = new ReceiptReturnInfoLineList($this->lineList);
+$tmp_lineList->write($gen, 'lineList');
+}
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class ProcessReceiptResponse extends IdempotentResp {
+	public string $resultCode;
+	public ?string $errorMessage = null;
+	public ?Receipt $receipt = null;
+	public ?SalesProcessorResult $processorResult = null;
+	public function writeProps(SoapGenerator $gen): void {
+	    parent::writeProps($gen);
+		$gen->out->writeElementNs(self::TNS, 'resultCode', null, $this->resultCode);
+		if ($this->errorMessage !== null) $gen->out->writeElementNs(self::TNS, 'errorMessage', null, $this->errorMessage);
+		if ($this->receipt !== null) $this->receipt->write($gen, 'receipt');
 		if ($this->processorResult !== null) $this->processorResult->write($gen, 'processorResult');
 	}
 	public function write(SoapGenerator $gen, string $elemName): void {
@@ -32350,6 +32716,21 @@ class sendMail extends SoapObject {
 	}
 }
 
+class getSearchRecords extends SoapObject {
+	public GetSearchRecordsRequest $request;
+	public function __construct() {
+		$this->request = new GetSearchRecordsRequest();
+	}
+	public function writeProps(SoapGenerator $gen): void {
+		$this->request->write($gen, 'request');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
 class getConfiguration extends SoapObject {
 	public GetConfigurationRequest $request;
 	public function __construct() {
@@ -32800,21 +33181,6 @@ class updateArticleMenu extends SoapObject {
 	}
 }
 
-class updateOnlineAuthorizationTree extends SoapObject {
-	public UpdateOnlineAuthorizationTreeRequest $request;
-	public function __construct() {
-		$this->request = new UpdateOnlineAuthorizationTreeRequest();
-	}
-	public function writeProps(SoapGenerator $gen): void {
-		$this->request->write($gen, 'request');
-	}
-	public function write(SoapGenerator $gen, string $elemName): void {
-		$gen->out->startElementNs(self::TNS, $elemName, null);
-		$this->writeProps($gen);
-		$gen->out->endElement();
-	}
-}
-
 class getOwnerLabels extends SoapObject {
 	public GetOwnerLabelsRequest $request;
 	public function __construct() {
@@ -33218,6 +33584,21 @@ class getAuthorizationGroups extends SoapObject {
 	public GetAuthorizationGroupsRequest $request;
 	public function __construct() {
 		$this->request = new GetAuthorizationGroupsRequest();
+	}
+	public function writeProps(SoapGenerator $gen): void {
+		$this->request->write($gen, 'request');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class updateOnlineAuthorizationTree extends SoapObject {
+	public UpdateOnlineAuthorizationTreeRequest $request;
+	public function __construct() {
+		$this->request = new UpdateOnlineAuthorizationTreeRequest();
 	}
 	public function writeProps(SoapGenerator $gen): void {
 		$this->request->write($gen, 'request');
@@ -35170,6 +35551,36 @@ class invoiceLater extends SoapObject {
 	public InvoiceLaterRequest $request;
 	public function __construct() {
 		$this->request = new InvoiceLaterRequest();
+	}
+	public function writeProps(SoapGenerator $gen): void {
+		$this->request->write($gen, 'request');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class getReceiptReturnInfo extends SoapObject {
+	public GetReceiptReturnInfoRequest $request;
+	public function __construct() {
+		$this->request = new GetReceiptReturnInfoRequest();
+	}
+	public function writeProps(SoapGenerator $gen): void {
+		$this->request->write($gen, 'request');
+	}
+	public function write(SoapGenerator $gen, string $elemName): void {
+		$gen->out->startElementNs(self::TNS, $elemName, null);
+		$this->writeProps($gen);
+		$gen->out->endElement();
+	}
+}
+
+class processReceipt extends SoapObject {
+	public ProcessReceiptRequest $request;
+	public function __construct() {
+		$this->request = new ProcessReceiptRequest();
 	}
 	public function writeProps(SoapGenerator $gen): void {
 		$this->request->write($gen, 'request');

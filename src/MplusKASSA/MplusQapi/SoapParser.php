@@ -71,11 +71,10 @@ class SoapParser extends BaseSoapParser {
 			case 'Order': return $this->load_Order($in);
 			case 'OrderList': return $this->load_OrderList($in);
 			case 'OrderInput': return $this->load_OrderInput($in);
-			case 'OrderTypeList': return $this->load_OrderTypeList($in);
-			case 'Address': return $this->load_Address($in);
 			case 'YearNumber': return $this->load_YearNumber($in);
 			case 'YearNumberList': return $this->load_YearNumberList($in);
 			case 'YearNumberPart': return $this->load_YearNumberPart($in);
+			case 'WorkplaceYearNumber': return $this->load_WorkplaceYearNumber($in);
 			case 'WebhookExternalDiscount': return $this->load_WebhookExternalDiscount($in);
 			case 'WebhookLineData': return $this->load_WebhookLineData($in);
 			case 'LineList': return $this->load_LineList($in);
@@ -84,6 +83,11 @@ class SoapParser extends BaseSoapParser {
 			case 'LineDataInput': return $this->load_LineDataInput($in);
 			case 'LineInputList': return $this->load_LineInputList($in);
 			case 'LineInput': return $this->load_LineInput($in);
+			case 'Answer': return $this->load_Answer($in);
+			case 'AnswerList': return $this->load_AnswerList($in);
+			case 'Receipt': return $this->load_Receipt($in);
+			case 'OrderTypeList': return $this->load_OrderTypeList($in);
+			case 'Address': return $this->load_Address($in);
 			case 'Text': return $this->load_Text($in);
 			case 'TextList': return $this->load_TextList($in);
 			case 'VoucherId': return $this->load_VoucherId($in);
@@ -106,8 +110,6 @@ class SoapParser extends BaseSoapParser {
 			case 'UnappliedVoucherIssuanceList': return $this->load_UnappliedVoucherIssuanceList($in);
 			case 'VoucherIssuanceRedeemable': return $this->load_VoucherIssuanceRedeemable($in);
 			case 'VoucherIssuanceRedeemableList': return $this->load_VoucherIssuanceRedeemableList($in);
-			case 'Answer': return $this->load_Answer($in);
-			case 'AnswerList': return $this->load_AnswerList($in);
 			case 'TransactionNumber': return $this->load_TransactionNumber($in);
 			case 'TransactionNumberList': return $this->load_TransactionNumberList($in);
 			case 'EmployeeNumberList': return $this->load_EmployeeNumberList($in);
@@ -130,7 +132,6 @@ class SoapParser extends BaseSoapParser {
 			case 'JobLogList': return $this->load_JobLogList($in);
 			case 'JobFeedback': return $this->load_JobFeedback($in);
 			case 'YearNumberVersion': return $this->load_YearNumberVersion($in);
-			case 'WorkplaceYearNumber': return $this->load_WorkplaceYearNumber($in);
 			case 'NumberSet': return $this->load_NumberSet($in);
 			case 'SalesPrice': return $this->load_SalesPrice($in);
 			case 'SalesPriceList': return $this->load_SalesPriceList($in);
@@ -229,7 +230,6 @@ class SoapParser extends BaseSoapParser {
 			case 'OrderDelivery': return $this->load_OrderDelivery($in);
 			case 'DeliverOrderV2Request': return $this->load_DeliverOrderV2Request($in);
 			case 'OrderCategory': return $this->load_OrderCategory($in);
-			case 'Receipt': return $this->load_Receipt($in);
 			case 'ReceiptList': return $this->load_ReceiptList($in);
 			case 'GetReceiptsRequest': return $this->load_GetReceiptsRequest($in);
 			case 'GetReceiptsByCashCountRequest': return $this->load_GetReceiptsByCashCountRequest($in);
@@ -493,6 +493,13 @@ class SoapParser extends BaseSoapParser {
 			case 'StartAutomaticDormantArticleCountRequest': return $this->load_StartAutomaticDormantArticleCountRequest($in);
 			case 'RecipientList': return $this->load_RecipientList($in);
 			case 'SendMailRequest': return $this->load_SendMailRequest($in);
+			case 'RecordTypeList': return $this->load_RecordTypeList($in);
+			case 'GetSearchRecordsRequest': return $this->load_GetSearchRecordsRequest($in);
+			case 'DescriptionList': return $this->load_DescriptionList($in);
+			case 'Record': return $this->load_Record($in);
+			case 'RecordList': return $this->load_RecordList($in);
+			case 'RecordGroup': return $this->load_RecordGroup($in);
+			case 'RecordGroupList': return $this->load_RecordGroupList($in);
 			case 'getSalesPriceListResponse': return $this->load_getSalesPriceListResponse($in);
 			case 'getPriceGroupListResponse': return $this->load_getPriceGroupListResponse($in);
 			case 'LogMistakeResponse': return $this->load_LogMistakeResponse($in);
@@ -640,6 +647,7 @@ class SoapParser extends BaseSoapParser {
 			case 'SaveArticleComponentsResponse': return $this->load_SaveArticleComponentsResponse($in);
 			case 'StartAutomaticDormantArticleCountResponse': return $this->load_StartAutomaticDormantArticleCountResponse($in);
 			case 'SendMailResponse': return $this->load_SendMailResponse($in);
+			case 'GetSearchRecordsResponse': return $this->load_GetSearchRecordsResponse($in);
 			case 'RequestDateFilter': return $this->load_RequestDateFilter($in);
 			case 'RequestBranchFilter': return $this->load_RequestBranchFilter($in);
 			case 'RequestEmployeeFilter': return $this->load_RequestEmployeeFilter($in);
@@ -737,7 +745,6 @@ class SoapParser extends BaseSoapParser {
 			case 'SaveArticleMenuArticleSettings': return $this->load_SaveArticleMenuArticleSettings($in);
 			case 'SaveArticleMenuArticleSettingsList': return $this->load_SaveArticleMenuArticleSettingsList($in);
 			case 'UpdateArticleMenuRequest': return $this->load_UpdateArticleMenuRequest($in);
-			case 'UpdateOnlineAuthorizationTreeRequest': return $this->load_UpdateOnlineAuthorizationTreeRequest($in);
 			case 'GetOwnerLabelsRequest': return $this->load_GetOwnerLabelsRequest($in);
 			case 'OwnerLabel': return $this->load_OwnerLabel($in);
 			case 'SaveOwnerLabel': return $this->load_SaveOwnerLabel($in);
@@ -800,6 +807,9 @@ class SoapParser extends BaseSoapParser {
 			case 'UpdateGroupAuthorizationsRequest': return $this->load_UpdateGroupAuthorizationsRequest($in);
 			case 'GetAuthorizationGroupsRequest': return $this->load_GetAuthorizationGroupsRequest($in);
 			case 'AuthorizationGroupList': return $this->load_AuthorizationGroupList($in);
+			case 'SystemAuthorizationGroupDefaults': return $this->load_SystemAuthorizationGroupDefaults($in);
+			case 'SystemAuthorizationGroupDefaultsList': return $this->load_SystemAuthorizationGroupDefaultsList($in);
+			case 'UpdateOnlineAuthorizationTreeRequest': return $this->load_UpdateOnlineAuthorizationTreeRequest($in);
 			case 'GetAuthorizationTreeRequest': return $this->load_GetAuthorizationTreeRequest($in);
 			case 'GetEmployeeBranchAuthorizationsRequest': return $this->load_GetEmployeeBranchAuthorizationsRequest($in);
 			case 'EmployeeBranchAuthorization': return $this->load_EmployeeBranchAuthorization($in);
@@ -866,7 +876,6 @@ class SoapParser extends BaseSoapParser {
 			case 'DeleteArticleAlterationsGroupResponse': return $this->load_DeleteArticleAlterationsGroupResponse($in);
 			case 'UpdateAttachedArticleAlterationsGroupsResponse': return $this->load_UpdateAttachedArticleAlterationsGroupsResponse($in);
 			case 'UpdateArticleMenuResponse': return $this->load_UpdateArticleMenuResponse($in);
-			case 'UpdateOnlineAuthorizationTreeResponse': return $this->load_UpdateOnlineAuthorizationTreeResponse($in);
 			case 'GetOwnerLabelsResponse': return $this->load_GetOwnerLabelsResponse($in);
 			case 'SaveOwnerLabelsResponse': return $this->load_SaveOwnerLabelsResponse($in);
 			case 'GetWordAliasesResponse': return $this->load_GetWordAliasesResponse($in);
@@ -897,6 +906,7 @@ class SoapParser extends BaseSoapParser {
 			case 'GetGroupAuthorizationsResponse': return $this->load_GetGroupAuthorizationsResponse($in);
 			case 'UpdateGroupAuthorizationsResponse': return $this->load_UpdateGroupAuthorizationsResponse($in);
 			case 'GetAuthorizationGroupsResponse': return $this->load_GetAuthorizationGroupsResponse($in);
+			case 'UpdateOnlineAuthorizationTreeResponse': return $this->load_UpdateOnlineAuthorizationTreeResponse($in);
 			case 'GetAuthorizationTreeResponse': return $this->load_GetAuthorizationTreeResponse($in);
 			case 'GetEmployeeBranchAuthorizationsResponse': return $this->load_GetEmployeeBranchAuthorizationsResponse($in);
 			case 'SaveAuthorizationGroupResponse': return $this->load_SaveAuthorizationGroupResponse($in);
@@ -1232,6 +1242,14 @@ class SoapParser extends BaseSoapParser {
 			case 'GetPackingSlipQueueRequest': return $this->load_GetPackingSlipQueueRequest($in);
 			case 'GetOrderQueueRequest': return $this->load_GetOrderQueueRequest($in);
 			case 'InvoiceLaterRequest': return $this->load_InvoiceLaterRequest($in);
+			case 'ReceiptReturnInfoLine': return $this->load_ReceiptReturnInfoLine($in);
+			case 'ReceiptReturnInfoLineList': return $this->load_ReceiptReturnInfoLineList($in);
+			case 'GetReceiptReturnInfoRequest': return $this->load_GetReceiptReturnInfoRequest($in);
+			case 'ReceiptInput': return $this->load_ReceiptInput($in);
+			case 'ReceiptReturnLineInput': return $this->load_ReceiptReturnLineInput($in);
+			case 'ReceiptReturnLineInputList': return $this->load_ReceiptReturnLineInputList($in);
+			case 'ReceiptReturnInput': return $this->load_ReceiptReturnInput($in);
+			case 'ProcessReceiptRequest': return $this->load_ProcessReceiptRequest($in);
 			case 'GetSalesRepeatTemplatesResponse': return $this->load_GetSalesRepeatTemplatesResponse($in);
 			case 'SaveSalesRepeatTemplateResponse': return $this->load_SaveSalesRepeatTemplateResponse($in);
 			case 'PauseSalesRepeatTemplatesResponse': return $this->load_PauseSalesRepeatTemplatesResponse($in);
@@ -1281,6 +1299,8 @@ class SoapParser extends BaseSoapParser {
 			case 'GetPackingSlipQueueResponse': return $this->load_GetPackingSlipQueueResponse($in);
 			case 'GetOrderQueueResponse': return $this->load_GetOrderQueueResponse($in);
 			case 'InvoiceLaterResponse': return $this->load_InvoiceLaterResponse($in);
+			case 'GetReceiptReturnInfoResponse': return $this->load_GetReceiptReturnInfoResponse($in);
+			case 'ProcessReceiptResponse': return $this->load_ProcessReceiptResponse($in);
 			case 'WebhookConsumerEvent': return $this->load_WebhookConsumerEvent($in);
 			case 'WebhookConsumerEventList': return $this->load_WebhookConsumerEventList($in);
 			case 'WebhookConsumerTriggerPattern': return $this->load_WebhookConsumerTriggerPattern($in);
@@ -1582,6 +1602,7 @@ class SoapParser extends BaseSoapParser {
 			case 'saveArticleComponents': return $this->load_saveArticleComponents($in);
 			case 'startAutomaticDormantArticleCount': return $this->load_startAutomaticDormantArticleCount($in);
 			case 'sendMail': return $this->load_sendMail($in);
+			case 'getSearchRecords': return $this->load_getSearchRecords($in);
 			case 'getConfiguration': return $this->load_getConfiguration($in);
 			case 'updateConfiguration': return $this->load_updateConfiguration($in);
 			case 'getConfigurationTree': return $this->load_getConfigurationTree($in);
@@ -1612,7 +1633,6 @@ class SoapParser extends BaseSoapParser {
 			case 'deleteArticleAlterationsGroup': return $this->load_deleteArticleAlterationsGroup($in);
 			case 'updateAttachedArticleAlterationsGroups': return $this->load_updateAttachedArticleAlterationsGroups($in);
 			case 'updateArticleMenu': return $this->load_updateArticleMenu($in);
-			case 'updateOnlineAuthorizationTree': return $this->load_updateOnlineAuthorizationTree($in);
 			case 'getOwnerLabels': return $this->load_getOwnerLabels($in);
 			case 'saveOwnerLabels': return $this->load_saveOwnerLabels($in);
 			case 'getWordAliases': return $this->load_getWordAliases($in);
@@ -1643,6 +1663,7 @@ class SoapParser extends BaseSoapParser {
 			case 'getGroupAuthorizations': return $this->load_getGroupAuthorizations($in);
 			case 'updateGroupAuthorizations': return $this->load_updateGroupAuthorizations($in);
 			case 'getAuthorizationGroups': return $this->load_getAuthorizationGroups($in);
+			case 'updateOnlineAuthorizationTree': return $this->load_updateOnlineAuthorizationTree($in);
 			case 'getAuthorizationTree': return $this->load_getAuthorizationTree($in);
 			case 'getEmployeeBranchAuthorizations': return $this->load_getEmployeeBranchAuthorizations($in);
 			case 'saveAuthorizationGroup': return $this->load_saveAuthorizationGroup($in);
@@ -1774,6 +1795,8 @@ class SoapParser extends BaseSoapParser {
 			case 'getPackingSlipQueue': return $this->load_getPackingSlipQueue($in);
 			case 'getOrderQueue': return $this->load_getOrderQueue($in);
 			case 'invoiceLater': return $this->load_invoiceLater($in);
+			case 'getReceiptReturnInfo': return $this->load_getReceiptReturnInfo($in);
+			case 'processReceipt': return $this->load_processReceipt($in);
 			case 'getWebhookConsumers': return $this->load_getWebhookConsumers($in);
 			case 'startExternalPayment': return $this->load_startExternalPayment($in);
 			case 'pollExternalPayment': return $this->load_pollExternalPayment($in);
@@ -3426,53 +3449,6 @@ class SoapParser extends BaseSoapParser {
 		}
 		return $o;
 	}
-	private function load_OrderTypeList(\XMLReader $in) : OrderTypeList {
-		$n = $in->name;
-		$o = new OrderTypeList();
-		if ($in->isEmptyElement) return $o;
-		$continue = true;
-		while ($continue && $in->read()) {
-			switch ($in->nodeType) {
-				case \XMLReader::ELEMENT:
-					switch ($in->localName) {
-						case 'orderType': $o->orderType[] = $this->load_string_property($in); break;
-					}
-					break;
-				case \XMLReader::END_ELEMENT:
-					if ($in->name == $n) $continue = false;
-					break;
-			}
-		}
-		return $o;
-	}
-	private function load_Address(\XMLReader $in) : Address {
-		$n = $in->name;
-		$o = new Address();
-		if ($in->isEmptyElement) return $o;
-		$continue = true;
-		while ($continue && $in->read()) {
-			switch ($in->nodeType) {
-				case \XMLReader::ELEMENT:
-					switch ($in->localName) {
-						case 'addressId': $o->addressId = $this->load_string_property($in); break;
-						case 'name': $o->name = $this->load_string_property($in); break;
-						case 'contact': $o->contact = $this->load_string_property($in); break;
-						case 'address': $o->address = $this->load_string_property($in); break;
-						case 'zipcode': $o->zipcode = $this->load_string_property($in); break;
-						case 'city': $o->city = $this->load_string_property($in); break;
-						case 'country': $o->country = $this->load_string_property($in); break;
-						case 'label': $o->label = $this->load_string_property($in); break;
-						case 'companyName': $o->companyName = $this->load_string_property($in); break;
-						case 'supplierInformation': $o->supplierInformation = $this->load_string_property($in); break;
-					}
-					break;
-				case \XMLReader::END_ELEMENT:
-					if ($in->name == $n) $continue = false;
-					break;
-			}
-		}
-		return $o;
-	}
 	private function load_YearNumber(\XMLReader $in) : YearNumber {
 		$n = $in->name;
 		$o = new YearNumber();
@@ -3524,6 +3500,28 @@ class SoapParser extends BaseSoapParser {
 						case 'year': $o->year = $this->load_int_property($in); break;
 						case 'number': $o->number = $this->load_int_property($in); break;
 						case 'part': $o->part = $this->load_int_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_WorkplaceYearNumber(\XMLReader $in) : WorkplaceYearNumber {
+		$n = $in->name;
+		$o = new WorkplaceYearNumber();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'branchNumber': $o->branchNumber = $this->load_int_property($in); break;
+						case 'workplaceNumber': $o->workplaceNumber = $this->load_int_property($in); break;
+						case 'year': $o->year = $this->load_int_property($in); break;
+						case 'number': $o->number = $this->load_int_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -3712,6 +3710,7 @@ class SoapParser extends BaseSoapParser {
 						case 'articleAlterationId': $o->articleAlterationId = $this->load_int_property($in); break;
 						case 'lineKind': $o->lineKind = $this->load_string_property($in); break;
 						case 'salesOrderLineId': $o->salesOrderLineId = $this->load_string_property($in); break;
+						case 'returnedLineId': $o->returnedLineId = $this->load_string_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -3797,6 +3796,160 @@ class SoapParser extends BaseSoapParser {
 						case 'salePromotionData': $o->salePromotionData = $this->load_SalePromotionLineDataInput($in); break;
 						case 'articleAlterationId': $o->articleAlterationId = $this->load_int_property($in); break;
 						case 'lineKind': $o->lineKind = $this->load_string_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_Answer(\XMLReader $in) : Answer {
+		$n = $in->name;
+		$o = new Answer();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'questionId': $o->questionId = $this->load_int_property($in); break;
+						case 'questionText': $o->questionText = $this->load_string_property($in); break;
+						case 'answerText': $o->answerText = $this->load_string_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_AnswerList(\XMLReader $in) : AnswerList {
+		$n = $in->name;
+		$o = new AnswerList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'answer': $o->answer[] = $this->load_Answer($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_Receipt(\XMLReader $in) : Receipt {
+		$n = $in->name;
+		$o = new Receipt();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'receiptId': $o->receiptId = $this->load_string_property($in); break;
+						case 'extReceiptId': $o->extReceiptId = $this->load_string_property($in); break;
+						case 'orderIds': $o->orderIds = ($this->load_IdList($in))->id; break;
+						case 'extOrderIds': $o->extOrderIds = ($this->load_IdList($in))->id; break;
+						case 'transactionString': $o->transactionString = $this->load_string_property($in); break;
+						case 'syncMarker': $o->syncMarker = $this->load_int_property($in); break;
+						case 'receiptNumber': $o->receiptNumber = $this->load_WorkplaceYearNumber($in); break;
+						case 'receiptBarcode': $o->receiptBarcode = $this->load_string_property($in); break;
+						case 'receiptType': $o->receiptType = $this->load_string_property($in); break;
+						case 'employeeNumber': $o->employeeNumber = $this->load_int_property($in); break;
+						case 'employeeName': $o->employeeName = $this->load_string_property($in); break;
+						case 'entryTimestamp': $o->entryTimestamp = $this->load_SoapMplusDateTime($in)->toDateTime(); break;
+						case 'relationNumber': $o->relationNumber = $this->load_int_property($in); break;
+						case 'relationName': $o->relationName = $this->load_string_property($in); break;
+						case 'relationCategoryId': $o->relationCategoryId = $this->load_int_property($in); break;
+						case 'relationBankAccountNumber': $o->relationBankAccountNumber = $this->load_string_property($in); break;
+						case 'financialDate': $o->financialDate = $this->load_SoapMplusDate($in)->toDateTime(); break;
+						case 'financialBranchNumber': $o->financialBranchNumber = $this->load_int_property($in); break;
+						case 'financialExtBranchId': $o->financialExtBranchId = $this->load_string_property($in); break;
+						case 'workplaceNumber': $o->workplaceNumber = $this->load_int_property($in); break;
+						case 'entryBranchNumber': $o->entryBranchNumber = $this->load_int_property($in); break;
+						case 'entryExtBranchId': $o->entryExtBranchId = $this->load_string_property($in); break;
+						case 'reference': $o->reference = $this->load_string_property($in); break;
+						case 'activityId': $o->activityId = $this->load_string_property($in); break;
+						case 'totalInclAmount': $totalInclAmount = $this->load_int_property($in); break;
+						case 'totalExclAmount': $totalExclAmount = $this->load_int_property($in); break;
+						case 'vatMethod': $o->vatMethod = $this->load_string_property($in); break;
+						case 'vatGroupList': $o->vatGroupList = ($this->load_VatGroupList($in))->vatGroup; break;
+						case 'changeCounter': $o->changeCounter = $this->load_int_property($in); break;
+						case 'versionNumber': $o->versionNumber = $this->load_int_property($in); break;
+						case 'paidAmount': $paidAmount = $this->load_int_property($in); break;
+						case 'state': $o->state = $this->load_string_property($in); break;
+						case 'lineList': $o->lineList = ($this->load_LineList($in))->line; break;
+						case 'paymentList': $o->paymentList = ($this->load_PaymentList($in))->payment; break;
+						case 'answerList': $o->answerList = ($this->load_AnswerList($in))->answer; break;
+						case 'vatChange': $o->vatChange = $this->load_string_property($in); break;
+						case 'numberOfGuests': $o->numberOfGuests = $this->load_int_property($in); break;
+						case 'creditedReceiptId': $o->creditedReceiptId = $this->load_string_property($in); break;
+						case 'tableNumber': $o->tableNumber = $this->load_int_property($in); break;
+						case 'tableSubNumber': $o->tableSubNumber = $this->load_int_property($in); break;
+						case 'salesCategoryNumber': $o->salesCategoryNumber = $this->load_int_property($in); break;
+						case 'salesCategoryDescription': $o->salesCategoryDescription = $this->load_string_property($in); break;
+						case 'branchGroupNumber': $o->branchGroupNumber = $this->load_int_property($in); break;
+						case 'ownerId': $o->ownerId = $this->load_string_property($in); break;
+						case 'timelineEvents': $o->timelineEvents = ($this->load_TimelineEventList($in))->event; break;
+						case 'returnedReceiptId': $o->returnedReceiptId = $this->load_string_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		$o->totalInclAmount = isset($totalInclAmount) ? BigDecimal::ofUnscaledValue($totalInclAmount, 2) : null;
+		$o->totalExclAmount = isset($totalExclAmount) ? BigDecimal::ofUnscaledValue($totalExclAmount, 2) : null;
+		$o->paidAmount = isset($paidAmount) ? BigDecimal::ofUnscaledValue($paidAmount, 2) : null;
+		return $o;
+	}
+	private function load_OrderTypeList(\XMLReader $in) : OrderTypeList {
+		$n = $in->name;
+		$o = new OrderTypeList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'orderType': $o->orderType[] = $this->load_string_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_Address(\XMLReader $in) : Address {
+		$n = $in->name;
+		$o = new Address();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'addressId': $o->addressId = $this->load_string_property($in); break;
+						case 'name': $o->name = $this->load_string_property($in); break;
+						case 'contact': $o->contact = $this->load_string_property($in); break;
+						case 'address': $o->address = $this->load_string_property($in); break;
+						case 'zipcode': $o->zipcode = $this->load_string_property($in); break;
+						case 'city': $o->city = $this->load_string_property($in); break;
+						case 'country': $o->country = $this->load_string_property($in); break;
+						case 'label': $o->label = $this->load_string_property($in); break;
+						case 'companyName': $o->companyName = $this->load_string_property($in); break;
+						case 'supplierInformation': $o->supplierInformation = $this->load_string_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -4319,46 +4472,6 @@ class SoapParser extends BaseSoapParser {
 		}
 		return $o;
 	}
-	private function load_Answer(\XMLReader $in) : Answer {
-		$n = $in->name;
-		$o = new Answer();
-		if ($in->isEmptyElement) return $o;
-		$continue = true;
-		while ($continue && $in->read()) {
-			switch ($in->nodeType) {
-				case \XMLReader::ELEMENT:
-					switch ($in->localName) {
-						case 'questionId': $o->questionId = $this->load_int_property($in); break;
-						case 'questionText': $o->questionText = $this->load_string_property($in); break;
-						case 'answerText': $o->answerText = $this->load_string_property($in); break;
-					}
-					break;
-				case \XMLReader::END_ELEMENT:
-					if ($in->name == $n) $continue = false;
-					break;
-			}
-		}
-		return $o;
-	}
-	private function load_AnswerList(\XMLReader $in) : AnswerList {
-		$n = $in->name;
-		$o = new AnswerList();
-		if ($in->isEmptyElement) return $o;
-		$continue = true;
-		while ($continue && $in->read()) {
-			switch ($in->nodeType) {
-				case \XMLReader::ELEMENT:
-					switch ($in->localName) {
-						case 'answer': $o->answer[] = $this->load_Answer($in); break;
-					}
-					break;
-				case \XMLReader::END_ELEMENT:
-					if ($in->name == $n) $continue = false;
-					break;
-			}
-		}
-		return $o;
-	}
 	private function load_TransactionNumber(\XMLReader $in) : TransactionNumber {
 		$n = $in->name;
 		$o = new TransactionNumber();
@@ -4816,28 +4929,6 @@ class SoapParser extends BaseSoapParser {
 						case 'year': $o->year = $this->load_int_property($in); break;
 						case 'number': $o->number = $this->load_int_property($in); break;
 						case 'version': $o->version = $this->load_int_property($in); break;
-					}
-					break;
-				case \XMLReader::END_ELEMENT:
-					if ($in->name == $n) $continue = false;
-					break;
-			}
-		}
-		return $o;
-	}
-	private function load_WorkplaceYearNumber(\XMLReader $in) : WorkplaceYearNumber {
-		$n = $in->name;
-		$o = new WorkplaceYearNumber();
-		if ($in->isEmptyElement) return $o;
-		$continue = true;
-		while ($continue && $in->read()) {
-			switch ($in->nodeType) {
-				case \XMLReader::ELEMENT:
-					switch ($in->localName) {
-						case 'branchNumber': $o->branchNumber = $this->load_int_property($in); break;
-						case 'workplaceNumber': $o->workplaceNumber = $this->load_int_property($in); break;
-						case 'year': $o->year = $this->load_int_property($in); break;
-						case 'number': $o->number = $this->load_int_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -7236,72 +7327,6 @@ class SoapParser extends BaseSoapParser {
 					break;
 			}
 		}
-		return $o;
-	}
-	private function load_Receipt(\XMLReader $in) : Receipt {
-		$n = $in->name;
-		$o = new Receipt();
-		if ($in->isEmptyElement) return $o;
-		$continue = true;
-		while ($continue && $in->read()) {
-			switch ($in->nodeType) {
-				case \XMLReader::ELEMENT:
-					switch ($in->localName) {
-						case 'receiptId': $o->receiptId = $this->load_string_property($in); break;
-						case 'extReceiptId': $o->extReceiptId = $this->load_string_property($in); break;
-						case 'orderIds': $o->orderIds = ($this->load_IdList($in))->id; break;
-						case 'extOrderIds': $o->extOrderIds = ($this->load_IdList($in))->id; break;
-						case 'transactionString': $o->transactionString = $this->load_string_property($in); break;
-						case 'syncMarker': $o->syncMarker = $this->load_int_property($in); break;
-						case 'receiptNumber': $o->receiptNumber = $this->load_WorkplaceYearNumber($in); break;
-						case 'receiptBarcode': $o->receiptBarcode = $this->load_string_property($in); break;
-						case 'receiptType': $o->receiptType = $this->load_string_property($in); break;
-						case 'employeeNumber': $o->employeeNumber = $this->load_int_property($in); break;
-						case 'employeeName': $o->employeeName = $this->load_string_property($in); break;
-						case 'entryTimestamp': $o->entryTimestamp = $this->load_SoapMplusDateTime($in)->toDateTime(); break;
-						case 'relationNumber': $o->relationNumber = $this->load_int_property($in); break;
-						case 'relationName': $o->relationName = $this->load_string_property($in); break;
-						case 'relationCategoryId': $o->relationCategoryId = $this->load_int_property($in); break;
-						case 'relationBankAccountNumber': $o->relationBankAccountNumber = $this->load_string_property($in); break;
-						case 'financialDate': $o->financialDate = $this->load_SoapMplusDate($in)->toDateTime(); break;
-						case 'financialBranchNumber': $o->financialBranchNumber = $this->load_int_property($in); break;
-						case 'financialExtBranchId': $o->financialExtBranchId = $this->load_string_property($in); break;
-						case 'workplaceNumber': $o->workplaceNumber = $this->load_int_property($in); break;
-						case 'entryBranchNumber': $o->entryBranchNumber = $this->load_int_property($in); break;
-						case 'entryExtBranchId': $o->entryExtBranchId = $this->load_string_property($in); break;
-						case 'reference': $o->reference = $this->load_string_property($in); break;
-						case 'activityId': $o->activityId = $this->load_string_property($in); break;
-						case 'totalInclAmount': $totalInclAmount = $this->load_int_property($in); break;
-						case 'totalExclAmount': $totalExclAmount = $this->load_int_property($in); break;
-						case 'vatMethod': $o->vatMethod = $this->load_string_property($in); break;
-						case 'vatGroupList': $o->vatGroupList = ($this->load_VatGroupList($in))->vatGroup; break;
-						case 'changeCounter': $o->changeCounter = $this->load_int_property($in); break;
-						case 'versionNumber': $o->versionNumber = $this->load_int_property($in); break;
-						case 'paidAmount': $paidAmount = $this->load_int_property($in); break;
-						case 'state': $o->state = $this->load_string_property($in); break;
-						case 'lineList': $o->lineList = ($this->load_LineList($in))->line; break;
-						case 'paymentList': $o->paymentList = ($this->load_PaymentList($in))->payment; break;
-						case 'answerList': $o->answerList = ($this->load_AnswerList($in))->answer; break;
-						case 'vatChange': $o->vatChange = $this->load_string_property($in); break;
-						case 'numberOfGuests': $o->numberOfGuests = $this->load_int_property($in); break;
-						case 'creditedReceiptId': $o->creditedReceiptId = $this->load_string_property($in); break;
-						case 'tableNumber': $o->tableNumber = $this->load_int_property($in); break;
-						case 'tableSubNumber': $o->tableSubNumber = $this->load_int_property($in); break;
-						case 'salesCategoryNumber': $o->salesCategoryNumber = $this->load_int_property($in); break;
-						case 'salesCategoryDescription': $o->salesCategoryDescription = $this->load_string_property($in); break;
-						case 'branchGroupNumber': $o->branchGroupNumber = $this->load_int_property($in); break;
-						case 'ownerId': $o->ownerId = $this->load_string_property($in); break;
-						case 'timelineEvents': $o->timelineEvents = ($this->load_TimelineEventList($in))->event; break;
-					}
-					break;
-				case \XMLReader::END_ELEMENT:
-					if ($in->name == $n) $continue = false;
-					break;
-			}
-		}
-		$o->totalInclAmount = isset($totalInclAmount) ? BigDecimal::ofUnscaledValue($totalInclAmount, 2) : null;
-		$o->totalExclAmount = isset($totalExclAmount) ? BigDecimal::ofUnscaledValue($totalExclAmount, 2) : null;
-		$o->paidAmount = isset($paidAmount) ? BigDecimal::ofUnscaledValue($paidAmount, 2) : null;
 		return $o;
 	}
 	private function load_ReceiptList(\XMLReader $in) : ReceiptList {
@@ -13646,6 +13671,145 @@ class SoapParser extends BaseSoapParser {
 		}
 		return $o;
 	}
+	private function load_RecordTypeList(\XMLReader $in) : RecordTypeList {
+		$n = $in->name;
+		$o = new RecordTypeList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'recordType': $o->recordType[] = $this->load_string_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_GetSearchRecordsRequest(\XMLReader $in) : GetSearchRecordsRequest {
+		$n = $in->name;
+		$o = new GetSearchRecordsRequest();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'text': $o->text = $this->load_string_property($in); break;
+						case 'limit': $o->limit = $this->load_int_property($in); break;
+						case 'recordTypes': $o->recordTypes = ($this->load_RecordTypeList($in))->recordType; break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_DescriptionList(\XMLReader $in) : DescriptionList {
+		$n = $in->name;
+		$o = new DescriptionList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'description': $o->description[] = $this->load_string_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_Record(\XMLReader $in) : Record {
+		$n = $in->name;
+		$o = new Record();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'id': $o->id = $this->load_string_property($in); break;
+						case 'title': $o->title = $this->load_string_property($in); break;
+						case 'descriptions': $o->descriptions = ($this->load_DescriptionList($in))->description; break;
+						case 'image': $o->image = $this->load_SimpleImage($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_RecordList(\XMLReader $in) : RecordList {
+		$n = $in->name;
+		$o = new RecordList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'record': $o->record[] = $this->load_Record($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_RecordGroup(\XMLReader $in) : RecordGroup {
+		$n = $in->name;
+		$o = new RecordGroup();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'type': $o->type = $this->load_string_property($in); break;
+						case 'records': $o->records = ($this->load_RecordList($in))->record; break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_RecordGroupList(\XMLReader $in) : RecordGroupList {
+		$n = $in->name;
+		$o = new RecordGroupList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'recordGroup': $o->recordGroup[] = $this->load_RecordGroup($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
 	private function load_getSalesPriceListResponse(\XMLReader $in) : getSalesPriceListResponse {
 		$n = $in->name;
 		$o = new getSalesPriceListResponse();
@@ -16629,6 +16793,25 @@ class SoapParser extends BaseSoapParser {
 		}
 		return $o;
 	}
+	private function load_GetSearchRecordsResponse(\XMLReader $in) : GetSearchRecordsResponse {
+		$n = $in->name;
+		$o = new GetSearchRecordsResponse();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'recordGroups': $o->recordGroups = ($this->load_RecordGroupList($in))->recordGroup; break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
 	private function load_RequestDateFilter(\XMLReader $in) : RequestDateFilter {
 		$n = $in->name;
 		$o = new RequestDateFilter();
@@ -18768,27 +18951,6 @@ class SoapParser extends BaseSoapParser {
 		}
 		return $o;
 	}
-	private function load_UpdateOnlineAuthorizationTreeRequest(\XMLReader $in) : UpdateOnlineAuthorizationTreeRequest {
-		$n = $in->name;
-		$o = new UpdateOnlineAuthorizationTreeRequest();
-		if ($in->isEmptyElement) return $o;
-		$continue = true;
-		while ($continue && $in->read()) {
-			switch ($in->nodeType) {
-				case \XMLReader::ELEMENT:
-					switch ($in->localName) {
-						case 'authorizationList': $o->authorizationList = ($this->load_AuthorizationsList($in))->authorizations; break;
-						case 'onlineAuthorizationsVersion': $o->onlineAuthorizationsVersion = $this->load_string_property($in); break;
-						case 'id': $o->id = $this->load_string_property($in); break;
-					}
-					break;
-				case \XMLReader::END_ELEMENT:
-					if ($in->name == $n) $continue = false;
-					break;
-			}
-		}
-		return $o;
-	}
 	private function load_GetOwnerLabelsRequest(\XMLReader $in) : GetOwnerLabelsRequest {
 		$n = $in->name;
 		$o = new GetOwnerLabelsRequest();
@@ -20117,6 +20279,67 @@ class SoapParser extends BaseSoapParser {
 		}
 		return $o;
 	}
+	private function load_SystemAuthorizationGroupDefaults(\XMLReader $in) : SystemAuthorizationGroupDefaults {
+		$n = $in->name;
+		$o = new SystemAuthorizationGroupDefaults();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'systemGroupKey': $o->systemGroupKey = $this->load_string_property($in); break;
+						case 'authorizationsList': $o->authorizationsList = ($this->load_GroupAuthorizationsV2List($in))->authorizations; break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_SystemAuthorizationGroupDefaultsList(\XMLReader $in) : SystemAuthorizationGroupDefaultsList {
+		$n = $in->name;
+		$o = new SystemAuthorizationGroupDefaultsList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'groups': $o->groups[] = $this->load_SystemAuthorizationGroupDefaults($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_UpdateOnlineAuthorizationTreeRequest(\XMLReader $in) : UpdateOnlineAuthorizationTreeRequest {
+		$n = $in->name;
+		$o = new UpdateOnlineAuthorizationTreeRequest();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'authorizationList': $o->authorizationList = ($this->load_AuthorizationsList($in))->authorizations; break;
+						case 'onlineAuthorizationsVersion': $o->onlineAuthorizationsVersion = $this->load_string_property($in); break;
+						case 'id': $o->id = $this->load_string_property($in); break;
+						case 'defaults': $o->defaults = ($this->load_SystemAuthorizationGroupDefaultsList($in))->groups; break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
 	private function load_GetAuthorizationTreeRequest(\XMLReader $in) : GetAuthorizationTreeRequest {
 		$n = $in->name;
 		$o = new GetAuthorizationTreeRequest();
@@ -21418,26 +21641,6 @@ class SoapParser extends BaseSoapParser {
 		}
 		return $o;
 	}
-	private function load_UpdateOnlineAuthorizationTreeResponse(\XMLReader $in) : UpdateOnlineAuthorizationTreeResponse {
-		$n = $in->name;
-		$o = new UpdateOnlineAuthorizationTreeResponse();
-		if ($in->isEmptyElement) return $o;
-		$continue = true;
-		while ($continue && $in->read()) {
-			switch ($in->nodeType) {
-				case \XMLReader::ELEMENT:
-					switch ($in->localName) {
-						case 'result': $o->result = $this->load_string_property($in); break;
-						case 'errorMessage': $o->errorMessage = $this->load_string_property($in); break;
-					}
-					break;
-				case \XMLReader::END_ELEMENT:
-					if ($in->name == $n) $continue = false;
-					break;
-			}
-		}
-		return $o;
-	}
 	private function load_GetOwnerLabelsResponse(\XMLReader $in) : GetOwnerLabelsResponse {
 		$n = $in->name;
 		$o = new GetOwnerLabelsResponse();
@@ -22113,6 +22316,26 @@ class SoapParser extends BaseSoapParser {
 				case \XMLReader::ELEMENT:
 					switch ($in->localName) {
 						case 'groupList': $o->groupList = ($this->load_AuthorizationGroupList($in))->groups; break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_UpdateOnlineAuthorizationTreeResponse(\XMLReader $in) : UpdateOnlineAuthorizationTreeResponse {
+		$n = $in->name;
+		$o = new UpdateOnlineAuthorizationTreeResponse();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'result': $o->result = $this->load_string_property($in); break;
+						case 'errorMessage': $o->errorMessage = $this->load_string_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -29659,6 +29882,178 @@ class SoapParser extends BaseSoapParser {
 		}
 		return $o;
 	}
+	private function load_ReceiptReturnInfoLine(\XMLReader $in) : ReceiptReturnInfoLine {
+		$n = $in->name;
+		$o = new ReceiptReturnInfoLine();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'lineId': $o->lineId = $this->load_string_property($in); break;
+						case 'returnableQuantity': $o->returnableQuantity = $this->load_BigDecimal_property($in); break;
+						case 'limitReason': $o->limitReason = $this->load_string_property($in); break;
+						case 'group': $o->group = $this->load_string_property($in); break;
+						case 'partialReturnAllowed': $o->partialReturnAllowed = $this->load_bool_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_ReceiptReturnInfoLineList(\XMLReader $in) : ReceiptReturnInfoLineList {
+		$n = $in->name;
+		$o = new ReceiptReturnInfoLineList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'line': $o->line[] = $this->load_ReceiptReturnInfoLine($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_GetReceiptReturnInfoRequest(\XMLReader $in) : GetReceiptReturnInfoRequest {
+		$n = $in->name;
+		$o = new GetReceiptReturnInfoRequest();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'receiptId': $o->receiptId = $this->load_string_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_ReceiptInput(\XMLReader $in) : ReceiptInput {
+		$n = $in->name;
+		$o = new ReceiptInput();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'employeeNumber': $o->employeeNumber = $this->load_int_property($in); break;
+						case 'relationNumber': $o->relationNumber = $this->load_int_property($in); break;
+						case 'financialBranchNumber': $o->financialBranchNumber = $this->load_int_property($in); break;
+						case 'entryBranchNumber': $o->entryBranchNumber = $this->load_int_property($in); break;
+						case 'workplaceNumber': $o->workplaceNumber = $this->load_int_property($in); break;
+						case 'reference': $o->reference = $this->load_string_property($in); break;
+						case 'vatMethod': $o->vatMethod = $this->load_string_property($in); break;
+						case 'vatChange': $o->vatChange = $this->load_string_property($in); break;
+						case 'lineList': $o->lineList = ($this->load_LineInputList($in))->line; break;
+						case 'orderCategoryNumber': $o->orderCategoryNumber = $this->load_int_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_ReceiptReturnLineInput(\XMLReader $in) : ReceiptReturnLineInput {
+		$n = $in->name;
+		$o = new ReceiptReturnLineInput();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'lineId': $o->lineId = $this->load_string_property($in); break;
+						case 'quantity': $o->quantity = $this->load_BigDecimal_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_ReceiptReturnLineInputList(\XMLReader $in) : ReceiptReturnLineInputList {
+		$n = $in->name;
+		$o = new ReceiptReturnLineInputList();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'line': $o->line[] = $this->load_ReceiptReturnLineInput($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_ReceiptReturnInput(\XMLReader $in) : ReceiptReturnInput {
+		$n = $in->name;
+		$o = new ReceiptReturnInput();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'receiptId': $o->receiptId = $this->load_string_property($in); break;
+						case 'lineList': $o->lineList = ($this->load_ReceiptReturnLineInputList($in))->line; break;
+						case 'reason': $o->reason = $this->load_string_property($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_ProcessReceiptRequest(\XMLReader $in) : ProcessReceiptRequest {
+		$n = $in->name;
+		$o = new ProcessReceiptRequest();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'idempotencyKey': $o->idempotencyKey = $this->load_string_property($in); break;
+						case 'receipt': $o->receipt = $this->load_ReceiptInput($in); break;
+						case 'returnOf': $o->returnOf = $this->load_ReceiptReturnInput($in); break;
+						case 'paymentList': $o->paymentList = ($this->load_PaymentList($in))->payment; break;
+						case 'processorContext': $o->processorContext = $this->load_SalesProcessorContext($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
 	private function load_GetSalesRepeatTemplatesResponse(\XMLReader $in) : GetSalesRepeatTemplatesResponse {
 		$n = $in->name;
 		$o = new GetSalesRepeatTemplatesResponse();
@@ -30457,6 +30852,7 @@ class SoapParser extends BaseSoapParser {
 				case \XMLReader::ELEMENT:
 					switch ($in->localName) {
 						case 'result': $o->result = $this->load_string_property($in); break;
+						case 'message': $o->message = $this->load_string_property($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -30662,6 +31058,50 @@ class SoapParser extends BaseSoapParser {
 						case 'resultCode': $o->resultCode = $this->load_string_property($in); break;
 						case 'errorMessage': $o->errorMessage = $this->load_string_property($in); break;
 						case 'packingSlip': $o->packingSlip = $this->load_PackingSlip($in); break;
+						case 'processorResult': $o->processorResult = $this->load_SalesProcessorResult($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_GetReceiptReturnInfoResponse(\XMLReader $in) : GetReceiptReturnInfoResponse {
+		$n = $in->name;
+		$o = new GetReceiptReturnInfoResponse();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'resultCode': $o->resultCode = $this->load_string_property($in); break;
+						case 'errorMessage': $o->errorMessage = $this->load_string_property($in); break;
+						case 'lineList': $o->lineList = ($this->load_ReceiptReturnInfoLineList($in))->line; break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_ProcessReceiptResponse(\XMLReader $in) : ProcessReceiptResponse {
+		$n = $in->name;
+		$o = new ProcessReceiptResponse();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'idempotencyResult': $o->idempotencyResult = $this->load_string_property($in); break;
+						case 'resultCode': $o->resultCode = $this->load_string_property($in); break;
+						case 'errorMessage': $o->errorMessage = $this->load_string_property($in); break;
+						case 'receipt': $o->receipt = $this->load_Receipt($in); break;
 						case 'processorResult': $o->processorResult = $this->load_SalesProcessorResult($in); break;
 					}
 					break;
@@ -36850,6 +37290,25 @@ class SoapParser extends BaseSoapParser {
 		}
 		return $o;
 	}
+	private function load_getSearchRecords(\XMLReader $in) : getSearchRecords {
+		$n = $in->name;
+		$o = new getSearchRecords();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'request': $o->request = $this->load_GetSearchRecordsRequest($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
 	private function load_getConfiguration(\XMLReader $in) : getConfiguration {
 		$n = $in->name;
 		$o = new getConfiguration();
@@ -37420,25 +37879,6 @@ class SoapParser extends BaseSoapParser {
 		}
 		return $o;
 	}
-	private function load_updateOnlineAuthorizationTree(\XMLReader $in) : updateOnlineAuthorizationTree {
-		$n = $in->name;
-		$o = new updateOnlineAuthorizationTree();
-		if ($in->isEmptyElement) return $o;
-		$continue = true;
-		while ($continue && $in->read()) {
-			switch ($in->nodeType) {
-				case \XMLReader::ELEMENT:
-					switch ($in->localName) {
-						case 'request': $o->request = $this->load_UpdateOnlineAuthorizationTreeRequest($in); break;
-					}
-					break;
-				case \XMLReader::END_ELEMENT:
-					if ($in->name == $n) $continue = false;
-					break;
-			}
-		}
-		return $o;
-	}
 	private function load_getOwnerLabels(\XMLReader $in) : getOwnerLabels {
 		$n = $in->name;
 		$o = new getOwnerLabels();
@@ -37994,6 +38434,25 @@ class SoapParser extends BaseSoapParser {
 				case \XMLReader::ELEMENT:
 					switch ($in->localName) {
 						case 'request': $o->request = $this->load_GetAuthorizationGroupsRequest($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_updateOnlineAuthorizationTree(\XMLReader $in) : updateOnlineAuthorizationTree {
+		$n = $in->name;
+		$o = new updateOnlineAuthorizationTree();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'request': $o->request = $this->load_UpdateOnlineAuthorizationTreeRequest($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:
@@ -40490,6 +40949,44 @@ class SoapParser extends BaseSoapParser {
 				case \XMLReader::ELEMENT:
 					switch ($in->localName) {
 						case 'request': $o->request = $this->load_InvoiceLaterRequest($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_getReceiptReturnInfo(\XMLReader $in) : getReceiptReturnInfo {
+		$n = $in->name;
+		$o = new getReceiptReturnInfo();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'request': $o->request = $this->load_GetReceiptReturnInfoRequest($in); break;
+					}
+					break;
+				case \XMLReader::END_ELEMENT:
+					if ($in->name == $n) $continue = false;
+					break;
+			}
+		}
+		return $o;
+	}
+	private function load_processReceipt(\XMLReader $in) : processReceipt {
+		$n = $in->name;
+		$o = new processReceipt();
+		if ($in->isEmptyElement) return $o;
+		$continue = true;
+		while ($continue && $in->read()) {
+			switch ($in->nodeType) {
+				case \XMLReader::ELEMENT:
+					switch ($in->localName) {
+						case 'request': $o->request = $this->load_ProcessReceiptRequest($in); break;
 					}
 					break;
 				case \XMLReader::END_ELEMENT:

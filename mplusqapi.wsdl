@@ -399,6 +399,24 @@
           <enumeration value="LINE-KIND-SECONDARY-HEADER" />
         </restriction>
       </simpleType>
+      <simpleType name="ReceiptType">
+        <restriction base="xsd:string">
+          <enumeration value="RECEIPT-TYPE-RECEIPT" />
+          <enumeration value="RECEIPT-TYPE-CREDIT-RECEIPT" />
+          <enumeration value="RECEIPT-TYPE-CASH-INFLOW" />
+          <enumeration value="RECEIPT-TYPE-CASH-OUTFLOW" />
+          <enumeration value="RECEIPT-TYPE-PAYMENT-METHOD-TRANSFER" />
+        </restriction>
+      </simpleType>
+      <simpleType name="ReceiptState">
+        <restriction base="xsd:string">
+          <enumeration value="RECEIPT-STATE-OUTSTANDING" />
+          <enumeration value="RECEIPT-STATE-PARTLY-PAID" />
+          <enumeration value="RECEIPT-STATE-PAID" />
+          <enumeration value="RECEIPT-STATE-HANDLED" />
+          <enumeration value="RECEIPT-STATE-OUTSTANDING-CREDIT" />
+        </restriction>
+      </simpleType>
       <simpleType name="VoucherType">
         <restriction base="xsd:string">
           <enumeration value="DEFAULT" />
@@ -726,24 +744,6 @@
           <enumeration value="DELIVER-ORDER-V2-RESULT-OK" />
           <enumeration value="DELIVER-ORDER-V2-RESULT-ALREADY-DELIVERED" />
           <enumeration value="DELIVER-ORDER-V2-RESULT-FAILED" />
-        </restriction>
-      </simpleType>
-      <simpleType name="ReceiptType">
-        <restriction base="xsd:string">
-          <enumeration value="RECEIPT-TYPE-RECEIPT" />
-          <enumeration value="RECEIPT-TYPE-CREDIT-RECEIPT" />
-          <enumeration value="RECEIPT-TYPE-CASH-INFLOW" />
-          <enumeration value="RECEIPT-TYPE-CASH-OUTFLOW" />
-          <enumeration value="RECEIPT-TYPE-PAYMENT-METHOD-TRANSFER" />
-        </restriction>
-      </simpleType>
-      <simpleType name="ReceiptState">
-        <restriction base="xsd:string">
-          <enumeration value="RECEIPT-STATE-OUTSTANDING" />
-          <enumeration value="RECEIPT-STATE-PARTLY-PAID" />
-          <enumeration value="RECEIPT-STATE-PAID" />
-          <enumeration value="RECEIPT-STATE-HANDLED" />
-          <enumeration value="RECEIPT-STATE-OUTSTANDING-CREDIT" />
         </restriction>
       </simpleType>
       <simpleType name="GetReceiptResult">
@@ -1410,6 +1410,20 @@
           <enumeration value="ARTICLE-IGNORE-RETURNS" />
           <enumeration value="TURNOVER-GROUP" />
           <enumeration value="VAT-GROUP" />
+        </restriction>
+      </simpleType>
+      <simpleType name="RecordType">
+        <restriction base="xsd:string">
+          <enumeration value="ARTICLE" />
+          <enumeration value="RELATION" />
+          <enumeration value="EMPLOYEE" />
+          <enumeration value="SETTING" />
+          <enumeration value="SALES-INVOICE" />
+          <enumeration value="SALES-ORDER" />
+          <enumeration value="PROPOSAL" />
+          <enumeration value="PACKING-SLIP" />
+          <enumeration value="RECEIPT" />
+          <enumeration value="PURCHASE-ORDER" />
         </restriction>
       </simpleType>
       <complexType name="SoapMplusDateTime">
@@ -2332,73 +2346,6 @@
           <element name="vatCountryIso3" type="xsd:string" minOccurs="0" />
         </sequence>
       </complexType>
-      <complexType name="OrderTypeList">
-        <sequence>
-          <element name="orderType" type="tns:OrderType" minOccurs="0" maxOccurs="unbounded" />
-        </sequence>
-      </complexType>
-      <complexType name="Address">
-        <sequence>
-          <element name="addressId" type="xsd:string" minOccurs="0" />
-          <element name="name" type="xsd:string" minOccurs="0">
-            <annotation>
-              <documentation>
-                at most 128 characters
-              </documentation>
-            </annotation>
-          </element>
-          <element name="contact" type="xsd:string" minOccurs="0">
-            <annotation>
-              <documentation>
-                at most 128 characters
-              </documentation>
-            </annotation>
-          </element>
-          <element name="address" type="xsd:string" minOccurs="0">
-            <annotation>
-              <documentation>
-                at most 128 characters
-              </documentation>
-            </annotation>
-          </element>
-          <element name="zipcode" type="xsd:string" minOccurs="0">
-            <annotation>
-              <documentation>
-                at most 128 characters
-              </documentation>
-            </annotation>
-          </element>
-          <element name="city" type="xsd:string" minOccurs="0">
-            <annotation>
-              <documentation>
-                at most 128 characters
-              </documentation>
-            </annotation>
-          </element>
-          <element name="country" type="xsd:string" minOccurs="0">
-            <annotation>
-              <documentation>
-                at most 128 characters
-              </documentation>
-            </annotation>
-          </element>
-          <element name="label" type="xsd:string" minOccurs="0">
-            <annotation>
-              <documentation>
-                at most 128 characters
-              </documentation>
-            </annotation>
-          </element>
-          <element name="companyName" type="xsd:string" minOccurs="0">
-            <annotation>
-              <documentation>
-                at most 128 characters
-              </documentation>
-            </annotation>
-          </element>
-          <element name="supplierInformation" type="xsd:string" minOccurs="0" />
-        </sequence>
-      </complexType>
       <complexType name="YearNumber">
         <sequence>
           <element name="year" type="xsd:int" />
@@ -2415,6 +2362,14 @@
           <element name="year" type="xsd:int" />
           <element name="number" type="xsd:long" />
           <element name="part" type="xsd:int" />
+        </sequence>
+      </complexType>
+      <complexType name="WorkplaceYearNumber">
+        <sequence>
+          <element name="branchNumber" type="xsd:int" />
+          <element name="workplaceNumber" type="xsd:int" />
+          <element name="year" type="xsd:int" />
+          <element name="number" type="xsd:long" />
         </sequence>
       </complexType>
       <complexType name="WebhookExternalDiscount">
@@ -2773,6 +2728,13 @@
               </documentation>
             </annotation>
           </element>
+          <element name="returnedLineId" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                readonly, the id of the line of the original receipt that this line returns. Only set on receipts.
+              </documentation>
+            </annotation>
+          </element>
         </sequence>
       </complexType>
       <complexType name="LineDataInput">
@@ -2839,6 +2801,273 @@
               </documentation>
             </annotation>
           </element>
+        </sequence>
+      </complexType>
+      <complexType name="Answer">
+        <sequence>
+          <element name="questionId" type="xsd:int" minOccurs="0" />
+          <element name="questionText" type="xsd:string" minOccurs="0" />
+          <element name="answerText" type="xsd:string" minOccurs="0" />
+        </sequence>
+      </complexType>
+      <complexType name="AnswerList">
+        <sequence>
+          <element name="answer" type="tns:Answer" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="Receipt">
+        <sequence>
+          <element name="receiptId" type="xsd:string">
+            <annotation>
+              <documentation>
+                The internal UUID for this receipt.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="extReceiptId" type="xsd:string" minOccurs="0" />
+          <element name="orderIds" type="tns:IdList" minOccurs="0" />
+          <element name="extOrderIds" type="tns:IdList" minOccurs="0" />
+          <element name="transactionString" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                The nicely formatted unique string for this transaction.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="syncMarker" type="xsd:long" minOccurs="0" />
+          <element name="receiptNumber" type="tns:WorkplaceYearNumber" minOccurs="0" />
+          <element name="receiptBarcode" type="xsd:string" minOccurs="0" />
+          <element name="receiptType" type="tns:ReceiptType">
+            <annotation>
+              <documentation>
+                The type of this receipt. RECEIPT_TYPE_RECEIPT = receipt; RECEIPT_TYPE_CREDIT_RECEIPT = credit of receipt; RECEIPT_TYPE_CASH_INFLOW = inflow of cash; RECEIPT_TYPE_CASH_OUTFLOW = outflow of cash
+              </documentation>
+            </annotation>
+          </element>
+          <element name="employeeNumber" type="xsd:long">
+            <annotation>
+              <documentation>
+                The employee that entered this receipt into the system.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="employeeName" type="xsd:string" />
+          <element name="entryTimestamp" type="tns:SoapMplusDateTime">
+            <annotation>
+              <documentation>
+                The time this receipt was entered into the system.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="relationNumber" type="xsd:long" minOccurs="0">
+            <annotation>
+              <documentation>
+                The customer that paid for this receipt.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="relationName" type="xsd:string" minOccurs="0" />
+          <element name="relationCategoryId" type="xsd:int" minOccurs="0" />
+          <element name="relationBankAccountNumber" type="xsd:string" minOccurs="0" />
+          <element name="financialDate" type="tns:SoapMplusDate">
+            <annotation>
+              <documentation>
+                The financial date that this receipt was entered into the system.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="financialBranchNumber" type="xsd:int">
+            <annotation>
+              <documentation>
+                The branch for which this receipt was entered into the system. This is the branch on which the turnover and stock changes are registered.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="financialExtBranchId" type="xsd:string" minOccurs="0" />
+          <element name="workplaceNumber" type="xsd:int">
+            <annotation>
+              <documentation>
+                The workplace on which this receipt was entered into the system.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="entryBranchNumber" type="xsd:int" minOccurs="0">
+            <annotation>
+              <documentation>
+                The branch on which this receipt was entered into the system. Can in theory be different from the financialBranchNumber.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="entryExtBranchId" type="xsd:string" minOccurs="0" />
+          <element name="reference" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                A textual reference for the receipt.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="activityId" type="xsd:string" minOccurs="0" />
+          <element name="totalInclAmount" type="xsd:long">
+            <annotation>
+              <documentation>
+                The total amount including VAT.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="totalExclAmount" type="xsd:long">
+            <annotation>
+              <documentation>
+                The total amount excluding VAT.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="vatMethod" type="tns:VatMethod">
+            <annotation>
+              <documentation>
+                The VAT method used for this receipt.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="vatGroupList" type="tns:VatGroupList" minOccurs="0">
+            <annotation>
+              <documentation>
+                The VAT codes used on this receipt, including their individual amounts. Use these VAT amounts in your financial reporting, do not calculate it yourself.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="changeCounter" type="xsd:int" minOccurs="0">
+            <annotation>
+              <documentation>
+                Internal counter that updates everytime the order is changed.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="versionNumber" type="xsd:int" minOccurs="0">
+            <annotation>
+              <documentation>
+                Internal counter that updates when the order is changed in important ways.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="paidAmount" type="xsd:long">
+            <annotation>
+              <documentation>
+                The total amount that has been paid on this receipt.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="state" type="tns:ReceiptState">
+            <annotation>
+              <documentation>
+                The current state of the receipt.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="lineList" type="tns:LineList" minOccurs="0">
+            <annotation>
+              <documentation>
+                The lines for this receipt.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="paymentList" type="tns:PaymentList" minOccurs="0">
+            <annotation>
+              <documentation>
+                The payments registered for this receipt.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="answerList" type="tns:AnswerList" minOccurs="0" />
+          <element name="vatChange" type="tns:VatChange" minOccurs="0" />
+          <element name="numberOfGuests" type="xsd:int" minOccurs="0" />
+          <element name="creditedReceiptId" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                The id of the receipt which this receipt is a credit receipt of.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="tableNumber" type="xsd:int" minOccurs="0" />
+          <element name="tableSubNumber" type="xsd:int" minOccurs="0" />
+          <element name="salesCategoryNumber" type="xsd:int" minOccurs="0" />
+          <element name="salesCategoryDescription" type="xsd:string" minOccurs="0" />
+          <element name="branchGroupNumber" type="xsd:int" minOccurs="0" />
+          <element name="ownerId" type="xsd:string" minOccurs="0" />
+          <element name="timelineEvents" type="tns:TimelineEventList" minOccurs="0" />
+          <element name="returnedReceiptId" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                The id of the original receipt of which this receipt returns lines.
+              </documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </complexType>
+      <complexType name="OrderTypeList">
+        <sequence>
+          <element name="orderType" type="tns:OrderType" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="Address">
+        <sequence>
+          <element name="addressId" type="xsd:string" minOccurs="0" />
+          <element name="name" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
+          <element name="contact" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
+          <element name="address" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
+          <element name="zipcode" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
+          <element name="city" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
+          <element name="country" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
+          <element name="label" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
+          <element name="companyName" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                at most 128 characters
+              </documentation>
+            </annotation>
+          </element>
+          <element name="supplierInformation" type="xsd:string" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="Text">
@@ -3019,18 +3248,6 @@
           <element name="voucherIssuanceRedeemable" type="tns:VoucherIssuanceRedeemable" minOccurs="0" maxOccurs="unbounded" />
         </sequence>
       </complexType>
-      <complexType name="Answer">
-        <sequence>
-          <element name="questionId" type="xsd:int" minOccurs="0" />
-          <element name="questionText" type="xsd:string" minOccurs="0" />
-          <element name="answerText" type="xsd:string" minOccurs="0" />
-        </sequence>
-      </complexType>
-      <complexType name="AnswerList">
-        <sequence>
-          <element name="answer" type="tns:Answer" minOccurs="0" maxOccurs="unbounded" />
-        </sequence>
-      </complexType>
       <complexType name="TransactionNumber">
         <sequence>
           <element name="displayString" type="xsd:string" minOccurs="0">
@@ -3185,14 +3402,6 @@
           <element name="year" type="xsd:int" />
           <element name="number" type="xsd:long" />
           <element name="version" type="xsd:int" />
-        </sequence>
-      </complexType>
-      <complexType name="WorkplaceYearNumber">
-        <sequence>
-          <element name="branchNumber" type="xsd:int" />
-          <element name="workplaceNumber" type="xsd:int" />
-          <element name="year" type="xsd:int" />
-          <element name="number" type="xsd:long" />
         </sequence>
       </complexType>
       <complexType name="NumberSet">
@@ -4301,187 +4510,6 @@
           <element name="orderCategoryDependencyNumbers" type="xsd:int" minOccurs="0" maxOccurs="unbounded" />
           <element name="allowCancel" type="xsd:boolean" />
           <element name="allowProcess" type="xsd:boolean" />
-        </sequence>
-      </complexType>
-      <complexType name="Receipt">
-        <sequence>
-          <element name="receiptId" type="xsd:string">
-            <annotation>
-              <documentation>
-                The internal UUID for this receipt.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="extReceiptId" type="xsd:string" minOccurs="0" />
-          <element name="orderIds" type="tns:IdList" minOccurs="0" />
-          <element name="extOrderIds" type="tns:IdList" minOccurs="0" />
-          <element name="transactionString" type="xsd:string" minOccurs="0">
-            <annotation>
-              <documentation>
-                The nicely formatted unique string for this transaction.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="syncMarker" type="xsd:long" minOccurs="0" />
-          <element name="receiptNumber" type="tns:WorkplaceYearNumber" minOccurs="0" />
-          <element name="receiptBarcode" type="xsd:string" minOccurs="0" />
-          <element name="receiptType" type="tns:ReceiptType">
-            <annotation>
-              <documentation>
-                The type of this receipt. RECEIPT_TYPE_RECEIPT = receipt; RECEIPT_TYPE_CREDIT_RECEIPT = credit of receipt; RECEIPT_TYPE_CASH_INFLOW = inflow of cash; RECEIPT_TYPE_CASH_OUTFLOW = outflow of cash
-              </documentation>
-            </annotation>
-          </element>
-          <element name="employeeNumber" type="xsd:long">
-            <annotation>
-              <documentation>
-                The employee that entered this receipt into the system.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="employeeName" type="xsd:string" />
-          <element name="entryTimestamp" type="tns:SoapMplusDateTime">
-            <annotation>
-              <documentation>
-                The time this receipt was entered into the system.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="relationNumber" type="xsd:long" minOccurs="0">
-            <annotation>
-              <documentation>
-                The customer that paid for this receipt.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="relationName" type="xsd:string" minOccurs="0" />
-          <element name="relationCategoryId" type="xsd:int" minOccurs="0" />
-          <element name="relationBankAccountNumber" type="xsd:string" minOccurs="0" />
-          <element name="financialDate" type="tns:SoapMplusDate">
-            <annotation>
-              <documentation>
-                The financial date that this receipt was entered into the system.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="financialBranchNumber" type="xsd:int">
-            <annotation>
-              <documentation>
-                The branch for which this receipt was entered into the system. This is the branch on which the turnover and stock changes are registered.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="financialExtBranchId" type="xsd:string" minOccurs="0" />
-          <element name="workplaceNumber" type="xsd:int">
-            <annotation>
-              <documentation>
-                The workplace on which this receipt was entered into the system.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="entryBranchNumber" type="xsd:int" minOccurs="0">
-            <annotation>
-              <documentation>
-                The branch on which this receipt was entered into the system. Can in theory be different from the financialBranchNumber.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="entryExtBranchId" type="xsd:string" minOccurs="0" />
-          <element name="reference" type="xsd:string" minOccurs="0">
-            <annotation>
-              <documentation>
-                A textual reference for the receipt.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="activityId" type="xsd:string" minOccurs="0" />
-          <element name="totalInclAmount" type="xsd:long">
-            <annotation>
-              <documentation>
-                The total amount including VAT.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="totalExclAmount" type="xsd:long">
-            <annotation>
-              <documentation>
-                The total amount excluding VAT.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="vatMethod" type="tns:VatMethod">
-            <annotation>
-              <documentation>
-                The VAT method used for this receipt.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="vatGroupList" type="tns:VatGroupList" minOccurs="0">
-            <annotation>
-              <documentation>
-                The VAT codes used on this receipt, including their individual amounts. Use these VAT amounts in your financial reporting, do not calculate it yourself.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="changeCounter" type="xsd:int" minOccurs="0">
-            <annotation>
-              <documentation>
-                Internal counter that updates everytime the order is changed.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="versionNumber" type="xsd:int" minOccurs="0">
-            <annotation>
-              <documentation>
-                Internal counter that updates when the order is changed in important ways.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="paidAmount" type="xsd:long">
-            <annotation>
-              <documentation>
-                The total amount that has been paid on this receipt.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="state" type="tns:ReceiptState">
-            <annotation>
-              <documentation>
-                The current state of the receipt.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="lineList" type="tns:LineList" minOccurs="0">
-            <annotation>
-              <documentation>
-                The lines for this receipt.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="paymentList" type="tns:PaymentList" minOccurs="0">
-            <annotation>
-              <documentation>
-                The payments registered for this receipt.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="answerList" type="tns:AnswerList" minOccurs="0" />
-          <element name="vatChange" type="tns:VatChange" minOccurs="0" />
-          <element name="numberOfGuests" type="xsd:int" minOccurs="0" />
-          <element name="creditedReceiptId" type="xsd:string" minOccurs="0">
-            <annotation>
-              <documentation>
-                The id of the receipt which this receipt is a credit receipt of.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="tableNumber" type="xsd:int" minOccurs="0" />
-          <element name="tableSubNumber" type="xsd:int" minOccurs="0" />
-          <element name="salesCategoryNumber" type="xsd:int" minOccurs="0" />
-          <element name="salesCategoryDescription" type="xsd:string" minOccurs="0" />
-          <element name="branchGroupNumber" type="xsd:int" minOccurs="0" />
-          <element name="ownerId" type="xsd:string" minOccurs="0" />
-          <element name="timelineEvents" type="tns:TimelineEventList" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="ReceiptList">
@@ -7961,6 +7989,89 @@
           </extension>
         </complexContent>
       </complexType>
+      <complexType name="RecordTypeList">
+        <sequence>
+          <element name="recordType" type="tns:RecordType" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="GetSearchRecordsRequest">
+        <sequence>
+          <element name="text" type="xsd:string">
+            <annotation>
+              <documentation>
+                Words in any order, or the number of a card or document, such as 123 or 24.123. A receipt needs at least its year, such as 24.56.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="limit" type="xsd:int" minOccurs="0">
+            <annotation>
+              <documentation>
+                The maximum number of records per type, from 1 to 20. Defaults to 5.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="recordTypes" type="tns:RecordTypeList" minOccurs="0">
+            <annotation>
+              <documentation>
+                Only searches these types. Leave empty to search all types.
+              </documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </complexType>
+      <complexType name="DescriptionList">
+        <sequence>
+          <element name="description" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="Record">
+        <sequence>
+          <element name="id" type="xsd:string">
+            <annotation>
+              <documentation>
+                Identifies the record within its type: the number for ARTICLE, RELATION and EMPLOYEE, the UUID for the sales documents, the year and number such as 2024.123 for PURCHASE_ORDER, and the path such as ini/section/field for SETTING.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="title" type="xsd:string">
+            <annotation>
+              <documentation>
+                The title to show, such as the name of an article or "Sales invoice F1-24.000123".
+              </documentation>
+            </annotation>
+          </element>
+          <element name="descriptions" type="tns:DescriptionList" minOccurs="0">
+            <annotation>
+              <documentation>
+                The details to show below the title, such as the article number or the date and relation of a document. More entries form a path, such as the groups of a SETTING, to show with a chevron between them. Left out when the record has no details.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="image" type="tns:SimpleImage" minOccurs="0">
+            <annotation>
+              <documentation>
+                The first image of an ARTICLE, RELATION or EMPLOYEE, when it has one.
+              </documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </complexType>
+      <complexType name="RecordList">
+        <sequence>
+          <element name="record" type="tns:Record" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="RecordGroup">
+        <sequence>
+          <element name="type" type="tns:RecordType" />
+          <element name="records" type="tns:RecordList" />
+        </sequence>
+      </complexType>
+      <complexType name="RecordGroupList">
+        <sequence>
+          <element name="recordGroup" type="tns:RecordGroup" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
       <complexType name="getSalesPriceListResponse">
         <sequence>
           <element name="salesPrice" type="tns:SalesPrice" minOccurs="0" maxOccurs="unbounded" />
@@ -8976,6 +9087,11 @@
           </extension>
         </complexContent>
       </complexType>
+      <complexType name="GetSearchRecordsResponse">
+        <sequence>
+          <element name="recordGroups" type="tns:RecordGroupList" />
+        </sequence>
+      </complexType>
       <simpleType name="LayoutRenderType">
         <restriction base="xsd:string">
           <enumeration value="PDF" />
@@ -9183,12 +9299,6 @@
           <enumeration value="NOT-ALL-ARTICLE-SETTINGS-SAVED" />
         </restriction>
       </simpleType>
-      <simpleType name="UpdateOnlineAuthorizationTreeResult">
-        <restriction base="xsd:string">
-          <enumeration value="OK" />
-          <enumeration value="AUTHORIZATION-REMOVED" />
-        </restriction>
-      </simpleType>
       <simpleType name="SlaveApiType">
         <restriction base="xsd:string">
           <enumeration value="NO-SLAVE-API" />
@@ -9277,6 +9387,25 @@
           <enumeration value="AUTHOR-LEVEL-NONE" />
           <enumeration value="AUTHOR-LEVEL-BUDDY" />
           <enumeration value="AUTHOR-LEVEL-FULL" />
+        </restriction>
+      </simpleType>
+      <simpleType name="SystemAuthorizationGroupKey">
+        <restriction base="xsd:string">
+          <enumeration value="SUPERUSER" />
+          <enumeration value="MANAGER" />
+          <enumeration value="EMPLOYEE" />
+          <enumeration value="TEMPORARY-STAFF" />
+        </restriction>
+      </simpleType>
+      <simpleType name="UpdateOnlineAuthorizationTreeResult">
+        <restriction base="xsd:string">
+          <enumeration value="OK" />
+          <enumeration value="AUTHORIZATION-REMOVED" />
+          <enumeration value="MISSING-SYSTEM-GROUP-KEY" />
+          <enumeration value="INVALID-SYSTEM-GROUP-KEY" />
+          <enumeration value="DUPLICATE-SYSTEM-GROUP-KEY" />
+          <enumeration value="UNKNOWN-AUTHORIZATION-ID" />
+          <enumeration value="DUPLICATE-AUTHORIZATION-ID" />
         </restriction>
       </simpleType>
       <simpleType name="SaveAuthorizationGroupResult">
@@ -10208,25 +10337,6 @@
           <element name="articlesSettings" type="tns:SaveArticleMenuArticleSettingsList" minOccurs="0" />
         </sequence>
       </complexType>
-      <complexType name="UpdateOnlineAuthorizationTreeRequest">
-        <sequence>
-          <element name="authorizationList" type="tns:AuthorizationsList">
-            <annotation>
-              <documentation>
-                Required. For online provide the whole tree, its not allowed to remove items.
-              </documentation>
-            </annotation>
-          </element>
-          <element name="onlineAuthorizationsVersion" type="xsd:string" />
-          <element name="id" type="xsd:string" minOccurs="0">
-            <annotation>
-              <documentation>
-                Optional, allowed values "Online" or "KMS" defaults to "Online"
-              </documentation>
-            </annotation>
-          </element>
-        </sequence>
-      </complexType>
       <complexType name="GetOwnerLabelsRequest">
         <sequence>
           <element name="activeOnly" type="xsd:boolean">
@@ -10762,6 +10872,31 @@
           <element name="groups" type="tns:AuthorizationGroup" minOccurs="0" maxOccurs="unbounded" />
         </sequence>
       </complexType>
+      <complexType name="SystemAuthorizationGroupDefaults">
+        <sequence>
+          <element name="systemGroupKey" type="tns:SystemAuthorizationGroupKey" />
+          <element name="authorizationsList" type="tns:GroupAuthorizationsV2List" />
+        </sequence>
+      </complexType>
+      <complexType name="SystemAuthorizationGroupDefaultsList">
+        <sequence>
+          <element name="groups" type="tns:SystemAuthorizationGroupDefaults" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="UpdateOnlineAuthorizationTreeRequest">
+        <sequence>
+          <element name="authorizationList" type="tns:AuthorizationsList" />
+          <element name="onlineAuthorizationsVersion" type="xsd:string" />
+          <element name="id" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                Optional, allowed values "Online" or "KMS" defaults to "Online"
+              </documentation>
+            </annotation>
+          </element>
+          <element name="defaults" type="tns:SystemAuthorizationGroupDefaultsList" minOccurs="0" />
+        </sequence>
+      </complexType>
       <complexType name="GetAuthorizationTreeRequest">
         <sequence>
           <element name="branchNumber" type="xsd:int" minOccurs="0" />
@@ -11142,12 +11277,6 @@
           <element name="errorMessage" type="xsd:string" minOccurs="0" />
         </sequence>
       </complexType>
-      <complexType name="UpdateOnlineAuthorizationTreeResponse">
-        <sequence>
-          <element name="result" type="tns:UpdateOnlineAuthorizationTreeResult" />
-          <element name="errorMessage" type="xsd:string" minOccurs="0" />
-        </sequence>
-      </complexType>
       <complexType name="GetOwnerLabelsResponse">
         <sequence>
           <element name="ownerLabels" type="tns:OwnerLabel" minOccurs="0" maxOccurs="unbounded" />
@@ -11416,6 +11545,12 @@
       <complexType name="GetAuthorizationGroupsResponse">
         <sequence>
           <element name="groupList" type="tns:AuthorizationGroupList" />
+        </sequence>
+      </complexType>
+      <complexType name="UpdateOnlineAuthorizationTreeResponse">
+        <sequence>
+          <element name="result" type="tns:UpdateOnlineAuthorizationTreeResult" />
+          <element name="errorMessage" type="xsd:string" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="GetAuthorizationTreeResponse">
@@ -13857,6 +13992,33 @@
           <enumeration value="FAILED-PROCESSOR" />
         </restriction>
       </simpleType>
+      <simpleType name="GetReceiptReturnInfoResultCode">
+        <restriction base="xsd:string">
+          <enumeration value="OK" />
+          <enumeration value="FAILED-MASTER-UNAVAILABLE" />
+          <enumeration value="FAILED-RECEIPT-NOT-FOUND" />
+        </restriction>
+      </simpleType>
+      <simpleType name="ProcessReceiptResultCode">
+        <restriction base="xsd:string">
+          <enumeration value="OK" />
+          <enumeration value="FAILED-NOTHING-TO-PROCESS" />
+          <enumeration value="FAILED-PAYMENT-INSUFFICIENT" />
+          <enumeration value="FAILED-MASTER-UNAVAILABLE" />
+          <enumeration value="FAILED-RETURN-RECEIPT-NOT-FOUND" />
+          <enumeration value="FAILED-NOTHING-TO-RETURN" />
+          <enumeration value="FAILED-RETURN-LINE-NOT-FOUND" />
+          <enumeration value="FAILED-RETURN-LINE-DUPLICATE" />
+          <enumeration value="FAILED-RETURN-QUANTITY-NOT-RETURNABLE" />
+          <enumeration value="FAILED-RETURN-GROUP-INCOMPLETE" />
+          <enumeration value="FAILED-RETURN-GIFTCARD-NOT-SUPPORTED" />
+          <enumeration value="FAILED-RETURN-CREDIT-REQUIRED" />
+          <enumeration value="FAILED-RETURN-REASON-REQUIRED" />
+          <enumeration value="FAILED-SALES-QUEUE-NOT-SUPPORTED" />
+          <enumeration value="FAILED-QUEUE-NOT-ALLOWED" />
+          <enumeration value="FAILED-PROCESSOR" />
+        </restriction>
+      </simpleType>
       <complexType name="ArticleNumberFilter">
         <sequence>
           <element name="articleNumber" type="xsd:long" minOccurs="0" maxOccurs="unbounded" />
@@ -15759,6 +15921,147 @@
           </extension>
         </complexContent>
       </complexType>
+      <complexType name="ReceiptReturnInfoLine">
+        <sequence>
+          <element name="lineId" type="xsd:string" />
+          <element name="returnableQuantity" type="xsd:decimal">
+            <annotation>
+              <documentation>
+                How much of the line can still be returned.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="limitReason" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                Explains why `returnableQuantity` is lower than the quantity of the line.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="group" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                Lines with the same group belong to the same sales &amp; promotion or menu. They can only be returned together and completely.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="partialReturnAllowed" type="xsd:boolean">
+            <annotation>
+              <documentation>
+                When false, the line can only be returned with its full `returnableQuantity`.
+              </documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </complexType>
+      <complexType name="ReceiptReturnInfoLineList">
+        <sequence>
+          <element name="line" type="tns:ReceiptReturnInfoLine" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="GetReceiptReturnInfoRequest">
+        <sequence>
+          <element name="receiptId" type="xsd:string" />
+        </sequence>
+      </complexType>
+      <complexType name="ReceiptInput">
+        <sequence>
+          <element name="employeeNumber" type="xsd:long" />
+          <element name="relationNumber" type="xsd:long" minOccurs="0" />
+          <element name="financialBranchNumber" type="xsd:int">
+            <annotation>
+              <documentation>
+                Must be the same as `entryBranchNumber`. The receipt is always booked on the current financial date of the branch of the workplace.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="entryBranchNumber" type="xsd:int" />
+          <element name="workplaceNumber" type="xsd:int" minOccurs="0" />
+          <element name="reference" type="xsd:string" minOccurs="0" />
+          <element name="vatMethod" type="tns:VatMethod" minOccurs="0" />
+          <element name="vatChange" type="tns:VatChange" minOccurs="0" />
+          <element name="lineList" type="tns:LineInputList" minOccurs="0">
+            <annotation>
+              <documentation>
+                The new sales lines of the receipt. The lines are processed like `processInvoice` does. May be empty with `returnOf` in the request.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="orderCategoryNumber" type="xsd:int" minOccurs="0" />
+        </sequence>
+      </complexType>
+      <complexType name="ReceiptReturnLineInput">
+        <sequence>
+          <element name="lineId" type="xsd:string">
+            <annotation>
+              <documentation>
+                The line of the original receipt to return.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="quantity" type="xsd:decimal">
+            <annotation>
+              <documentation>
+                How much of the line to return, as a positive number. See `getReceiptReturnInfo` for what can be returned.
+              </documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </complexType>
+      <complexType name="ReceiptReturnLineInputList">
+        <sequence>
+          <element name="line" type="tns:ReceiptReturnLineInput" minOccurs="0" maxOccurs="unbounded" />
+        </sequence>
+      </complexType>
+      <complexType name="ReceiptReturnInput">
+        <sequence>
+          <element name="receiptId" type="xsd:string">
+            <annotation>
+              <documentation>
+                The original receipt of which lines are returned.
+              </documentation>
+            </annotation>
+          </element>
+          <element name="lineList" type="tns:ReceiptReturnLineInputList" />
+          <element name="reason" type="xsd:string" minOccurs="0">
+            <annotation>
+              <documentation>
+                Why the lines are returned. Required when the setting to ask for a return reason (`pos.algemeen.redenretour`) is enabled, but it may be empty.
+              </documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </complexType>
+      <complexType name="ProcessReceiptRequest">
+        <complexContent>
+          <extension base="tns:IdempotentReq">
+            <sequence>
+              <element name="receipt" type="tns:ReceiptInput" />
+              <element name="returnOf" type="tns:ReceiptReturnInput" minOccurs="0">
+                <annotation>
+                  <documentation>
+                Returns lines of an earlier receipt on this receipt. The lines are added to the receipt with a negative quantity and the price they were sold for. Combine it with `receipt.lineList` to exchange articles. Gift card lines can't be returned.
+              </documentation>
+                </annotation>
+              </element>
+              <element name="paymentList" type="tns:PaymentList">
+                <annotation>
+                  <documentation>
+                The payments of the receipt, which must add up to at least the total of the receipt. Use negative amounts to pay back a negative total. A cash payment is added for the change. Ignored with `processorContext.dryRun`.
+              </documentation>
+                </annotation>
+              </element>
+              <element name="processorContext" type="tns:SalesProcessorContext">
+                <annotation>
+                  <documentation>
+                With `dryRun` (the default), the receipt is only calculated and nothing is saved.
+              </documentation>
+                </annotation>
+              </element>
+            </sequence>
+          </extension>
+        </complexContent>
+      </complexType>
       <complexType name="GetSalesRepeatTemplatesResponse">
         <sequence>
           <element name="salesRepeatTemplateList" type="tns:SalesRepeatTemplateList" />
@@ -16051,6 +16354,7 @@
       <complexType name="CreditInvoiceV2Response">
         <sequence>
           <element name="result" type="tns:CreditInvoiceV2Result" minOccurs="0" />
+          <element name="message" type="xsd:string" minOccurs="0" />
         </sequence>
       </complexType>
       <complexType name="SaveInvoiceResponse">
@@ -16148,6 +16452,43 @@
               </documentation>
                 </annotation>
               </element>
+            </sequence>
+          </extension>
+        </complexContent>
+      </complexType>
+      <complexType name="GetReceiptReturnInfoResponse">
+        <sequence>
+          <element name="resultCode" type="tns:GetReceiptReturnInfoResultCode" />
+          <element name="errorMessage" type="xsd:string" minOccurs="0" />
+          <element name="lineList" type="tns:ReceiptReturnInfoLineList" minOccurs="0">
+            <annotation>
+              <documentation>
+                The article lines of the original receipt, in the same order.
+              </documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </complexType>
+      <complexType name="ProcessReceiptResponse">
+        <complexContent>
+          <extension base="tns:IdempotentResp">
+            <sequence>
+              <element name="resultCode" type="tns:ProcessReceiptResultCode" />
+              <element name="errorMessage" type="xsd:string" minOccurs="0">
+                <annotation>
+                  <documentation>
+                Explains a failure. With `OK`, it is set when the receipt was saved but could not be printed. A retry with the same idempotency key doesn't return this warning again.
+              </documentation>
+                </annotation>
+              </element>
+              <element name="receipt" type="tns:Receipt" minOccurs="0">
+                <annotation>
+                  <documentation>
+                The calculated or saved receipt. A saved receipt is printed when the setting `api.afdrukken.kassabon_printen` is enabled.
+              </documentation>
+                </annotation>
+              </element>
+              <element name="processorResult" type="tns:SalesProcessorResult" minOccurs="0" />
             </sequence>
           </extension>
         </complexContent>
@@ -18947,6 +19288,14 @@
         </complexType>
       </element>
       <element name="SendMailResponse" type="tns:SendMailResponse" />
+      <element name="getSearchRecords">
+        <complexType>
+          <sequence>
+            <element name="request" type="tns:GetSearchRecordsRequest" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GetSearchRecordsResponse" type="tns:GetSearchRecordsResponse" />
       <element name="getConfiguration">
         <complexType>
           <sequence>
@@ -19187,14 +19536,6 @@
         </complexType>
       </element>
       <element name="UpdateArticleMenuResponse" type="tns:UpdateArticleMenuResponse" />
-      <element name="updateOnlineAuthorizationTree">
-        <complexType>
-          <sequence>
-            <element name="request" type="tns:UpdateOnlineAuthorizationTreeRequest" />
-          </sequence>
-        </complexType>
-      </element>
-      <element name="UpdateOnlineAuthorizationTreeResponse" type="tns:UpdateOnlineAuthorizationTreeResponse" />
       <element name="getOwnerLabels">
         <complexType>
           <sequence>
@@ -19422,6 +19763,14 @@
         </complexType>
       </element>
       <element name="GetAuthorizationGroupsResponse" type="tns:GetAuthorizationGroupsResponse" />
+      <element name="updateOnlineAuthorizationTree">
+        <complexType>
+          <sequence>
+            <element name="request" type="tns:UpdateOnlineAuthorizationTreeRequest" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="UpdateOnlineAuthorizationTreeResponse" type="tns:UpdateOnlineAuthorizationTreeResponse" />
       <element name="getAuthorizationTree">
         <complexType>
           <sequence>
@@ -20469,6 +20818,22 @@
         </complexType>
       </element>
       <element name="InvoiceLaterResponse" type="tns:InvoiceLaterResponse" />
+      <element name="getReceiptReturnInfo">
+        <complexType>
+          <sequence>
+            <element name="request" type="tns:GetReceiptReturnInfoRequest" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GetReceiptReturnInfoResponse" type="tns:GetReceiptReturnInfoResponse" />
+      <element name="processReceipt">
+        <complexType>
+          <sequence>
+            <element name="request" type="tns:ProcessReceiptRequest" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="ProcessReceiptResponse" type="tns:ProcessReceiptResponse" />
       <element name="getWebhookConsumers">
         <complexType>
           <sequence>
@@ -21678,6 +22043,12 @@
   <message name="SendMailResponse">
     <part name="Body" element="tns:SendMailResponse" />
   </message>
+  <message name="getSearchRecords">
+    <part name="Body" element="tns:getSearchRecords" />
+  </message>
+  <message name="GetSearchRecordsResponse">
+    <part name="Body" element="tns:GetSearchRecordsResponse" />
+  </message>
   <message name="getConfiguration">
     <part name="Body" element="tns:getConfiguration" />
   </message>
@@ -21858,12 +22229,6 @@
   <message name="UpdateArticleMenuResponse">
     <part name="Body" element="tns:UpdateArticleMenuResponse" />
   </message>
-  <message name="updateOnlineAuthorizationTree">
-    <part name="Body" element="tns:updateOnlineAuthorizationTree" />
-  </message>
-  <message name="UpdateOnlineAuthorizationTreeResponse">
-    <part name="Body" element="tns:UpdateOnlineAuthorizationTreeResponse" />
-  </message>
   <message name="getOwnerLabels">
     <part name="Body" element="tns:getOwnerLabels" />
   </message>
@@ -22043,6 +22408,12 @@
   </message>
   <message name="GetAuthorizationGroupsResponse">
     <part name="Body" element="tns:GetAuthorizationGroupsResponse" />
+  </message>
+  <message name="updateOnlineAuthorizationTree">
+    <part name="Body" element="tns:updateOnlineAuthorizationTree" />
+  </message>
+  <message name="UpdateOnlineAuthorizationTreeResponse">
+    <part name="Body" element="tns:UpdateOnlineAuthorizationTreeResponse" />
   </message>
   <message name="getAuthorizationTree">
     <part name="Body" element="tns:getAuthorizationTree" />
@@ -22811,6 +23182,18 @@
   </message>
   <message name="InvoiceLaterResponse">
     <part name="Body" element="tns:InvoiceLaterResponse" />
+  </message>
+  <message name="getReceiptReturnInfo">
+    <part name="Body" element="tns:getReceiptReturnInfo" />
+  </message>
+  <message name="GetReceiptReturnInfoResponse">
+    <part name="Body" element="tns:GetReceiptReturnInfoResponse" />
+  </message>
+  <message name="processReceipt">
+    <part name="Body" element="tns:processReceipt" />
+  </message>
+  <message name="ProcessReceiptResponse">
+    <part name="Body" element="tns:ProcessReceiptResponse" />
   </message>
   <message name="getWebhookConsumers">
     <part name="Body" element="tns:getWebhookConsumers" />
@@ -23798,6 +24181,10 @@
       <input message="tns:sendMail" />
       <output message="tns:SendMailResponse" />
     </operation>
+    <operation name="getSearchRecords">
+      <input message="tns:getSearchRecords" />
+      <output message="tns:GetSearchRecordsResponse" />
+    </operation>
     <operation name="getConfiguration">
       <documentation>
       (deprecated) configuration heirarchy not clear, use getConfigurationTree and getConfigurationValues, updateConfigurationValues instead.
@@ -23960,13 +24347,6 @@
       <input message="tns:updateArticleMenu" />
       <output message="tns:UpdateArticleMenuResponse" />
     </operation>
-    <operation name="updateOnlineAuthorizationTree">
-      <documentation>
-      use to add autorisations to the online tree.
-    </documentation>
-      <input message="tns:updateOnlineAuthorizationTree" />
-      <output message="tns:UpdateOnlineAuthorizationTreeResponse" />
-    </operation>
     <operation name="getOwnerLabels">
       <documentation>
       use to get all owner labels.
@@ -24101,6 +24481,13 @@
     <operation name="getAuthorizationGroups">
       <input message="tns:getAuthorizationGroups" />
       <output message="tns:GetAuthorizationGroupsResponse" />
+    </operation>
+    <operation name="updateOnlineAuthorizationTree">
+      <documentation>
+      use to add autorisations to the online tree.
+    </documentation>
+      <input message="tns:updateOnlineAuthorizationTree" />
+      <output message="tns:UpdateOnlineAuthorizationTreeResponse" />
     </operation>
     <operation name="getAuthorizationTree">
       <input message="tns:getAuthorizationTree" />
@@ -24664,6 +25051,14 @@
     <operation name="invoiceLater">
       <input message="tns:invoiceLater" />
       <output message="tns:InvoiceLaterResponse" />
+    </operation>
+    <operation name="getReceiptReturnInfo">
+      <input message="tns:getReceiptReturnInfo" />
+      <output message="tns:GetReceiptReturnInfoResponse" />
+    </operation>
+    <operation name="processReceipt">
+      <input message="tns:processReceipt" />
+      <output message="tns:ProcessReceiptResponse" />
     </operation>
     <operation name="getWebhookConsumers">
       <input message="tns:getWebhookConsumers" />
@@ -26309,6 +26704,15 @@
         <SOAP:body use="literal" parts="Body" />
       </output>
     </operation>
+    <operation name="getSearchRecords">
+      <SOAP:operation soapAction="" />
+      <input>
+        <SOAP:body use="literal" parts="Body" />
+      </input>
+      <output>
+        <SOAP:body use="literal" parts="Body" />
+      </output>
+    </operation>
     <operation name="getConfiguration">
       <SOAP:operation soapAction="" />
       <input>
@@ -26579,15 +26983,6 @@
         <SOAP:body use="literal" parts="Body" />
       </output>
     </operation>
-    <operation name="updateOnlineAuthorizationTree">
-      <SOAP:operation soapAction="" />
-      <input>
-        <SOAP:body use="literal" parts="Body" />
-      </input>
-      <output>
-        <SOAP:body use="literal" parts="Body" />
-      </output>
-    </operation>
     <operation name="getOwnerLabels">
       <SOAP:operation soapAction="" />
       <input>
@@ -26850,6 +27245,15 @@
       </output>
     </operation>
     <operation name="getAuthorizationGroups">
+      <SOAP:operation soapAction="" />
+      <input>
+        <SOAP:body use="literal" parts="Body" />
+      </input>
+      <output>
+        <SOAP:body use="literal" parts="Body" />
+      </output>
+    </operation>
+    <operation name="updateOnlineAuthorizationTree">
       <SOAP:operation soapAction="" />
       <input>
         <SOAP:body use="literal" parts="Body" />
@@ -28029,6 +28433,24 @@
       </output>
     </operation>
     <operation name="invoiceLater">
+      <SOAP:operation soapAction="" />
+      <input>
+        <SOAP:body use="literal" parts="Body" />
+      </input>
+      <output>
+        <SOAP:body use="literal" parts="Body" />
+      </output>
+    </operation>
+    <operation name="getReceiptReturnInfo">
+      <SOAP:operation soapAction="" />
+      <input>
+        <SOAP:body use="literal" parts="Body" />
+      </input>
+      <output>
+        <SOAP:body use="literal" parts="Body" />
+      </output>
+    </operation>
+    <operation name="processReceipt">
       <SOAP:operation soapAction="" />
       <input>
         <SOAP:body use="literal" parts="Body" />

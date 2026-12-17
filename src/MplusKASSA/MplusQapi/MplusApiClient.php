@@ -77,7 +77,6 @@ class MplusApiClient extends BaseSoapClient {
  Order::class . ':timelineEvents' => 'MplusKASSA\MplusQapi\TimelineEvent',
  OrderList::class . ':order' => 'MplusKASSA\MplusQapi\Order',
  OrderInput::class . ':lineList' => 'MplusKASSA\MplusQapi\LineInput',
- OrderTypeList::class . ':orderType' => 'string',
  YearNumberList::class . ':yearNumber' => 'MplusKASSA\MplusQapi\YearNumber',
  LineList::class . ':line' => 'MplusKASSA\MplusQapi\Line',
  Line::class . ':preparationList' => 'MplusKASSA\MplusQapi\Line',
@@ -86,6 +85,15 @@ class MplusApiClient extends BaseSoapClient {
  LineInputList::class . ':line' => 'MplusKASSA\MplusQapi\LineInput',
  LineInput::class . ':preparationList' => 'MplusKASSA\MplusQapi\LineInput',
  LineInput::class . ':contractLines' => 'MplusKASSA\MplusQapi\SalesLineContractLine',
+ AnswerList::class . ':answer' => 'MplusKASSA\MplusQapi\Answer',
+ Receipt::class . ':orderIds' => 'string',
+ Receipt::class . ':extOrderIds' => 'string',
+ Receipt::class . ':vatGroupList' => 'MplusKASSA\MplusQapi\VatGroup',
+ Receipt::class . ':lineList' => 'MplusKASSA\MplusQapi\Line',
+ Receipt::class . ':paymentList' => 'MplusKASSA\MplusQapi\Payment',
+ Receipt::class . ':answerList' => 'MplusKASSA\MplusQapi\Answer',
+ Receipt::class . ':timelineEvents' => 'MplusKASSA\MplusQapi\TimelineEvent',
+ OrderTypeList::class . ':orderType' => 'string',
  TextList::class . ':text' => 'MplusKASSA\MplusQapi\Text',
  VoucherIdList::class . ':voucherId' => 'MplusKASSA\MplusQapi\VoucherId',
  VoucherViewList::class . ':voucherView' => 'MplusKASSA\MplusQapi\VoucherView',
@@ -103,7 +111,6 @@ class MplusApiClient extends BaseSoapClient {
  VoucherIssuanceRedeemable::class . ':issuances' => 'MplusKASSA\MplusQapi\VoucherIssuance',
  VoucherIssuanceRedeemable::class . ':unappliedIssuances' => 'MplusKASSA\MplusQapi\UnappliedVoucherIssuance',
  VoucherIssuanceRedeemableList::class . ':voucherIssuanceRedeemable' => 'MplusKASSA\MplusQapi\VoucherIssuanceRedeemable',
- AnswerList::class . ':answer' => 'MplusKASSA\MplusQapi\Answer',
  TransactionNumberList::class . ':transactionNumber' => 'MplusKASSA\MplusQapi\TransactionNumber',
  EmployeeNumberList::class . ':employeeNumber' => 'int',
  ApiIdentList::class . ':apiIdent' => 'string',
@@ -185,13 +192,6 @@ class MplusApiClient extends BaseSoapClient {
  OrderDeliveryLineList::class . ':line' => 'MplusKASSA\MplusQapi\OrderDeliveryLine',
  OrderDelivery::class . ':lineList' => 'MplusKASSA\MplusQapi\OrderDeliveryLine',
  OrderCategory::class . ':orderCategoryDependencyNumbers' => 'int',
- Receipt::class . ':orderIds' => 'string',
- Receipt::class . ':extOrderIds' => 'string',
- Receipt::class . ':vatGroupList' => 'MplusKASSA\MplusQapi\VatGroup',
- Receipt::class . ':lineList' => 'MplusKASSA\MplusQapi\Line',
- Receipt::class . ':paymentList' => 'MplusKASSA\MplusQapi\Payment',
- Receipt::class . ':answerList' => 'MplusKASSA\MplusQapi\Answer',
- Receipt::class . ':timelineEvents' => 'MplusKASSA\MplusQapi\TimelineEvent',
  ReceiptList::class . ':receipt' => 'MplusKASSA\MplusQapi\Receipt',
  GetReceiptsRequest::class . ':branchNumbers' => 'int',
  GetReceiptsRequest::class . ':employeeNumbers' => 'int',
@@ -433,6 +433,13 @@ class MplusApiClient extends BaseSoapClient {
  RecipientList::class . ':recipient' => 'string',
  SendMailRequest::class . ':recipients' => 'string',
  SendMailRequest::class . ':answers' => 'MplusKASSA\MplusQapi\JobAnswer',
+ RecordTypeList::class . ':recordType' => 'string',
+ GetSearchRecordsRequest::class . ':recordTypes' => 'string',
+ DescriptionList::class . ':description' => 'string',
+ Record::class . ':descriptions' => 'string',
+ RecordList::class . ':record' => 'MplusKASSA\MplusQapi\Record',
+ RecordGroup::class . ':records' => 'MplusKASSA\MplusQapi\Record',
+ RecordGroupList::class . ':recordGroup' => 'MplusKASSA\MplusQapi\RecordGroup',
  getSalesPriceListResponse::class . ':salesPrice' => 'MplusKASSA\MplusQapi\SalesPrice',
  getPriceGroupListResponse::class . ':priceGroup' => 'MplusKASSA\MplusQapi\PriceGroup',
  GetRelationsResponse::class . ':relationList' => 'MplusKASSA\MplusQapi\Relation',
@@ -523,6 +530,7 @@ class MplusApiClient extends BaseSoapClient {
  GetArticleComponentsResponse::class . ':articleComponents' => 'MplusKASSA\MplusQapi\ArticleComponent',
  SaveArticleComponentsResponse::class . ':newArticleComponents' => 'MplusKASSA\MplusQapi\ArticleComponent',
  StartAutomaticDormantArticleCountResponse::class . ':articleNumbers' => 'int',
+ GetSearchRecordsResponse::class . ':recordGroups' => 'MplusKASSA\MplusQapi\RecordGroup',
  RequestBranchFilter::class . ':branchNumbers' => 'int',
  RequestEmployeeFilter::class . ':employeeNumbers' => 'int',
  RequestTurnoverGroupFilter::class . ':turnoverGroups' => 'int',
@@ -585,7 +593,6 @@ class MplusApiClient extends BaseSoapClient {
  UpdateAttachedArticleAlterationsGroupsRequest::class . ':groupNumbers' => 'int',
  SaveArticleMenuArticleSettingsList::class . ':articleSettings' => 'MplusKASSA\MplusQapi\SaveArticleMenuArticleSettings',
  UpdateArticleMenuRequest::class . ':articlesSettings' => 'MplusKASSA\MplusQapi\SaveArticleMenuArticleSettings',
- UpdateOnlineAuthorizationTreeRequest::class . ':authorizationList' => 'MplusKASSA\MplusQapi\Authorization',
  SaveOwnerLabelList::class . ':saveOwnerLabel' => 'MplusKASSA\MplusQapi\SaveOwnerLabel',
  SaveOwnerLabelsRequest::class . ':saveOwnerLabels' => 'MplusKASSA\MplusQapi\SaveOwnerLabel',
  WordAliasList::class . ':wordAlias' => 'MplusKASSA\MplusQapi\WordAlias',
@@ -616,6 +623,10 @@ class MplusApiClient extends BaseSoapClient {
  GroupAuthorizationsV2List::class . ':authorizations' => 'MplusKASSA\MplusQapi\GroupAuthorizationV2',
  UpdateGroupAuthorizationsRequest::class . ':authorizationsList' => 'MplusKASSA\MplusQapi\GroupAuthorizationV2',
  AuthorizationGroupList::class . ':groups' => 'MplusKASSA\MplusQapi\AuthorizationGroup',
+ SystemAuthorizationGroupDefaults::class . ':authorizationsList' => 'MplusKASSA\MplusQapi\GroupAuthorizationV2',
+ SystemAuthorizationGroupDefaultsList::class . ':groups' => 'MplusKASSA\MplusQapi\SystemAuthorizationGroupDefaults',
+ UpdateOnlineAuthorizationTreeRequest::class . ':authorizationList' => 'MplusKASSA\MplusQapi\Authorization',
+ UpdateOnlineAuthorizationTreeRequest::class . ':defaults' => 'MplusKASSA\MplusQapi\SystemAuthorizationGroupDefaults',
  EmployeeBranchAuthorization::class . ':authorizationList' => 'MplusKASSA\MplusQapi\EmployeeAuthorization',
  EmployeeBranchAuthorizationsList::class . ':branchAuthorizations' => 'MplusKASSA\MplusQapi\EmployeeBranchAuthorization',
  UpdateEmployeeAuthorizationGroupsRequest::class . ':branchAuthorizationGroupNumbers' => 'MplusKASSA\MplusQapi\BranchAuthorizationGroupNumber',
@@ -1030,6 +1041,11 @@ class MplusApiClient extends BaseSoapClient {
  SalesQueueFilter::class . ':salesObjectIds' => 'string',
  SalesQueueFilter::class . ':types' => 'string',
  SalesQueueFilter::class . ':branchNumbers' => 'int',
+ ReceiptReturnInfoLineList::class . ':line' => 'MplusKASSA\MplusQapi\ReceiptReturnInfoLine',
+ ReceiptInput::class . ':lineList' => 'MplusKASSA\MplusQapi\LineInput',
+ ReceiptReturnLineInputList::class . ':line' => 'MplusKASSA\MplusQapi\ReceiptReturnLineInput',
+ ReceiptReturnInput::class . ':lineList' => 'MplusKASSA\MplusQapi\ReceiptReturnLineInput',
+ ProcessReceiptRequest::class . ':paymentList' => 'MplusKASSA\MplusQapi\Payment',
  GetSalesRepeatTemplatesResponse::class . ':salesRepeatTemplateList' => 'MplusKASSA\MplusQapi\SalesRepeatTemplate',
  GetSalesObjectsBySalesRepeatTemplatesResponse::class . ':repeatTemplateList' => 'MplusKASSA\MplusQapi\RepeatTemplateSalesObject',
  CreateSalesObjectsBySalesRepeatTemplateResponse::class . ':salesObjects' => 'MplusKASSA\MplusQapi\GeneratedSalesObject',
@@ -1067,6 +1083,7 @@ class MplusApiClient extends BaseSoapClient {
  GetPackingSlipsByOrderResponse::class . ':packingSlipList' => 'MplusKASSA\MplusQapi\PackingSlip',
  GetPackingSlipQueueResponse::class . ':packingSlipQueueEntryList' => 'MplusKASSA\MplusQapi\SalesQueueEntry',
  GetOrderQueueResponse::class . ':orderQueueEntryList' => 'MplusKASSA\MplusQapi\SalesQueueEntry',
+ GetReceiptReturnInfoResponse::class . ':lineList' => 'MplusKASSA\MplusQapi\ReceiptReturnInfoLine',
  WebhookConsumerEventList::class . ':webhookConsumerEvent' => 'MplusKASSA\MplusQapi\WebhookConsumerEvent',
  WebhookConsumerTriggerPatternList::class . ':webhookConsumerTriggerPattern' => 'MplusKASSA\MplusQapi\WebhookConsumerTriggerPattern',
  WebhookConsumerWorkplace::class . ':workplaceNumbers' => 'int',
@@ -3193,6 +3210,18 @@ class MplusApiClient extends BaseSoapClient {
         $this->endRequest();
         return $res;
     }
+    public function getSearchRecords(GetSearchRecordsRequest $request, ?string $requestId = null) : GetSearchRecordsResponse {
+        $opname = 'getSearchRecords';
+        $this->startRequest($opname);
+        $reqobj = new getSearchRecords();
+        $reqobj->request = $request;
+        $gen = new SoapGenerator();
+        $rq = $gen->write($reqobj, $opname);
+        $resp = $this->communicate($opname, $rq, $requestId);
+        $res = $this->parser->parse($resp);
+        $this->endRequest();
+        return $res;
+    }
     public function getConfiguration(GetConfigurationRequest $request, ?string $requestId = null) : GetConfigurationResponse {
         $opname = 'getConfiguration';
         $this->startRequest($opname);
@@ -3553,18 +3582,6 @@ class MplusApiClient extends BaseSoapClient {
         $this->endRequest();
         return $res;
     }
-    public function updateOnlineAuthorizationTree(UpdateOnlineAuthorizationTreeRequest $request, ?string $requestId = null) : UpdateOnlineAuthorizationTreeResponse {
-        $opname = 'updateOnlineAuthorizationTree';
-        $this->startRequest($opname);
-        $reqobj = new updateOnlineAuthorizationTree();
-        $reqobj->request = $request;
-        $gen = new SoapGenerator();
-        $rq = $gen->write($reqobj, $opname);
-        $resp = $this->communicate($opname, $rq, $requestId);
-        $res = $this->parser->parse($resp);
-        $this->endRequest();
-        return $res;
-    }
     public function getOwnerLabels(GetOwnerLabelsRequest $request, ?string $requestId = null) : GetOwnerLabelsResponse {
         $opname = 'getOwnerLabels';
         $this->startRequest($opname);
@@ -3911,6 +3928,18 @@ class MplusApiClient extends BaseSoapClient {
         $opname = 'getAuthorizationGroups';
         $this->startRequest($opname);
         $reqobj = new getAuthorizationGroups();
+        $reqobj->request = $request;
+        $gen = new SoapGenerator();
+        $rq = $gen->write($reqobj, $opname);
+        $resp = $this->communicate($opname, $rq, $requestId);
+        $res = $this->parser->parse($resp);
+        $this->endRequest();
+        return $res;
+    }
+    public function updateOnlineAuthorizationTree(UpdateOnlineAuthorizationTreeRequest $request, ?string $requestId = null) : UpdateOnlineAuthorizationTreeResponse {
+        $opname = 'updateOnlineAuthorizationTree';
+        $this->startRequest($opname);
+        $reqobj = new updateOnlineAuthorizationTree();
         $reqobj->request = $request;
         $gen = new SoapGenerator();
         $rq = $gen->write($reqobj, $opname);
@@ -5489,6 +5518,30 @@ class MplusApiClient extends BaseSoapClient {
         $opname = 'invoiceLater';
         $this->startRequest($opname);
         $reqobj = new invoiceLater();
+        $reqobj->request = $request;
+        $gen = new SoapGenerator();
+        $rq = $gen->write($reqobj, $opname);
+        $resp = $this->communicate($opname, $rq, $requestId);
+        $res = $this->parser->parse($resp);
+        $this->endRequest();
+        return $res;
+    }
+    public function getReceiptReturnInfo(GetReceiptReturnInfoRequest $request, ?string $requestId = null) : GetReceiptReturnInfoResponse {
+        $opname = 'getReceiptReturnInfo';
+        $this->startRequest($opname);
+        $reqobj = new getReceiptReturnInfo();
+        $reqobj->request = $request;
+        $gen = new SoapGenerator();
+        $rq = $gen->write($reqobj, $opname);
+        $resp = $this->communicate($opname, $rq, $requestId);
+        $res = $this->parser->parse($resp);
+        $this->endRequest();
+        return $res;
+    }
+    public function processReceipt(ProcessReceiptRequest $request, ?string $requestId = null) : ProcessReceiptResponse {
+        $opname = 'processReceipt';
+        $this->startRequest($opname);
+        $reqobj = new processReceipt();
         $reqobj->request = $request;
         $gen = new SoapGenerator();
         $rq = $gen->write($reqobj, $opname);
